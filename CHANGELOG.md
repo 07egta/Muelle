@@ -24,6 +24,9 @@ copia la sección de la versión que se publica a la release de GitHub.
 - What lets you remove a mascot you published is no longer lost if its file is
   damaged or two requests cross, and a mascot is not sent if it cannot be saved
   (#376). The answer about one mascot no longer shows on another (#377).
+- The menu bar can show the weather: the sky and the temperature, with the
+  forecast on click. Turn it on in Settings → Menu bar; it uses the place and
+  unit chosen in Settings → Dock, and works with the Dock's card off.
 
 ### Español
 
@@ -41,6 +44,9 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Lo que te permite quitar una mascota que publicaste ya no se pierde si su
   archivo se daña o se cruzan dos peticiones, y no se envía ninguna si no se
   puede guardar (#376). La respuesta de una mascota ya no sale en otra (#377).
+- La barra superior puede mostrar el clima: el cielo y la temperatura, con el
+  pronóstico al hacer clic. Se activa en Ajustes → Barra superior; usa el lugar
+  y la unidad elegidos en Ajustes → Dock, y funciona sin la tarjeta del Dock.
 
 ## [0.1.54]
 
