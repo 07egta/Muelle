@@ -24,6 +24,10 @@ copia la sección de la versión que se publica a la release de GitHub.
 - What lets you remove a mascot you published is no longer lost if its file is
   damaged or two requests cross, and a mascot is not sent if it cannot be saved
   (#376). The answer about one mascot no longer shows on another (#377).
+- In Intelligent mode the menu bar and the Dock no longer cover desktop icons:
+  Windows arranges them in the space between the two, and in the whole screen
+  again when Muelle quits. Maximized windows still use the whole screen. With
+  Windows' *Auto arrange icons* off, yours stay exactly where you put them.
 
 ### Español
 
@@ -41,6 +45,11 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Lo que te permite quitar una mascota que publicaste ya no se pierde si su
   archivo se daña o se cruzan dos peticiones, y no se envía ninguna si no se
   puede guardar (#376). La respuesta de una mascota ya no sale en otra (#377).
+- En el modo Inteligente, la barra superior y el Dock ya no tapan los iconos del
+  escritorio: Windows los coloca en el espacio entre ambos, y de nuevo en toda
+  la pantalla al cerrar Muelle. Las ventanas maximizadas siguen usando toda la
+  pantalla. Si *Organizar iconos automáticamente* está desactivado en Windows,
+  los tuyos se quedan justo donde los pusiste.
 
 ## [0.1.54]
 
