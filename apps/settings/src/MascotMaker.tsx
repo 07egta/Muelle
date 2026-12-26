@@ -132,7 +132,7 @@ export function MascotMaker({ t, saved, link, enabled, onUse }: {
       <span aria-live="polite">{said ? said.done ? t.mascotMakeCopied : t.mascotCopyFailed : label}</span></button>;
   };
   const problems: Record<Exclude<MascotProblem, "cancelled">, string> = {
-    signin: t.mascotMakeSignIn, limit: t.mascotMakeLimit, failed: t.mascotMakeFailed, drawing: t.mascotMakeDrawing,
+    signin: t.mascotMakeSignIn, limit: t.mascotMakeLimit, failed: t.mascotMakeFailed, drawing: t.mascotMakeDrawing, reference: t.mascotMakeReference,
     gallery: t.mascotGalleryFailed, missing: t.mascotGalleryMissing, refused: t.mascotGalleryRefused, busy: t.mascotGalleryBusy,
   };
 
