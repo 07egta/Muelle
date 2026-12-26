@@ -351,6 +351,17 @@ fn with_a_clear_face(design: MascotDesign) -> Result<MascotDesign, String> {
     Ok(design)
 }
 
+/// The design in an answer, or what to correct.
+fn drawn(answer: &str) -> Result<MascotDesign, String> {
+    let design = MascotDesign::from_text(answer)?;
+    match design.split_head() {
+        None => Ok(design),
+        Some(row) => Err(format!(
+            "body row {row} ends in \".\", and mirrored it splits the head in two peaks: the last character of a row is the centre of the head, so draw the top of the head there, and only ears of 5 cells or less apart from it"
+        )),
+    }
+}
+
 /// Asks until the drawing is right, sending back what to correct.
 fn make(
     wanted: &str,
@@ -363,7 +374,7 @@ fn make(
         if answer.contains(NEEDS_PICTURE) && !answer.contains('{') {
             return Err(Problem::Reference);
         }
-        match MascotDesign::from_text(&answer).and_then(with_a_clear_face) {
+        match drawn(&answer).and_then(with_a_clear_face) {
             Ok(design) => return Ok(design),
             Err(wrong) => {
                 muelle_shell::log::line(&format!("crear mascota: dibujo rechazado: {wrong}"));
@@ -466,7 +477,7 @@ pub async fn read_mascot(text: String) -> Result<Made, Problem> {
     tauri::async_runtime::spawn_blocking(move || {
         match mascot_gallery::pasted(&text) {
             Some(id) => mascot_gallery::fetch(&id),
-            None => MascotDesign::from_text(&text).map_err(|_| Problem::Drawing),
+            None => drawn(&text).map_err(|_| Problem::Drawing),
         }
         .and_then(made)
     })
@@ -483,7 +494,7 @@ pub fn mascot_instructions(description: String) -> String {
 /// What to paste in the chat that gave a drawing with mistakes.
 #[tauri::command]
 pub fn mascot_correction(text: String) -> Option<String> {
-    MascotDesign::from_text(&text).err().map(|wrong| {
+    drawn(&text).err().map(|wrong| {
         format!("Your drawing was refused: {wrong}\nAnswer with the whole corrected JSON object and nothing else.")
     })
 }
@@ -500,12 +511,12 @@ mod tests {
             .lines()
             .filter(|line| line.starts_with("{\"name\""))
             .collect();
-        assert_eq!(examples.len(), 3);
+        assert_eq!(examples.len(), 5);
         for example in &examples {
-            assert_eq!(MascotDesign::from_text(example).err(), None);
+            assert_eq!(drawn(example).err(), None);
         }
         assert!(INSTRUCTIONS.contains(NEEDS_PICTURE));
-        let example = examples[2];
+        let example = examples[4];
         assert_eq!(
             MascotDesign::from_text(example),
             MascotDesign::from_text(CAT)
@@ -523,6 +534,8 @@ mod tests {
         assert!(design.is_ok());
         assert_eq!(asked.len(), 2);
         assert!(asked[1].contains("refused") && asked[1].starts_with("a cat"));
+        let split = CAT.replace("....OOnSOSOO", "..OOOOOOOO..");
+        assert!(drawn(&split).is_err_and(|wrong| wrong.contains("row 2")));
         let dark = CAT.replace("#fff1de", "#031923");
         let mut answers = [CAT, dark.as_str()].into_iter().cycle().skip(1);
         let mut asked = Vec::new();

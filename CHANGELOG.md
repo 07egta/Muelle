@@ -13,12 +13,18 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Your own mascot can be made from a logo: write a link in its description and
   Muelle shows that site's logo to the AI. An AI that cannot see the logo asks
   for its picture instead of making one up.
+- Mascots made with an AI look better, also with the simpler ones: they start
+  from a ready figure, a head split in two is sent back to be corrected, and
+  well-known people no longer need a photo.
 
 ### Español
 
 - Tu propia mascota puede salir de un logo: escribe un enlace en su descripción
   y Muelle le enseña a la IA el logo de esa web. Si la IA no puede ver el logo,
   pide la imagen en vez de inventarse otra cosa.
+- Las mascotas hechas con una IA salen mejor, también con las más sencillas:
+  parten de una figura ya hecha, si la cabeza sale partida en dos se devuelve
+  para corregirla, y para los famosos ya no hace falta una foto.
 
 ## [0.1.54]
 

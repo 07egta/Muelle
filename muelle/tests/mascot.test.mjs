@@ -83,6 +83,7 @@ test("miscounted cells are put right, as the app does", () => {
   }
   assert.equal(read((d) => { d.back[0].col = 24; }).design.back[0].rows[4], "OO");
   assert.deepEqual(read((d) => { d.back[0].row = 1e9; }).design.back, []);
+  assert.match(read((d) => { d.body[2] = "..OOOOOOOO.."; }).problem, /row 2 ends in "\."/);
   assert.match(read((d) => { d.hand = "?"; }).problem, /not in the palette: \?/);
   assert.match(read((d) => { d.palette.O = "orange"; }).problem, /O: orange/);
   assert.match(read((d) => { d.mouth.row = 3; }).problem, /mouth\.row/);

@@ -291,6 +291,17 @@ impl MascotDesign {
         }
     }
 
+    /// The first row over the face that is wide and open at the centre: a head
+    /// drawn inside out, which mirrored is two peaks. Only ears are apart. For
+    /// new drawings: one already in use is still drawn.
+    #[must_use]
+    pub fn split_head(&self) -> Option<usize> {
+        self.body
+            .iter()
+            .take(self.eyes.row.saturating_sub(3))
+            .position(|row| row.ends_with('.') && row.chars().filter(|&c| c != '.').count() > 5)
+    }
+
     /// The renderer's cell for a character of the design.
     fn cell(&self, key: char) -> Option<u8> {
         if let Ok(key) = u8::try_from(key)

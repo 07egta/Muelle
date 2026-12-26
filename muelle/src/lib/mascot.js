@@ -229,6 +229,18 @@ function mend(value) {
   }
 }
 
+/**
+ * The first row over the face that is wide and open at the centre: a head
+ * drawn inside out, which mirrored is two peaks. -1 without one. As
+ * `MascotDesign::split_head` in the app; one already published is still drawn.
+ * @param {Design} design
+ */
+function splitHead({ body, eyes }) {
+  return body
+    .slice(0, Math.max(eyes.row - 3, 0))
+    .findIndex((row) => row.endsWith(".") && row.replaceAll(".", "").length > 5);
+}
+
 /** What to tell the AI about a drawing that `checkDesign` refuses.
  *  @param {Record<string, unknown>} value */
 function explain({ palette, body, back, front, eyes, mouth, hand }) {
@@ -291,6 +303,13 @@ export function readDesign(text) {
       value.eyes.col = Math.min(Math.max(value.eyes.col, 6), 8);
   }
   const design = checkDesign(value);
+  if (design) {
+    const row = splitHead(design);
+    if (row >= 0)
+      return {
+        problem: `Body row ${row} ends in ".", and mirrored it splits the head in two peaks. The last character of a row is the centre of the head: draw the top of the head there, and only ears of 5 cells or less apart from it.`,
+      };
+  }
   return design ? { design, mended } : { problem: explain(value) };
 }
 
