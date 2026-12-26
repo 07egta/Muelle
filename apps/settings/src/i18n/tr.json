@@ -326,6 +326,7 @@
   "mascotGalleryMissing": "Bu maskot artık galeride değil.",
   "mascotGalleryRefused": "Galeri bu maskotu kabul etmiyor.",
   "mascotGalleryBusy": "Bugünlük yeterince yayımladınız. Yarın yeniden deneyin.",
+  "mascotGalleryKey": "Yayımlanmadı: Muelle, daha sonra kaldırmanızı sağlayan anahtarı bu bilgisayara kaydedemedi.",
   "mascotWait": "Bir saniye…",
   "mascotCopyFailed": "Kopyalanamadı",
   "mascotMakeFix": "Yapay zekân için düzeltmeyi kopyala",

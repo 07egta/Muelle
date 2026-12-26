@@ -326,6 +326,7 @@
   "mascotGalleryMissing": "이 마스코트는 더 이상 갤러리에 없습니다.",
   "mascotGalleryRefused": "갤러리에서 이 마스코트를 받을 수 없습니다.",
   "mascotGalleryBusy": "오늘은 충분히 게시했습니다. 내일 다시 시도하세요.",
+  "mascotGalleryKey": "게시하지 않았습니다. 나중에 삭제할 때 필요한 키를 Muelle가 이 PC에 저장하지 못했습니다.",
   "mascotWait": "잠시만요…",
   "mascotCopyFailed": "복사하지 못했습니다",
   "mascotMakeFix": "AI에 보낼 수정 요청 복사",

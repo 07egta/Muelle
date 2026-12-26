@@ -326,6 +326,7 @@
   "mascotGalleryMissing": "该吉祥物已不在图库中。",
   "mascotGalleryRefused": "图库不接受此吉祥物。",
   "mascotGalleryBusy": "你今天发布的已经够多了，请明天再试。",
+  "mascotGalleryKey": "未发布：Muelle 无法在这台电脑上保存日后移除它所需的密钥。",
   "mascotWait": "请稍候…",
   "mascotCopyFailed": "未复制",
   "mascotMakeFix": "复制给 AI 的修正说明",

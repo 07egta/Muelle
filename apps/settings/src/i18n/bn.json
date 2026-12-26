@@ -326,6 +326,7 @@
   "mascotGalleryMissing": "এই মাসকটটি আর গ্যালারিতে নেই।",
   "mascotGalleryRefused": "গ্যালারি এই মাসকটটি গ্রহণ করে না।",
   "mascotGalleryBusy": "আজকের জন্য যথেষ্ট প্রকাশ করেছেন। আগামীকাল আবার চেষ্টা করুন।",
+  "mascotGalleryKey": "প্রকাশ করা হয়নি: পরে এটি সরানোর চাবিটি Muelle এই পিসিতে সংরক্ষণ করতে পারেনি।",
   "mascotWait": "এক মুহূর্ত…",
   "mascotCopyFailed": "কপি হয়নি",
   "mascotMakeFix": "আপনার AI-এর জন্য সংশোধন কপি করুন",

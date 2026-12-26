@@ -76,6 +76,8 @@ pub enum Problem {
     Refused,
     /// Enough published for today.
     Busy,
+    /// What lets the user take it down could not be saved.
+    Key,
 }
 
 /// The poses Settings animates, side by side, in the order of its `POSE`.

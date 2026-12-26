@@ -326,6 +326,7 @@
   "mascotGalleryMissing": "Cette mascotte n’est plus dans la galerie.",
   "mascotGalleryRefused": "La galerie n’accepte pas cette mascotte.",
   "mascotGalleryBusy": "Vous avez assez publié pour aujourd’hui. Réessayez demain.",
+  "mascotGalleryKey": "Non publiée : Muelle n’a pas pu enregistrer sur ce PC la clé qui permet de la retirer plus tard.",
   "mascotWait": "Un instant…",
   "mascotCopyFailed": "Non copié",
   "mascotMakeFix": "Copier la correction pour votre IA",

@@ -99,7 +99,10 @@ pub(super) unsafe extern "system" fn on_win_event(
         // Restored from outside the dock (Alt+Tab, the app itself): no shell
         // hook reports it, and a window the dock still thought minimized kept
         // its thumbnail and skipped the genie on its next minimize.
-        with_app("restaurar", App::sync);
+        with_app("restaurar", |app| {
+            app.schedule_stand_in();
+            app.sync()
+        });
     } else if event == EVENT_SYSTEM_FOREGROUND {
         if taskbar::is_exposed(hwnd) {
             // Windows gives the taskbar the focus at sign-in, which raises an

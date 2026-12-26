@@ -326,6 +326,7 @@
   "mascotGalleryMissing": "Dieses Maskottchen ist nicht mehr in der Galerie.",
   "mascotGalleryRefused": "Die Galerie nimmt dieses Maskottchen nicht an.",
   "mascotGalleryBusy": "Für heute hast du genug veröffentlicht. Versuche es morgen wieder.",
+  "mascotGalleryKey": "Nicht veröffentlicht: Muelle konnte den Schlüssel, mit dem du es später entfernen kannst, nicht auf diesem PC speichern.",
   "mascotWait": "Einen Moment…",
   "mascotCopyFailed": "Nicht kopiert",
   "mascotMakeFix": "Korrektur für deine KI kopieren",

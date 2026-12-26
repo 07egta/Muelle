@@ -326,6 +326,7 @@
   "mascotGalleryMissing": "यह शुभंकर अब गैलरी में नहीं है।",
   "mascotGalleryRefused": "गैलरी इस शुभंकर को स्वीकार नहीं करती।",
   "mascotGalleryBusy": "आज के लिए आपने काफ़ी प्रकाशित कर लिया है। कल फिर कोशिश करें।",
+  "mascotGalleryKey": "प्रकाशित नहीं हुआ: बाद में इसे हटाने वाली कुंजी Muelle इस पीसी पर सहेज नहीं सका।",
   "mascotWait": "एक पल…",
   "mascotCopyFailed": "कॉपी नहीं हुआ",
   "mascotMakeFix": "अपने AI के लिए सुधार कॉपी करें",

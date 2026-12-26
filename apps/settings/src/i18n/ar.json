@@ -326,6 +326,7 @@
   "mascotGalleryMissing": "لم تعد هذه الشخصية في المعرض.",
   "mascotGalleryRefused": "لا يقبل المعرض هذه الشخصية.",
   "mascotGalleryBusy": "نشرت ما يكفي لهذا اليوم. حاول مرة أخرى غدًا.",
+  "mascotGalleryKey": "لم يُنشر: تعذّر على Muelle أن يحفظ على هذا الكمبيوتر المفتاح الذي يتيح لك إزالته لاحقًا.",
   "mascotWait": "لحظة…",
   "mascotCopyFailed": "لم يُنسخ",
   "mascotMakeFix": "انسخ التصحيح لذكائك الاصطناعي",
