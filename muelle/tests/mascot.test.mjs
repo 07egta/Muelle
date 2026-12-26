@@ -89,3 +89,15 @@ test("miscounted cells are put right, as the app does", () => {
   assert.match(read((d) => { d.mouth.row = 3; }).problem, /mouth\.row/);
   assert.match(read((d) => { d.eyes = null; }).problem, /eyes\.row/);
 });
+
+// What ChatGPT's copy button gives: its ears are `i`, its palette has `I`.
+test("an answer copied as Markdown and short of colors is read", () => {
+  const copied = readFileSync(new URL("copied.md", shared), "utf8");
+  const { design } = readDesign(copied);
+  assert.equal(design.name, "León");
+  assert.equal(design.palette.i, design.palette.I);
+  const short = readDesign(copied.replace('"L": "#fff0d6",', "").replace('"S": "#c9622b",', "")).design;
+  assert.equal(short.palette.L, "#fff0d6");
+  assert.equal(short.palette.S, "#b28c42");
+  assert.match(readDesign(copied.replace('"D": "#8f3b27",', "")).problem, /not in the palette: D/);
+});

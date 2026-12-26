@@ -495,7 +495,7 @@ pub fn mascot_instructions(description: String) -> String {
 #[tauri::command]
 pub fn mascot_correction(text: String) -> Option<String> {
     drawn(&text).err().map(|wrong| {
-        format!("Your drawing was refused: {wrong}\nAnswer with the whole corrected JSON object and nothing else.")
+        format!("Your drawing was refused: {wrong}\nAnswer with the whole corrected JSON object in a ```json code block and nothing else.")
     })
 }
 
