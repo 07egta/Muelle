@@ -311,6 +311,7 @@ pub fn run() -> Result<()> {
             fullscreen: false,
             behind_lock_screen: false,
             bar_behind_lock_screen: false,
+            desktop_date: None,
             smart_hidden: false,
             peek_until: None,
             moving_since: None,
@@ -728,6 +729,7 @@ impl App {
         let started = Instant::now();
         self.bar_behind_lock_screen = tracker::foreground_is_lock_screen();
         self.apply_menu_bar_setting();
+        self.sync_desktop_date();
         self.watch_win_key();
         // A dock that ended without exiting may have left Start's window on
         // another display.

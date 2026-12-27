@@ -79,6 +79,7 @@ impl Fixture {
             fullscreen: false,
             behind_lock_screen: false,
             bar_behind_lock_screen: false,
+            desktop_date: None,
             smart_hidden: false,
             peek_until: None,
             moving_since: None,
