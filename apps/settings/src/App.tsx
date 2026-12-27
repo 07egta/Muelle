@@ -60,8 +60,9 @@ import { Card, FeatureTile, FeatureTiles, Row, Segmented, Select, Slider, SubRow
 import {
   AccessoriesTilePreview, DisplaysTilePreview, DockCardIcon, DockCardsPreview, DockDensityPreview, DockIconPreview, DockItemPreview, DockPreview, HidingPreview, HoverPreview,
   IslandPreview, MascotPreview, MenuIconPreview, MonitorTilePreview, MusicTilePreview, MusicVisualizerPreview, NotificationsTilePreview, PlayerStylePreview, SettingIcon,
-  SpeedPreview, ThemePreview, UsageGaugePreview, UsageTilePreview, IconStylePreview, TintSwatches,
+  SpeedPreview, ThemePreview, UsageGaugePreview, UsageTilePreview, WeatherTilePreview, IconStylePreview, TintSwatches,
 } from "./visuals";
+import { DesktopDateSettings } from "./DesktopDateSettings";
 import { type SectionId, SectionIcon } from "./icons";
 import { SearchSection } from "./SearchSection";
 import { UpdateBanner } from "./UpdateBanner";
@@ -215,7 +216,7 @@ export function App() {
     // bar or the Dock page, at the phrases.
     const openSection = (wanted: string | null) => {
       if (!alive) return;
-      if (wanted === "search" || wanted === "island") setSection(wanted);
+      if (wanted === "search" || wanted === "island" || wanted === "desktop") setSection(wanted);
       if (wanted === "menubar" || wanted === "dock") {
         setSection(wanted);
         setQuotesTarget(true);
@@ -1214,6 +1215,7 @@ export function App() {
                     <FeatureTile key="ai" label={t.aiUsage} hint={t.aiUsageHint} preview={<UsageTilePreview />} checked={config.aiUsage} onChange={(aiUsage) => update({ aiUsage })} />
                     <FeatureTile key="accessories" label={t.accessoryBattery} hint={t.accessoryBatteryHint} preview={<AccessoriesTilePreview />} checked={config.accessoryBattery} onChange={(accessoryBattery) => update({ accessoryBattery })} />
                     <FeatureTile key="monitor" label={t.menuBarSystemMonitor} hint={t.menuBarSystemMonitorHint} preview={<MonitorTilePreview />} checked={config.menuBarSystemMonitor ?? false} onChange={(menuBarSystemMonitor) => update({ menuBarSystemMonitor })} />
+                    <FeatureTile key="weather" label={t.weatherShow} hint={t.weatherHint} preview={<WeatherTilePreview />} checked={config.menuBarWeather ?? false} onChange={(menuBarWeather) => update({ menuBarWeather })} />
                     <FeatureTile key="notifications" label={t.menuBarNotifications} hint={t.menuBarNotificationsHint} preview={<NotificationsTilePreview />} checked={config.menuBarNotifications ?? true} onChange={(menuBarNotifications) => update({ menuBarNotifications })} />
                     <FeatureTile key="displays" label={t.menuBarAllDisplays} hint={t.menuBarAllDisplaysHint} preview={<DisplaysTilePreview />} checked={config.menuBarAllDisplays ?? true} onChange={(menuBarAllDisplays) => update({ menuBarAllDisplays })} />
                   </FeatureTiles>
@@ -1370,6 +1372,8 @@ export function App() {
                 </>
               ) : null}
             </>
+          ) : section === "desktop" ? (
+            <DesktopDateSettings config={config} texts={t} onChange={update} wallpaper={wallpaper} />
           ) : section === "island" ? (
             <>
               <Card title={t.groupBehavior}>
@@ -1731,7 +1735,7 @@ function updateHint(t: Texts, state: UpdateState, version: string): string {
   }
 }
 
-const SECTIONS: readonly SectionId[] = ["appearance", "dock", "windows", "menubar", "island", "search", "system"];
+const SECTIONS: readonly SectionId[] = ["appearance", "dock", "desktop", "windows", "menubar", "island", "search", "system"];
 
 const ICON_PROBLEMS: readonly IconProblem[] = ["format", "size", "square", "dimensions", "save"];
 /** What each refusal says. */
@@ -1809,6 +1813,8 @@ function sectionTitle(t: Texts, section: SectionId): string {
       return t.appearance;
     case "dock":
       return t.dock;
+    case "desktop":
+      return t.desktop;
     case "windows":
       return t.windows;
     case "menubar":
