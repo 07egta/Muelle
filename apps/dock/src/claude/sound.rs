@@ -1,5 +1,7 @@
 //! The optional sound of Claude Code's notices.
 
+use std::collections::VecDeque;
+
 use windows::{
     Win32::Media::Audio::{PlaySoundW, SND_ASYNC, SND_MEMORY, SND_NODEFAULT, SND_SYSTEM},
     core::PCWSTR,
@@ -10,12 +12,15 @@ use super::{Kind, Notice};
 static FINISHED: &[u8] = include_bytes!("../../../../assets/sounds/claude-finished.wav");
 static NEEDS_YOU: &[u8] = include_bytes!("../../../../assets/sounds/claude-needs-you.wav");
 
+/// More than the notices that can be waiting at once.
+const REMEMBERED: usize = 32;
+
 /// Plays each notice's sound once, however many displays show it and however
 /// often it is looked at.
 #[derive(Default)]
 pub struct Chime {
-    /// When the newest notice so far was created.
-    newest_ms: u64,
+    /// The last notices seen, by key and creation time.
+    seen: VecDeque<(String, u64)>,
 }
 
 impl Chime {
@@ -27,9 +32,15 @@ impl Chime {
     }
 
     fn is_new(&mut self, notice: &Notice) -> bool {
-        let new = notice.created_ms > self.newest_ms;
-        self.newest_ms = self.newest_ms.max(notice.created_ms);
-        new
+        let id = (notice.key.clone(), notice.created_ms);
+        if self.seen.contains(&id) {
+            return false;
+        }
+        if self.seen.len() == REMEMBERED {
+            self.seen.pop_front();
+        }
+        self.seen.push_back(id);
+        true
     }
 }
 
@@ -67,6 +78,15 @@ mod tests {
         assert!(chime.is_new(&notice("done", Kind::Done, 20, 100)));
         assert!(chime.is_new(&notice("done", Kind::Done, 30, 100)));
         assert!(!chime.is_new(&ask), "back once the newer one ended");
+    }
+
+    #[test]
+    fn an_older_notice_first_seen_later_still_sounds() {
+        let mut chime = Chime::default();
+        // Also what a clock set back looks like.
+        assert!(chime.is_new(&notice("done", Kind::Done, 20, 100)));
+        assert!(chime.is_new(&notice("ask", Kind::Permission, 10, 100)));
+        assert!(chime.is_new(&notice("same time", Kind::Done, 20, 100)));
     }
 
     #[test]
