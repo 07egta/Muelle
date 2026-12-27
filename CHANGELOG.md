@@ -10,6 +10,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- Settings checks all startup registrations and saves rapid changes in order.
 - Weather retries a first network failure after five seconds.
 - Setup stops before replacing files if the old Dock is still running.
 - **The date on your desktop**: the day, the date and the time over your wallpaper, under every window. Drag it anywhere, on any display. A new Desktop section in Settings has its letters (or a font of your own), size, spacing, alignment, opacity and shadow, and a color that follows your wallpaper. Off by default.
@@ -42,6 +43,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### Español
 
+- Ajustes comprueba todos los registros de inicio y guarda los cambios rápidos en orden.
 - El tiempo vuelve a intentarlo a los cinco segundos del primer fallo de red.
 - El instalador se detiene antes de sustituir archivos si el Dock sigue abierto.
 - **La fecha en tu escritorio**: el día, la fecha y la hora sobre tu fondo, debajo de todas las ventanas. Arrástrala a cualquier lugar, en cualquier pantalla. La nueva sección Escritorio de Ajustes permite elegir su letra (o una fuente tuya), tamaño, espacio, alineación, opacidad y sombra, y un color que sigue a tu fondo. Desactivada por defecto.
