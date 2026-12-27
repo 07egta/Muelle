@@ -10,11 +10,13 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- If an app stops responding, other jump lists reuse the same replacement worker.
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
 
 ### Español
 
+- Si una app deja de responder, las otras listas reutilizan el mismo hilo de trabajo.
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
 
