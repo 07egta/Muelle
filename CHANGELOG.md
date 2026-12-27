@@ -12,11 +12,13 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
+- Group Steam and registered Squirrel apps with their launchers and skip Windows dialog hosts.
 
 ### Español
 
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
+- Agrupamos Steam y las aplicaciones Squirrel registradas con sus lanzadores y omitimos los procesos de los diálogos de Windows.
 
 ## [0.1.55]
 
