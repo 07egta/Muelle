@@ -2758,3 +2758,119 @@ fn native_quote_keeps_clear_of_the_island_and_the_icons() -> Result<()> {
     assert!(bar.zones.iter().all(|zone| zone.2 != Action::Quote));
     Ok(())
 }
+
+#[test]
+#[ignore = "Creates real offscreen menu bar HWND; verifies topmost popup stays above bar on repaint (issue #382)"]
+fn native_menu_bar_repaint_keeps_topmost_tray_popup_above_bar() -> Result<()> {
+    use anyhow::Context;
+    use windows::{
+        Win32::{
+            Foundation::HWND,
+            System::WinRT::{
+                CreateDispatcherQueueController, DQTAT_COM_STA, DQTYPE_THREAD_CURRENT,
+                DispatcherQueueOptions,
+            },
+            UI::WindowsAndMessaging::{
+                CreateWindowExW, DestroyWindow, GW_HWNDNEXT, GetWindow, HWND_TOPMOST,
+                SWP_NOACTIVATE, SWP_SHOWWINDOW, SetWindowPos, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
+                WS_EX_TOPMOST, WS_POPUP,
+            },
+        },
+        core::{PCWSTR, w},
+    };
+
+    struct OwnedPopup(HWND);
+    impl Drop for OwnedPopup {
+        fn drop(&mut self) {
+            // SAFETY: Destroys the test popup created on this thread.
+            unsafe {
+                let _ = DestroyWindow(self.0);
+            }
+        }
+    }
+
+    fn is_above(top: HWND, bottom: HWND) -> bool {
+        let mut cursor = top;
+        while let Ok(next) = unsafe { GetWindow(cursor, GW_HWNDNEXT) } {
+            if next == bottom {
+                return true;
+            }
+            if next.0.is_null() {
+                break;
+            }
+            cursor = next;
+        }
+        false
+    }
+
+    // SAFETY: All composition objects stay on this test's STA thread.
+    let _queue = unsafe {
+        CreateDispatcherQueueController(DispatcherQueueOptions {
+            dwSize: size_of::<DispatcherQueueOptions>() as u32,
+            threadType: DQTYPE_THREAD_CURRENT,
+            apartmentType: DQTAT_COM_STA,
+        })?
+    };
+    let gfx = Gfx::new()?;
+    let mut bar = MenuBar::create(&gfx, false, true, MenuBarWidgets::default())?;
+    bar.audio = None;
+    bar.appbar = None;
+    bar.auto_hide = false;
+    bar.hide_setting = false;
+    bar.visible = true;
+    bar.placed_window = None;
+    let mut look = bar.look.clone().context("initial look")?;
+    look.screen = RECT {
+        left: -32_000,
+        top: -32_000,
+        right: -30_080,
+        bottom: -30_920,
+    };
+    look.panel = None;
+    bar.build(&gfx, &look)?;
+
+    // Simulate a third-party topmost tray right-click menu opened above the bar.
+    let popup = OwnedPopup(unsafe {
+        CreateWindowExW(
+            WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
+            w!("STATIC"),
+            PCWSTR::null(),
+            WS_POPUP,
+            -31_000,
+            -31_990,
+            180,
+            200,
+            None,
+            None,
+            None,
+            None,
+        )?
+    });
+    unsafe {
+        SetWindowPos(
+            popup.0,
+            Some(HWND_TOPMOST),
+            -31_000,
+            -31_990,
+            180,
+            200,
+            SWP_NOACTIVATE | SWP_SHOWWINDOW,
+        )?;
+    }
+    assert!(
+        is_above(popup.0, bar.hwnd),
+        "setup: tray popup should start above the menu bar"
+    );
+
+    // Routine repaint (e.g. hover leave, clock/system monitor tick, tray refresh)
+    // must not yank the menu bar back above the open tray popup.
+    look.clock = "12:01".to_owned();
+    bar.build(&gfx, &look)?;
+    assert!(
+        is_above(popup.0, bar.hwnd),
+        "menu bar routine repaint must not cover an open topmost tray context menu"
+    );
+
+    bar.set_visible(false)?;
+    Ok(())
+}
