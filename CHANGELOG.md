@@ -25,6 +25,13 @@ copia la sección de la versión que se publica a la release de GitHub.
 - What lets you remove a mascot you published is no longer lost if its file is
   damaged or two requests cross, and a mascot is not sent if it cannot be saved
   (#376). The answer about one mascot no longer shows on another (#377).
+- In Intelligent mode the menu bar and the Dock no longer cover desktop icons:
+  Windows arranges them in the space between the two, and in the whole screen
+  again when Muelle quits. Maximized windows still use the whole screen. With
+  Windows' *Auto arrange icons* off, yours stay exactly where you put them.
+- The menu bar can show the weather: the sky and the temperature, with the
+  forecast on click. Turn it on in Settings → Menu bar; it uses the place and
+  unit chosen in Settings → Dock, and works with the Dock's card off.
 - The menu bar and its popups no longer stay black, without the glass, when
   Muelle starts behind the lock screen as you turn the PC on.
 
@@ -45,6 +52,14 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Lo que te permite quitar una mascota que publicaste ya no se pierde si su
   archivo se daña o se cruzan dos peticiones, y no se envía ninguna si no se
   puede guardar (#376). La respuesta de una mascota ya no sale en otra (#377).
+- En el modo Inteligente, la barra superior y el Dock ya no tapan los iconos del
+  escritorio: Windows los coloca en el espacio entre ambos, y de nuevo en toda
+  la pantalla al cerrar Muelle. Las ventanas maximizadas siguen usando toda la
+  pantalla. Si *Organizar iconos automáticamente* está desactivado en Windows,
+  los tuyos se quedan justo donde los pusiste.
+- La barra superior puede mostrar el clima: el cielo y la temperatura, con el
+  pronóstico al hacer clic. Se activa en Ajustes → Barra superior; usa el lugar
+  y la unidad elegidos en Ajustes → Dock, y funciona sin la tarjeta del Dock.
 - La barra superior y sus popups ya no se quedan en negro, sin el cristal,
   cuando Muelle arranca detrás de la pantalla de bloqueo al encender el PC.
 

@@ -44,8 +44,9 @@ use crate::{
 
 use super::{
     ACCESSORIES_CHANGED, APPBAR_CALLBACK, AUDIO_CHANGED, AUDIO_TICK_PENDING, BLUETOOTH_CHANGED,
-    HEIGHT, Island, Look, MEDIA_CHANGED, MenuBar, MenuBarWidgets, Mirror, REGISTRY_CHANGED,
-    STATUS_CHANGED, Span, Status, TRAY_CHANGED, TRAY_REGISTRY_CHANGED, keyboard, shelf_panel,
+    BarWeather, HEIGHT, Island, Look, MEDIA_CHANGED, MenuBar, MenuBarWidgets, Mirror,
+    REGISTRY_CHANGED, STATUS_CHANGED, Span, Status, TRAY_CHANGED, TRAY_REGISTRY_CHANGED,
+    WeatherKey, keyboard, shelf_panel,
     window::{ISLAND_HOOK_WINDOW, bar_proc, mirror_proc, set_hit_zones},
 };
 
@@ -155,6 +156,7 @@ impl MenuBar {
             accessory_retry_at: Instant::now() + Duration::from_secs(60),
             monitor: None,
             monitor_reading: muelle_shell::monitor::Reading::default(),
+            weather: None,
             monitor_widths: (0.0, [0.0; 2]),
             hwnd,
             _target: target,
@@ -481,6 +483,17 @@ impl MenuBar {
         self.bounds
     }
 
+    /// The strips where the bar and its copies show over the desktop without
+    /// reserving them (Intelligent hiding). The same while they are hidden, so
+    /// the icons never move with them.
+    pub fn open_strips(&self) -> Vec<RECT> {
+        std::iter::once(self)
+            .chain(&self.mirrors)
+            .filter(|bar| bar.smart && !bar.hide_setting)
+            .map(|bar| bar.bounds)
+            .collect()
+    }
+
     /// Window handle of the bar covering `screen`, if currently visible.
     #[must_use]
     pub fn window_on(&self, screen: RECT) -> Option<HWND> {
@@ -556,6 +569,14 @@ impl MenuBar {
         self.mirrors
             .iter_mut()
             .find(|bar| bar.hwnd.0 as isize == hwnd)
+    }
+
+    /// Where the weather is on the bar whose window is `hwnd`, this or a copy.
+    pub fn weather_button_of(&self, hwnd: isize) -> Option<RECT> {
+        std::iter::once(self)
+            .chain(&self.mirrors)
+            .find(|bar| bar.hwnd.0 as isize == hwnd)?
+            .weather_button()
     }
 
     /// This bar, or the copy that `button`, on screen, belongs to.
@@ -836,6 +857,27 @@ impl MenuBar {
         self.local_music_enabled = enabled;
         self.local_music_folder = folder;
         self.refresh(gfx)
+    }
+
+    /// What the weather shown was made from; none while it is off.
+    pub fn weather_key(&self) -> Option<WeatherKey> {
+        self.weather.as_ref().map(|(key, _)| *key)
+    }
+
+    pub fn set_weather(
+        &mut self,
+        gfx: &Gfx,
+        weather: Option<(WeatherKey, BarWeather)>,
+    ) -> Result<()> {
+        let same = self.weather.as_ref().map(|(_, shown)| shown)
+            == weather.as_ref().map(|(_, shown)| shown);
+        self.weather = weather;
+        if same { Ok(()) } else { self.refresh(gfx) }
+    }
+
+    /// Whether a bar is there to be read, not hidden for a full-screen app.
+    pub fn is_present(&self) -> bool {
+        self.visible || self.mirrors.iter().any(|bar| bar.visible)
     }
 
     pub fn set_accessories_enabled(&mut self, gfx: &Gfx, enabled: bool) -> Result<()> {
