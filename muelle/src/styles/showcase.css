@@ -785,10 +785,7 @@
   gap: clamp(4px, 1vw, 8px);
   padding: clamp(5px, 1vw, 8px) clamp(6px, 1.2vw, 10px);
   border-radius: 20px;
-  background: var(
-    --site-dock-glass-tint,
-    rgb(30 31 33 / 0.46)
-  );
+  background: var(--site-dock-glass-tint, rgb(30 31 33 / 0.46));
   backdrop-filter: blur(20px) saturate(170%);
   box-shadow:
     var(
@@ -1147,5 +1144,10 @@
 }
 
 /* Keep sliders and window controls physical when the Settings demo is in Arabic. */
-.settings .mac-range-wrap, .settings .mac-lights { direction: ltr; }
-.settings[dir="rtl"] .settings-hint { line-height: 1.6; }
+.settings .mac-range-wrap,
+.settings .mac-lights {
+  direction: ltr;
+}
+.settings[dir="rtl"] .settings-hint {
+  line-height: 1.6;
+}
