@@ -516,6 +516,7 @@ impl App {
         self.sync_dock_moments();
         self.sync_menu_bar_displays();
         self.apply_edge_settings();
+        self.sync_desktop_icons();
         self.sync_weather();
     }
 
