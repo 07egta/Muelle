@@ -10,7 +10,6 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-- Search uses about a third less memory for its list of your files, with the same results (#386).
 - **The date on your desktop**: the day, the date and the time over your wallpaper, under every window. Drag it anywhere, on any display. A new Desktop section in Settings has its letters (or a font of your own), size, spacing, alignment, opacity and shadow, and a color that follows your wallpaper. Off by default.
 - Your own mascot can be made from a logo: write a link in its description and
   Muelle shows that site's logo to the AI. An AI that cannot see the logo asks
@@ -35,10 +34,12 @@ copia la sección de la versión que se publica a la release de GitHub.
   unit chosen in Settings → Dock, and works with the Dock's card off.
 - The menu bar and its popups no longer stay black, without the glass, when
   Muelle starts behind the lock screen as you turn the PC on.
+- Claude Code's notices show on every display with a menu bar, and opening one
+  closes it on all of them. One that arrives while a full-screen app hides the
+  bar waits up to ten minutes for it to come back, instead of being lost (#379).
 
 ### Español
 
-- La búsqueda usa cerca de un tercio menos de memoria para su lista de archivos, con los mismos resultados (#386).
 - **La fecha en tu escritorio**: el día, la fecha y la hora sobre tu fondo, debajo de todas las ventanas. Arrástrala a cualquier lugar, en cualquier pantalla. La nueva sección Escritorio de Ajustes permite elegir su letra (o una fuente tuya), tamaño, espacio, alineación, opacidad y sombra, y un color que sigue a tu fondo. Desactivada por defecto.
 - Tu propia mascota puede salir de un logo: escribe un enlace en su descripción
   y Muelle le enseña a la IA el logo de esa web. Si la IA no puede ver el logo,
@@ -64,6 +65,10 @@ copia la sección de la versión que se publica a la release de GitHub.
   y la unidad elegidos en Ajustes → Dock, y funciona sin la tarjeta del Dock.
 - La barra superior y sus popups ya no se quedan en negro, sin el cristal,
   cuando Muelle arranca detrás de la pantalla de bloqueo al encender el PC.
+- Los avisos de Claude Code salen en todas las pantallas con barra superior, y
+  al abrir uno se cierra en todas. El que llega mientras una app a pantalla
+  completa oculta la barra la espera hasta diez minutos, en vez de perderse
+  (#379).
 
 ## [0.1.54]
 

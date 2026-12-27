@@ -295,7 +295,10 @@ impl MenuBar {
             .map(|hit| hit.action)
         {
             match action {
-                IslandAction::Notice(button) => return self.press_notice(gfx, button),
+                IslandAction::Notice(button) => {
+                    self.press_notice(button);
+                    return Ok(());
+                }
                 // The shelf tells the primary bar of the change, which
                 // redraws itself and its copies.
                 IslandAction::ShelfRemove(id) => {
@@ -1048,7 +1051,7 @@ impl MenuBar {
             look.status.volume.is_some(),
         );
         // The notice takes the popup's place while it is up.
-        if self.notice.is_some() && self.mirror.is_none() {
+        if self.notice.is_some() {
             self.panel = Some(Island::Notice);
         }
         look.notice = self.notice.clone();
