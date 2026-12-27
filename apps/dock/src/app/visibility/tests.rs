@@ -78,6 +78,7 @@ impl Fixture {
             edge_free: false,
             fullscreen: false,
             behind_lock_screen: false,
+            bar_behind_lock_screen: false,
             smart_hidden: false,
             peek_until: None,
             moving_since: None,

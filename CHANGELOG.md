@@ -24,6 +24,8 @@ copia la sección de la versión que se publica a la release de GitHub.
 - What lets you remove a mascot you published is no longer lost if its file is
   damaged or two requests cross, and a mascot is not sent if it cannot be saved
   (#376). The answer about one mascot no longer shows on another (#377).
+- The menu bar and its popups no longer stay black, without the glass, when
+  Muelle starts behind the lock screen as you turn the PC on.
 
 ### Español
 
@@ -41,6 +43,8 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Lo que te permite quitar una mascota que publicaste ya no se pierde si su
   archivo se daña o se cruzan dos peticiones, y no se envía ninguna si no se
   puede guardar (#376). La respuesta de una mascota ya no sale en otra (#377).
+- La barra superior y sus popups ya no se quedan en negro, sin el cristal,
+  cuando Muelle arranca detrás de la pantalla de bloqueo al encender el PC.
 
 ## [0.1.54]
 
