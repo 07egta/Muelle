@@ -29,6 +29,9 @@ copia la sección de la versión que se publica a la release de GitHub.
   unit chosen in Settings → Dock, and works with the Dock's card off.
 - The menu bar and its popups no longer stay black, without the glass, when
   Muelle starts behind the lock screen as you turn the PC on.
+- Claude Code's notices show on every display with a menu bar, and opening one
+  closes it on all of them. One that arrives while a full-screen app hides the
+  bar waits up to ten minutes for it to come back, instead of being lost (#379).
 
 ### Español
 
@@ -51,6 +54,10 @@ copia la sección de la versión que se publica a la release de GitHub.
   y la unidad elegidos en Ajustes → Dock, y funciona sin la tarjeta del Dock.
 - La barra superior y sus popups ya no se quedan en negro, sin el cristal,
   cuando Muelle arranca detrás de la pantalla de bloqueo al encender el PC.
+- Los avisos de Claude Code salen en todas las pantallas con barra superior, y
+  al abrir uno se cierra en todas. El que llega mientras una app a pantalla
+  completa oculta la barra la espera hasta diez minutos, en vez de perderse
+  (#379).
 
 ## [0.1.54]
 
