@@ -951,6 +951,9 @@ pub(crate) struct App {
     /// at sign-in it can cover the desktop for the whole startup, while the
     /// menu bar's glass was sampled, which then stayed a flat dark colour.
     behind_lock_screen: bool,
+    /// The menu bar's window was made behind the lock screen, as at sign-in:
+    /// its glass stays black until it is made again on the desktop.
+    bar_behind_lock_screen: bool,
     smart_hidden: bool,
     /// Until when a hidden dock stays out to show an app asking for
     /// attention (see `App::peek_for_attention`).

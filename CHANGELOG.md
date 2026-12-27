@@ -28,6 +28,11 @@ copia la sección de la versión que se publica a la release de GitHub.
   Windows arranges them in the space between the two, and in the whole screen
   again when Muelle quits. Maximized windows still use the whole screen. With
   Windows' *Auto arrange icons* off, yours stay exactly where you put them.
+- The menu bar can show the weather: the sky and the temperature, with the
+  forecast on click. Turn it on in Settings → Menu bar; it uses the place and
+  unit chosen in Settings → Dock, and works with the Dock's card off.
+- The menu bar and its popups no longer stay black, without the glass, when
+  Muelle starts behind the lock screen as you turn the PC on.
 
 ### Español
 
@@ -50,6 +55,11 @@ copia la sección de la versión que se publica a la release de GitHub.
   la pantalla al cerrar Muelle. Las ventanas maximizadas siguen usando toda la
   pantalla. Si *Organizar iconos automáticamente* está desactivado en Windows,
   los tuyos se quedan justo donde los pusiste.
+- La barra superior puede mostrar el clima: el cielo y la temperatura, con el
+  pronóstico al hacer clic. Se activa en Ajustes → Barra superior; usa el lugar
+  y la unidad elegidos en Ajustes → Dock, y funciona sin la tarjeta del Dock.
+- La barra superior y sus popups ya no se quedan en negro, sin el cristal,
+  cuando Muelle arranca detrás de la pantalla de bloqueo al encender el PC.
 
 ## [0.1.54]
 
