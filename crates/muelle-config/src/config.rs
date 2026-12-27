@@ -318,6 +318,9 @@ pub struct Config {
     /// The Santa hat and the snow on the Dock. Without them the frost on its
     /// glass and the cold mist stay. On by default.
     pub holiday_theme: bool,
+    /// The day, the date and the time on the desktop.
+    pub desktop_date: crate::DesktopDate,
+    pub desktop_date_place: crate::DesktopDatePlace,
     /// The mascot comes out for moments worth it (an AI plan resetting or
     /// running out, the charger, energy saver).
     pub mascot: bool,
@@ -576,6 +579,8 @@ impl Config {
             .map(|file| file.trim().to_owned())
             .filter(|file| !file.is_empty());
         self.search = self.search.sanitized();
+        self.desktop_date = self.desktop_date.sanitized();
+        self.desktop_date_place = self.desktop_date_place.sanitized();
         self.weather_location = self.weather_location.filter(|location| location.valid());
         self.weather_city = self.weather_city.filter(WeatherCity::valid);
         self.weather_auto_city = self.weather_auto_city.filter(|city| {
@@ -772,6 +777,8 @@ impl Default for Config {
             bounce_on_open: true,
             dock_shimmer: true,
             holiday_theme: true,
+            desktop_date: crate::DesktopDate::default(),
+            desktop_date_place: crate::DesktopDatePlace::default(),
             mascot: true,
             mascot_character: MascotCharacter::Santa,
             mascot_design: None,

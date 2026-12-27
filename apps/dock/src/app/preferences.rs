@@ -241,6 +241,11 @@ impl App {
                 return Ok(());
             }
         }
+        if super::desktop_date::only_date_changed(&self.config, &config) {
+            self.config = config;
+            self.desktop_date_changed();
+            return Ok(());
+        }
         if config.start_icon != self.config.start_icon {
             self.redraw_start();
         }

@@ -20,6 +20,7 @@ mod bluetooth;
 mod claude;
 mod clock;
 mod desktop_corner;
+mod desktop_date;
 mod dock_accessories;
 mod dock_media;
 mod dock_monitor;

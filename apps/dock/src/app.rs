@@ -19,6 +19,7 @@ mod assets;
 mod backdrops;
 mod clock;
 mod companion;
+mod desktop_date;
 pub(crate) use companion::companion_poke;
 mod display_apps;
 mod dock_accessories;
@@ -113,6 +114,9 @@ use crate::{
 };
 
 use menus::run_outside;
+
+pub(crate) use clock::minute_now;
+pub(crate) use desktop_date::desktop_date_event;
 
 pub use events::{
     dock_media_popup_event, dock_notice_event, dock_shelf_popup_event, dock_status_volume_event,
@@ -673,6 +677,8 @@ enum MenuTarget {
         jump: Vec<jumplist::Target>,
     },
     Dock,
+    /// The date on the desktop.
+    DesktopDate,
     /// The colors of a Dock item's tile (#195).
     IconColor {
         id: String,
@@ -930,6 +936,7 @@ pub(crate) struct App {
     /// at sign-in it can cover the desktop for the whole startup, while the
     /// menu bar's glass was sampled, which then stayed a flat dark colour.
     behind_lock_screen: bool,
+    desktop_date: Option<crate::desktop_date::Widget>,
     /// The menu bar's window was made behind the lock screen, as at sign-in:
     /// its glass stays black until it is made again on the desktop.
     bar_behind_lock_screen: bool,

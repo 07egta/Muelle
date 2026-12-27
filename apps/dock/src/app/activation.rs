@@ -1177,6 +1177,7 @@ impl App {
             active.repair_work_area();
         }
         self.schedule_stand_in();
+        self.settle_desktop_date();
         if attention_changed {
             self.sync_badge_visuals()?;
             self.render()?;

@@ -10,6 +10,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- **The date on your desktop**: the day, the date and the time over your wallpaper, under every window. Drag it anywhere, on any display. A new Desktop section in Settings has its letters (or a font of your own), size, spacing, alignment, opacity and shadow, and a color that follows your wallpaper. Off by default.
 - Your own mascot can be made from a logo: write a link in its description and
   Muelle shows that site's logo to the AI. An AI that cannot see the logo asks
   for its picture instead of making one up.
@@ -29,6 +30,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### Español
 
+- **La fecha en tu escritorio**: el día, la fecha y la hora sobre tu fondo, debajo de todas las ventanas. Arrástrala a cualquier lugar, en cualquier pantalla. La nueva sección Escritorio de Ajustes permite elegir su letra (o una fuente tuya), tamaño, espacio, alineación, opacidad y sombra, y un color que sigue a tu fondo. Desactivada por defecto.
 - Tu propia mascota puede salir de un logo: escribe un enlace en su descripción
   y Muelle le enseña a la IA el logo de esa web. Si la IA no puede ver el logo,
   pide la imagen en vez de inventarse otra cosa.
