@@ -12,11 +12,13 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
+- The Dock keeps jump lists for up to 64 apps to limit memory use over long sessions.
 
 ### Español
 
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
+- El Dock guarda listas de hasta 64 aplicaciones para limitar el uso de memoria.
 
 ## [0.1.55]
 
