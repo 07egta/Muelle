@@ -412,6 +412,8 @@ impl MenuBar {
         // Let place() make the single reservation as the bar returns.
         if visible {
             self.invalidate_missing_strip();
+            // One may have come while a full-screen app hid the bar.
+            crate::claude::recheck();
         }
         if !visible && self.auto_hide {
             self.revealed = false;
@@ -654,11 +656,6 @@ impl MenuBar {
         self.keep_own(&mut look);
         look.picture = self.picture.as_ref().map(|(file, _)| file.clone());
         look.dim_app = active.is_some_and(|active| active != display);
-        // Only the primary bar shows the notices.
-        look.notice = None;
-        if look.panel == Some(Island::Notice) {
-            look.panel = None;
-        }
         if let Some(mirror) = &mut self.mirror {
             mirror.source = Some(look.clone());
         }

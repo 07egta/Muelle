@@ -2758,3 +2758,50 @@ fn native_quote_keeps_clear_of_the_island_and_the_icons() -> Result<()> {
     assert!(bar.zones.iter().all(|zone| zone.2 != Action::Quote));
     Ok(())
 }
+
+#[test]
+#[ignore = "Native compositor coverage; synthetic notice, no Claude Code files"]
+fn native_notice_opens_and_closes_on_every_visible_bar() -> Result<()> {
+    use anyhow::Context;
+    use windows::Win32::System::WinRT::{
+        CreateDispatcherQueueController, DQTAT_COM_STA, DQTYPE_THREAD_CURRENT,
+        DispatcherQueueOptions,
+    };
+    let _queue = unsafe {
+        CreateDispatcherQueueController(DispatcherQueueOptions {
+            dwSize: size_of::<DispatcherQueueOptions>() as u32,
+            threadType: DQTYPE_THREAD_CURRENT,
+            apartmentType: DQTAT_COM_STA,
+        })?
+    };
+    let gfx = Gfx::new()?;
+    let screen = system::primary_monitor().context("monitor")?.screen;
+    let mut bar = MenuBar::create(&gfx, false, false, MenuBarWidgets::default())?;
+    bar.set_displays(&gfx, &[screen])?;
+    let notice: crate::claude::Notice = serde_json::from_value(serde_json::json!({
+        "key": "demo", "session": "demo", "kind": "Done", "project": "demo",
+        "fingerprint": 0, "window": 0, "created_ms": 0, "expires_ms": 0,
+    }))?;
+    let up = |bar: &MenuBar| {
+        let drawn = bar.look.as_ref().is_some_and(|look| look.notice.is_some());
+        bar.holds_notice() && drawn && bar.panel == Some(Island::Notice)
+    };
+
+    bar.spread_notice(&gfx, Some(&notice))?;
+    // Redrawing the primary bar must not close the copies' notice.
+    bar.refresh(&gfx)?;
+    assert!(up(&bar) && up(&bar.mirrors[0]));
+
+    bar.spread_notice(&gfx, None)?;
+    bar.finish_panel_close(&gfx, None)?;
+    bar.lend(0, |copy| copy.finish_panel_close(&gfx, None))?;
+    for bar in [&bar, &bar.mirrors[0]] {
+        assert!(bar.notice.is_none() && bar.panel.is_none());
+    }
+
+    // A full-screen app on the primary display leaves the copy's.
+    bar.set_visible(false)?;
+    bar.spread_notice(&gfx, Some(&notice))?;
+    assert!(!up(&bar) && up(&bar.mirrors[0]));
+    Ok(())
+}
