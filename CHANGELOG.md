@@ -12,11 +12,15 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
+- Claude Code's notices can play a sound, one when it finishes and another when it
+  needs you. Off by default, and silent in Do Not Disturb (#404).
 
 ### Español
 
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
+- Los avisos de Claude Code pueden sonar, con un sonido cuando termina y otro
+  cuando te necesita. Desactivado por defecto, y en silencio con No molestar (#404).
 
 ## [0.1.55]
 
