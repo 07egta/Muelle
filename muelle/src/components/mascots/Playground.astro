@@ -1,5 +1,6 @@
 ---
-/** Mascots of the gallery living on a Dock: they can be picked up and moved. */
+/** Mascots of the gallery living on a real Muelle Liquid Glass Dock. */
+import Icon from "@/components/ui/Icon.astro";
 import { postcards } from "@/data/postcards";
 
 const picture = (scene: string) => postcards.find((card) => card.scene === scene)?.picture ?? "";
@@ -7,17 +8,69 @@ const picture = (scene: string) => postcards.find((card) => card.scene === scene
 
 <section
   class="mp"
-  aria-label="Mascots at play"
+  aria-label="Mascots living on a Muelle Dock"
   data-playground
   data-morning={picture("candy-land")}
   data-evening={picture("machu-picchu")}
   data-night={picture("northern-lights")}
 >
   <i class="mp-sky" data-sky aria-hidden="true"></i>
+  <i class="mp-stars" aria-hidden="true"></i>
+  <i class="mp-glow" aria-hidden="true"></i>
+
+  <div class="mp-topbar">
+    <span class="mp-brand" aria-hidden="true">
+      <svg class="mp-win-icon" width="13" height="13" viewBox="0 0 14 14" fill="currentColor">
+        <rect x="0.5" y="0.5" width="5.75" height="5.75" rx="0.6" />
+        <rect x="7.75" y="0.5" width="5.75" height="5.75" rx="0.6" />
+        <rect x="0.5" y="7.75" width="5.75" height="5.75" rx="0.6" />
+        <rect x="7.75" y="7.75" width="5.75" height="5.75" rx="0.6" />
+      </svg>
+      <b>Muelle</b>
+    </span>
+
+    <div class="mp-right">
+      <button
+        type="button"
+        class="mp-shuffle"
+        data-play-shuffle
+        title="Bring a fresh crew of mascots to the Dock"
+      >
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M11.5 2.5L14 5l-2.5 2.5M11.5 8.5L14 11l-2.5 2.5M2 5h2.2c1.2 0 2 .6 2.8 1.8l1.6 2.4c.8 1.2 1.6 1.8 2.8 1.8H14M2 11h2.2c1.2 0 2-.6 2.8-1.8l.4-.6M10.4 5h3.6"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Shuffle</span>
+      </button>
+      <span class="mp-status-icons" aria-hidden="true">
+        <Icon name="wifi" size={13} />
+        <Icon name="volume" size={13} />
+        <Icon name="battery" size={14} />
+        <span class="mp-clock" data-play-clock>12:00</span>
+      </span>
+    </div>
+  </div>
+
+  <p class="mp-hint" role="status" aria-live="polite" data-play-hint>
+    Click to pet, drag across the Dock, or drop by the mailbox to send a postcard
+  </p>
+
+  <div class="mp-shelf">
+    <div class="mp-dock" data-play-dock aria-hidden="true"></div>
+
+    <div class="mp-mail-dock" data-mail-dock>
+      <button class="mp-box" type="button" aria-label="Write a postcard" data-mailbox>
+        <canvas width="24" height="33" aria-hidden="true"></canvas>
+        <span class="mp-box-tag" aria-hidden="true">Postcard</span>
+      </button>
+    </div>
+  </div>
+
   <canvas class="mp-stage" aria-hidden="true" data-play-stage></canvas>
   <span class="mp-name" dir="auto" aria-hidden="true" data-play-name hidden></span>
-  <button class="mp-box" type="button" aria-label="Write a postcard" data-mailbox>
-    <canvas width="24" height="33" aria-hidden="true"></canvas>
-  </button>
-  <p class="mp-hint">Drop one by the mailbox to send a postcard</p>
 </section>

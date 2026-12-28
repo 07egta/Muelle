@@ -10,6 +10,9 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- **Live tray icons in the menu bar**: they now change as their apps change them, such
+  as OneDrive while it syncs or a proxy turned on. They kept an old picture until
+  Windows saved another (#421).
 - Desktop icons go back to their own display after an external screen is unplugged,
   plugged in again or swapped, and after a restart (#292).
 - If the Dock ever stops responding, its log now says what it was doing and what it
@@ -38,6 +41,9 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### Español
 
+- **Iconos de la bandeja en vivo en la barra superior**: ahora cambian a la vez que sus
+  apps, como OneDrive al sincronizar o un proxy al activarse. Seguían con una imagen
+  antigua hasta que Windows guardaba otra (#421).
 - Los iconos del escritorio vuelven a su pantalla al desconectar, reconectar o cambiar
   un monitor externo, y también después de reiniciar (#292).
 - Si el Dock deja de responder, su registro dice ahora qué estaba haciendo y a qué
