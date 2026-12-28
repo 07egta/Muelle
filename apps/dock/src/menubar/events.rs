@@ -950,7 +950,13 @@ impl MenuBar {
         let reading = self.monitor_reading;
         let comma = matches!(
             strings::language(),
-            Language::Es | Language::Fr | Language::De | Language::Pt | Language::Ru | Language::Tr
+            Language::Es
+                | Language::Fr
+                | Language::De
+                | Language::Pt
+                | Language::Ru
+                | Language::Tr
+                | Language::It
         );
         let share = |label: &str, value: Option<u8>| {
             value.map_or_else(|| format!("{label} —"), |value| format!("{label} {value}%"))

@@ -10,11 +10,15 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- Muelle is available in Italian: the Dock, the menu bar, Search and Launchpad,
+  the weather, the postcards and Settings.
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
 
 ### Español
 
+- Muelle está disponible en italiano: el Dock, la barra superior, Búsqueda y
+  Launchpad, el clima, las postales y Ajustes.
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
 

@@ -193,6 +193,7 @@ fn supported_languages_round_trip_without_changing_other_settings() -> Result<()
         ("ko", Language::Ko),
         ("fa", Language::Fa),
         ("tr", Language::Tr),
+        ("it", Language::It),
     ] {
         let value = serde_json::json!({"language": code, "iconSize": 56});
         let config: Config = serde_json::from_value(value)?;
