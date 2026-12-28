@@ -642,7 +642,7 @@ impl MenuBar {
                 panel_h,
                 layout.master.width() / 2.0,
             )?;
-            self.draw_volume_capsule(gfx, &master_content, master_geometry)?;
+            self.draw_volume_capsule(gfx, &master_content, master_geometry, 180.0)?;
             let mut bounding_span = layout.master;
 
             let prev_panel = self.look.as_ref().and_then(|prev| prev.panel);
@@ -1174,23 +1174,43 @@ impl MenuBar {
             });
             if merged {
                 let height = px(look.panel_height());
-                self.panel_span = merged_span(row_span, desired, width, look.scale);
+                let notch_span = merged_span(row_span, desired, width, look.scale);
+                let inner = content_span(notch_span, look.scale);
+                let (notch_span, inner, volume_span) =
+                    if kind == Island::Music && !card && look.status.volume.is_some() {
+                        let (music_inner, volume) = volume_popover_layout(inner, width, look.scale);
+                        if music_inner == inner {
+                            (notch_span, inner, Some(volume))
+                        } else {
+                            let shoulder = (12.0 * look.scale).round();
+                            let adjusted = Span {
+                                left: (music_inner.left - shoulder).max(0.0),
+                                right: (music_inner.right + shoulder).min(width),
+                            };
+                            (adjusted, content_span(adjusted, look.scale), Some(volume))
+                        }
+                    } else {
+                        (notch_span, inner, None)
+                    };
+                self.panel_span = notch_span;
                 let panel_group = c.CreateContainerVisual()?;
+                let panel_layers = panel_group.Children()?;
                 let popup_light = look.island_popup_light();
+                let theme = look.island_popup_theme();
+                let tint = (look.widgets.island_cover_tint && kind == Island::Music)
+                    .then(|| track_cover_tint(look.track.as_ref(), popup_light));
                 let (content, group, clip) = merged_surface(
                     gfx,
                     look,
-                    look.island_popup_theme(),
-                    &panel_group.Children()?,
+                    theme,
+                    &panel_layers,
                     self.panel_span,
                     bar_height,
                     height,
                     // Only the player takes the cover's colour; the AI usage keeps
                     // the chosen theme.
-                    (look.widgets.island_cover_tint && kind == Island::Music)
-                        .then(|| track_cover_tint(look.track.as_ref(), popup_light)),
+                    tint,
                 )?;
-                let inner = content_span(self.panel_span, look.scale);
                 let geometry = IslandGeometry::for_island_popup(inner, bar_height, look);
                 match kind {
                     Island::Music => {
@@ -1217,6 +1237,62 @@ impl MenuBar {
                                     cover.as_ref(),
                                 )?;
                             }
+                        }
+                        if let Some(span) = volume_span {
+                            let volume_logical_h = 180.0 - PANEL_GAP;
+                            let volume_height = px(volume_logical_h).min(height);
+                            let volume_geometry = IslandGeometry::for_island_popup(
+                                span,
+                                bar_height + px(PANEL_GAP),
+                                look,
+                            );
+                            let volume_group = c.CreateContainerVisual()?;
+                            let volume_layers = volume_group.Children()?;
+                            let volume_content = popup_surface(
+                                gfx,
+                                theme,
+                                &volume_layers,
+                                volume_geometry,
+                                volume_height,
+                                span.width() / 2.0,
+                            )?;
+                            if let Some(tint) = tint {
+                                tint_panel(
+                                    gfx,
+                                    look,
+                                    volume_geometry.light,
+                                    &volume_content,
+                                    Vector2::new(volume_geometry.width, volume_height),
+                                    span.width() / 2.0,
+                                    tint,
+                                )?;
+                            }
+                            self.draw_volume_capsule(
+                                gfx,
+                                &volume_content,
+                                volume_geometry,
+                                volume_logical_h,
+                            )?;
+                            panel_layers.InsertAtTop(&volume_group)?;
+                            if system::animations_enabled()
+                                && self.look.as_ref().and_then(|prev| prev.panel) != look.panel
+                            {
+                                let side = if span.left >= inner.right {
+                                    volume_mixer::MixerSide::Right
+                                } else {
+                                    volume_mixer::MixerSide::Left
+                                };
+                                let _ = volume_mixer::animate_detached_tab_appear(
+                                    gfx,
+                                    &volume_group,
+                                    side,
+                                    px(6.0),
+                                );
+                            }
+                            // Keep the small bridge between the notch wall and the volume
+                            // capsule interactive so moving toward it does not dismiss it.
+                            self.panel_span.left = self.panel_span.left.min(span.left);
+                            self.panel_span.right = self.panel_span.right.max(span.right);
                         }
                     }
                     Island::Usage => {
@@ -1312,7 +1388,7 @@ impl MenuBar {
                             volume_height,
                             span.width() / 2.0,
                         )?;
-                        self.draw_volume_capsule(gfx, &volume_content, volume_geometry)?;
+                        self.draw_volume_capsule(gfx, &volume_content, volume_geometry, 180.0)?;
                         // Keep the small bridge between surfaces interactive,
                         // so moving towards the volume does not dismiss it.
                         self.panel_span.left = self.panel_span.left.min(span.left);

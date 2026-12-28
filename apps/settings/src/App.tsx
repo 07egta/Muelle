@@ -1511,7 +1511,7 @@ export function App() {
                   >
                     <Toggle
                       label={t.menuBarIslandMerged}
-                      checked={config.menuBarIslandMerged ?? false}
+                      checked={config.menuBarIslandMerged ?? true}
                       onChange={(menuBarIslandMerged) => update({ menuBarIslandMerged })}
                     />
                   </SubRow>

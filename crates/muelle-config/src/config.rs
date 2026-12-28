@@ -762,7 +762,7 @@ impl Default for Config {
             quotes: Vec::new(),
             quote_change: QuoteChange::Never,
             quote_offset: 0,
-            menu_bar_island_merged: false,
+            menu_bar_island_merged: true,
             menu_bar_island_cover_tint: false,
             menu_bar_island_dark_popups: true,
             menu_bar_island_ai_notices: true,
