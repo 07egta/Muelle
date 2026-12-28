@@ -12,11 +12,13 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
+- Settings now queues repeat launches and logs window creation failures.
 
 ### Español
 
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
+- Ajustes pone en cola las aperturas repetidas y registra los fallos al crear la ventana.
 
 ## [0.1.55]
 
