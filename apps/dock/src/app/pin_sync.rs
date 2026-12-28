@@ -60,15 +60,27 @@ pub(super) fn watch_installs(hwnd: isize) -> Vec<muelle_shell::watch::RegistryWa
     .collect()
 }
 
-// The user may have pinned a recent item while the worker was checking it.
+/// Avoid starting the worker for an empty dock after an installer change.
+pub(super) fn has_apps_to_check(roster: &Roster) -> bool {
+    !roster.recent().is_empty() || !roster.pinned_apps().is_empty()
+}
+
+/// Drops `missing` apps from the dock, as the Windows taskbar does (issue
+/// #25), pinned (in groups too) or recent. Returns whether any was there.
 fn forget(roster: &mut Roster, missing: &[String]) -> bool {
-    let count = roster.recent().len();
+    let mut changed = false;
+    let pinned = roster.pinned_apps();
     for id in missing {
-        if roster.recent().contains(id) && !roster.is_pinned(id) {
+        if pinned.contains(id) {
+            roster.unpin(id);
+            changed = true;
+        }
+        if roster.recent().contains(id) {
             roster.forget_recent(id);
+            changed = true;
         }
     }
-    count != roster.recent().len()
+    changed
 }
 
 /// Brings pins and unpins made on the Windows taskbar to the dock, as if it
@@ -146,7 +158,8 @@ impl App {
             return;
         }
         let window = self.input.0 as isize;
-        let apps = self.roster.recent().to_vec();
+        let mut apps = self.roster.pinned_apps();
+        apps.extend(self.roster.recent().iter().cloned());
         let spawned = thread::Builder::new()
             .name("muelle-pins".into())
             .spawn(move || {
@@ -228,11 +241,22 @@ mod tests {
     }
 
     #[test]
-    fn missing_recents_leave_but_pins_and_other_recents_stay() {
+    fn uninstall_refresh_checks_pins_even_without_recents() {
+        let mut roster = Roster::new(ids(&["a", "b"]), Vec::new());
+        assert!(has_apps_to_check(&roster));
+        assert!(forget(&mut roster, &ids(&["b"])));
+        assert_eq!(roster.pinned_apps(), ids(&["a"]));
+        assert!(roster.recent().is_empty());
+        assert!(has_apps_to_check(&Roster::new(Vec::new(), ids(&["c"]))));
+        assert!(!has_apps_to_check(&Roster::new(Vec::new(), Vec::new())));
+    }
+
+    #[test]
+    fn uninstalled_apps_leave_the_dock_and_others_stay() {
         let mut roster = Roster::new(ids(&["a", "b"]), ids(&["c", "d"]));
         // "x" left the dock while the thread was reading.
         assert!(forget(&mut roster, &ids(&["b", "c", "x"])));
-        assert_eq!(roster.pinned_apps(), ids(&["a", "b"]));
+        assert_eq!(roster.pinned_apps(), ids(&["a"]));
         assert_eq!(roster.recent(), ids(&["d"]));
         assert!(!forget(&mut roster, &ids(&["b", "x"])));
     }

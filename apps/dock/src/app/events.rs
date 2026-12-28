@@ -1217,7 +1217,7 @@ pub(super) unsafe extern "system" fn wndproc(
                 let _ = KillTimer(Some(hwnd), w.0);
             }
             with_app("installed apps", |app| {
-                if !app.roster.recent().is_empty() {
+                if super::pin_sync::has_apps_to_check(&app.roster) {
                     app.read_pins();
                 }
                 Ok(())
