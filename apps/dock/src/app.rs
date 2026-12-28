@@ -178,6 +178,8 @@ const DRAG_CANCELLED: u32 = WM_APP + 5;
 /// blocked while files are copied or an app starts.
 const DROP_RUN: u32 = WM_APP + 6;
 /// Posted when apps are pinned to or unpinned from the Windows taskbar.
+const APPS_CHANGED: u32 = WM_APP + 71;
+const APPS_TIMER: usize = 73;
 const PINS_CHANGED: u32 = WM_APP + 7;
 /// They were read, in the background (see `pin_sync`).
 const PINS_READ: u32 = WM_APP + 18;
@@ -989,6 +991,7 @@ pub(crate) struct App {
     /// Energy saver on or off: glass follows (see `system::transparency_enabled`).
     _saver_watch: power::SaverWatch,
     /// Hears pins and unpins on the Windows taskbar.
+    app_watches: Vec<muelle_shell::watch::RegistryWatch>,
     pin_watch: Option<muelle_shell::watch::RegistryWatch>,
     badge_watch: Option<muelle_shell::watch::RegistryWatch>,
     /// Reads the badges apps keep in Windows' notification platform (issue
