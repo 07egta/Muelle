@@ -30,11 +30,11 @@ pub(crate) mod panels;
 mod render;
 pub(crate) mod shelf_panel;
 mod status_menu;
-mod status_tip;
+pub(crate) mod status_tip;
 mod tray_drag;
 mod usage_capsules;
 mod visibility;
-mod volume_mixer;
+pub(crate) mod volume_mixer;
 mod window;
 
 #[cfg(test)]

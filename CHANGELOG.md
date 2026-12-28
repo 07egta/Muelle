@@ -13,12 +13,18 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Clarify Russian labels for glass themes, Start and the menu bar.
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
+- **Per-app volume in the menu bar and the Dock**: click the small tab beside
+  the volume slider to adjust or mute individual apps without changing the
+  slider's size (#367).
 
 ### Español
 
 - Aclaramos en ruso los nombres de los temas de cristal, Inicio y la barra de menús.
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
+- **Volumen por aplicación en la barra superior y el Dock**: pulsa la pequeña
+  pestaña junto al deslizador de volumen para ajustar o silenciar cada
+  aplicación sin cambiar el tamaño del deslizador (#367).
 
 ## [0.1.55]
 
