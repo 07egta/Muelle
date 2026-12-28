@@ -464,10 +464,26 @@ pub(super) fn start_hidden(window: HWND) {
     }
 }
 
+/// End the click before returning the panel home. A queued location event
+/// or a quick reopen must not reuse the previous menu bar anchor.
+pub fn panel_hidden(window: HWND) {
+    if ACTIVE.load(Ordering::Acquire)
+        && let Ok(mut pending) = OPENING.try_lock()
+        && pending.as_ref().is_some_and(|opening| {
+            matches!(opening.request, Request::Panel(_))
+                && opening.target == Some(window.0 as isize)
+        })
+    {
+        *pending = None;
+        ACTIVE.store(false, Ordering::Release);
+    }
+    region::hidden(window);
+}
+
 /// A window was hidden: Search and the notification center go home if they
 /// were away.
 pub(super) fn search_hidden(window: HWND) {
-    region::hidden(window);
+    panel_hidden(window);
     if SEARCH.away.load(Ordering::Acquire) == window.0 as isize {
         restore(&SEARCH);
     }
@@ -477,6 +493,7 @@ pub(super) fn search_hidden(window: HWND) {
 /// dock starts or exits, in case a dock that ended without exiting left them
 /// away.
 pub(super) fn restore_start() {
+    cancel();
     restore(&START);
     restore(&SEARCH);
     region::restore();
@@ -857,6 +874,41 @@ mod tests {
         assert!(rect.top >= monitor.work_top && rect.bottom <= monitor.work_bottom);
         Ok(())
     }
+    #[test]
+    #[ignore = "Uses the process-wide pending panel request; run alone"]
+    fn hidden_panel_cannot_be_claimed_again_by_the_same_click() -> Result<(), &'static str> {
+        let now = Instant::now();
+        let mut stale = 0;
+        for id in 10..30 {
+            *OPENING.lock().map_err(|_| "pending panel")? = Some(Opening {
+                request: Request::Panel(Origin {
+                    hwnd: 1,
+                    x: 10,
+                    y: 10,
+                }),
+                until: now + Duration::from_secs(1),
+                existing: vec![],
+                target: Some(id),
+                fit: None,
+                cut: None,
+            });
+            ACTIVE.store(true, Ordering::Release);
+            search_hidden(HWND((id + 1) as *mut _));
+            assert!(ACTIVE.load(Ordering::Acquire));
+            search_hidden(HWND(id as *mut _));
+            stale += usize::from(
+                OPENING
+                    .lock()
+                    .map_err(|_| "pending panel")?
+                    .as_ref()
+                    .is_some_and(|p| p.accepts(id, now)),
+            );
+        }
+        cancel();
+        assert_eq!(stale, 0);
+        Ok(())
+    }
+
     #[test]
     fn only_new_panels_in_the_click_window_can_be_claimed() {
         let now = Instant::now();
