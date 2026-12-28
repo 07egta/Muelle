@@ -503,7 +503,7 @@ impl App {
         crate::overlays::start(window);
         let has_bell =
             self.config.menu_bar_notifications && (self.config.menu_bar || self.config.dock_status);
-        if !has_bell {
+        if !has_bell && !self.config.claude_notice_sound() {
             self.quiet = None;
         } else if self.quiet.is_none() {
             self.quiet = Some(muelle_shell::quiet::Watch::start(
