@@ -516,6 +516,7 @@ impl MenuBar {
                         {
                             Tip::Battery
                         }
+                        Action::TrayIcon(id) => Tip::Tray(*id),
                         Action::Sound if self.status.volume.is_some() => Tip::Volume,
                         Action::Weather => Tip::Weather,
                         _ => return None,
@@ -533,7 +534,19 @@ impl MenuBar {
         let volume = self.status.volume;
         let weather = self.weather.as_ref();
         if let Some(status_tip) = &mut self.status_tip {
-            status_tip.cover(at, height, || match at.map(|(tip, _)| tip) {
+            let next = at.map(|(tip, _)| tip);
+            if entered_tray(status_tip.showing(), next)
+                && let Some(tray) = &self.tray
+            {
+                tray.refresh();
+            }
+            status_tip.cover(at, height, || match next {
+                Some(Tip::Tray(id)) => self
+                    .look
+                    .as_ref()
+                    .and_then(|look| look.tray.icons().iter().find(|icon| icon.id == id))
+                    .map(|icon| icon.name.clone())
+                    .unwrap_or_default(),
                 Some(Tip::Date) => super::clock::long_date(),
                 Some(Tip::Battery) => {
                     battery.map_or_else(String::new, |b| format!("{}%", b.percent))
@@ -1053,9 +1066,29 @@ impl MenuBar {
     }
 }
 
+// Entering the tray requests a single coalesced worker pass. Crossing
+// adjacent icons or moving within one must not continuously enumerate UIA.
+fn entered_tray(previous: Option<Tip>, next: Option<Tip>) -> bool {
+    matches!(next, Some(Tip::Tray(_))) && !matches!(previous, Some(Tip::Tray(_)))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tray_hover_refreshes_once_per_visit() {
+        let mut previous = None;
+        let mut refreshes = 0;
+        for i in 0..1000 {
+            let next = Some(Tip::Tray(i / 100));
+            refreshes += usize::from(entered_tray(previous, next));
+            previous = next;
+        }
+        assert_eq!(refreshes, 1);
+        assert!(!entered_tray(previous, None));
+        assert!(entered_tray(Some(Tip::Volume), Some(Tip::Tray(2))));
+    }
 
     #[test]
     fn only_repair_a_missing_strip_on_the_same_monitor() {
