@@ -6,9 +6,17 @@ import test from "node:test";
 import { transformWithEsbuild } from "vite";
 
 const filename = fileURLToPath(new URL("../src/i18n.ts", import.meta.url));
-const { code } = await transformWithEsbuild(readFileSync(filename, "utf8"), filename, { format: "cjs" });
+const { code } = await transformWithEsbuild(
+  readFileSync(filename, "utf8"),
+  filename,
+  { format: "cjs" },
+);
 const module = { exports: {} };
-new Function("require", "module", "exports", code)(createRequire(filename), module, module.exports);
+new Function("require", "module", "exports", code)(
+  createRequire(filename),
+  module,
+  module.exports,
+);
 const { resolveLanguage, textsFor } = module.exports;
 
 test("automatic language resolves supported Windows regional locales and falls back safely", () => {
@@ -32,14 +40,28 @@ test("every language offered in Settings is understood by the shared config and 
   // fallback), so the choice would silently not stick.
   const { LANGUAGE_OPTIONS } = module.exports;
   const root = fileURLToPath(new URL("../../../", import.meta.url));
-  const config = readFileSync(`${root}crates/muelle-config/src/config.rs`, "utf8");
-  const variants = config.match(/pub enum Language \{([\s\S]*?)\n\}/)?.[1] ?? "";
+  const config = readFileSync(
+    `${root}crates/muelle-config/src/config.rs`,
+    "utf8",
+  );
+  const variants =
+    config.match(/pub enum Language \{([\s\S]*?)\n\}/)?.[1] ?? "";
   for (const { value } of LANGUAGE_OPTIONS) {
     if (value === "auto") continue;
-    const variant = value.split("-").map((part) => part[0] + part.slice(1).toLowerCase()).join("").replace(/^./, (first) => first.toUpperCase());
-    assert.match(variants, new RegExp(String.raw`^\s*${variant},`, "m"), `muelle-config Language::${variant}`);
+    const variant = value
+      .split("-")
+      .map((part) => part[0] + part.slice(1).toLowerCase())
+      .join("")
+      .replace(/^./, (first) => first.toUpperCase());
+    assert.match(
+      variants,
+      new RegExp(String.raw`^\s*${variant},`, "m"),
+      `muelle-config Language::${variant}`,
+    );
     assert.ok(
-      readFileSync(`${root}apps/dock/src/strings.rs`, "utf8").includes(`mod ${value.replace("-", "_").toLowerCase()};`),
+      readFileSync(`${root}apps/dock/src/strings.rs`, "utf8").includes(
+        `mod ${value.replace("-", "_").toLowerCase()};`,
+      ),
       `apps/dock/src/strings/${value}.rs`,
     );
   }

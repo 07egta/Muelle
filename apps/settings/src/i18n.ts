@@ -63,11 +63,16 @@ export function resolveLanguage(
 ): ResolvedLanguage {
   if (language !== "auto") return language;
   const normalized = systemLanguage.toLowerCase().replace("_", "-");
-  if (normalized.startsWith("zh-tw") || normalized.startsWith("zh-hant") || normalized.startsWith("zh-hk") || normalized.startsWith("zh-mo")) {
+  if (
+    normalized.startsWith("zh-tw") ||
+    normalized.startsWith("zh-hant") ||
+    normalized.startsWith("zh-hk") ||
+    normalized.startsWith("zh-mo")
+  ) {
     return "zh-TW";
   }
   const primary = normalized.split("-")[0];
-  return Object.hasOwn(TEXTS, primary) ? primary as ResolvedLanguage : "en";
+  return Object.hasOwn(TEXTS, primary) ? (primary as ResolvedLanguage) : "en";
 }
 
 export function textsFor(language: ResolvedLanguage): Texts {
