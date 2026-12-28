@@ -20,6 +20,8 @@ use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoUn
 const REST: Duration = Duration::from_millis(120);
 /// A list this recent is shown without reading it again.
 const FRESH: Duration = Duration::from_secs(5);
+/// Bound the number of retained shell targets and icon sets in long sessions.
+const MAX_LISTS: usize = 64;
 /// How long the menu waits for a list never read, and for a newer one.
 const WAIT_FIRST: Duration = Duration::from_millis(350);
 const WAIT_NEWER: Duration = Duration::from_millis(100);
@@ -213,6 +215,16 @@ fn work(shared: &Shared, worker: u64) {
                 let groups = (shared.read)(&id, &windows);
                 let mut state = shared.state();
                 state.reading.remove(&id);
+                if state.lists.len() >= MAX_LISTS
+                    && !state.lists.contains_key(&id)
+                    && let Some(oldest) = state
+                        .lists
+                        .iter()
+                        .min_by_key(|(_, (at, _))| *at)
+                        .map(|(key, _)| key.clone())
+                {
+                    state.lists.remove(&oldest);
+                }
                 state.lists.insert(id, (Instant::now(), groups));
                 shared.changed.notify_all();
                 state
@@ -269,6 +281,28 @@ mod tests {
         // Late, it is still kept for the next menu.
         assert!(release.send(()).is_ok());
         assert_eq!(lists.get("stuck", &[]).len(), 1);
+    }
+
+    #[test]
+    fn old_lists_are_evicted_and_can_be_read_again() {
+        let lists = JumpLists::new(|id, _| list(id));
+        let now = Instant::now();
+        {
+            let mut state = lists.0.state();
+            state.lists.insert("old".into(), (now - FRESH, list("old")));
+            for i in 1..MAX_LISTS {
+                state.lists.insert(i.to_string(), (now, list("other")));
+            }
+        }
+        assert_eq!(lists.get("new", &[]).len(), 1);
+        {
+            let state = lists.0.state();
+            assert_eq!(state.lists.len(), MAX_LISTS);
+            assert!(!state.lists.contains_key("old"));
+            assert!(state.lists.contains_key("new"));
+        }
+        assert_eq!(lists.get("old", &[]).len(), 1);
+        assert_eq!(lists.0.state().lists.len(), MAX_LISTS);
     }
 
     #[test]
