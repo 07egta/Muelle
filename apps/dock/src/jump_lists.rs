@@ -43,7 +43,7 @@ struct State {
     wanted: Option<Request>,
     /// What each thread is reading, by app. An app whose read is stuck stays
     /// here, so it is not asked for again.
-    reading: HashMap<String, Instant>,
+    reading: HashMap<String, (u64, Instant)>,
     lists: HashMap<String, (Instant, Vec<Group>)>,
     /// The thread that takes requests; an older one ends after its read.
     worker: u64,
@@ -151,13 +151,13 @@ impl JumpLists {
             windows: windows(),
             due: Instant::now() + delay,
         });
-        let stuck = state
-            .reading
-            .values()
-            .all(|started| started.elapsed() > STUCK);
-        // The first request, or every thread is held by a read that hangs.
-        if state.worker == 0 || (stuck && !state.reading.is_empty()) {
-            for app in state.reading.keys() {
+        // A retired worker can stay blocked even when its replacement is idle.
+        // Only replace the worker currently responsible for the queue.
+        let stuck = state.reading.iter().find_map(|(id, (worker, started))| {
+            (*worker == state.worker && started.elapsed() > STUCK).then_some(id)
+        });
+        if state.worker == 0 || stuck.is_some() {
+            if let Some(app) = stuck {
                 muelle_shell::log::line(&format!(
                     "lista de accesos de `{app}`: Windows no responde; se sigue sin ella"
                 ));
@@ -209,7 +209,7 @@ fn work(shared: &Shared, worker: u64) {
                 let Some(Request { id, windows, .. }) = state.wanted.take() else {
                     continue;
                 };
-                state.reading.insert(id.clone(), Instant::now());
+                state.reading.insert(id.clone(), (worker, Instant::now()));
                 // Never hold the state while calling shell extensions.
                 drop(state);
                 let groups = (shared.read)(&id, &windows);
@@ -273,6 +273,8 @@ mod tests {
         assert!(asked.elapsed() < WAIT_FIRST * 3);
         thread::sleep(STUCK);
         assert_eq!(lists.get("other", &[]).len(), 1);
+        // A healthy replacement can handle further requests while the first read hangs.
+        assert_eq!(lists.get("third", &[]).len(), 1);
         // Asked again, it does not hold another thread.
         assert!(lists.get("stuck", &[]).is_empty());
         assert_eq!(lists.0.state().worker, 2);

@@ -10,15 +10,37 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- If an app stops responding, other jump lists reuse the same replacement worker.
+- Clarify Russian labels for glass themes, Start and the menu bar.
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
 - The Dock keeps jump lists for up to 64 apps to limit memory use over long sessions.
+- Hovering the tray refreshes its icons and shows the status text from Windows.
+- The menu bar stops retrying a completed hide if Windows denies cursor access.
+- Group Steam and registered Squirrel apps with their launchers and skip Windows dialog hosts.
+- Claude Code's notices can play a sound, one when it finishes and another when it
+  needs you. Off by default, and silent in Do Not Disturb (#404).
+- The bell shows Do Not Disturb when it was already on as Muelle started.
+- **Per-app volume in the menu bar and the Dock**: click the small tab beside
+  the volume slider to adjust or mute individual apps without changing the
+  slider's size (#367).
 
 ### Español
 
+- Si una app deja de responder, las otras listas reutilizan el mismo hilo de trabajo.
+- Aclaramos en ruso los nombres de los temas de cristal, Inicio y la barra de menús.
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
 - El Dock guarda listas de hasta 64 aplicaciones para limitar el uso de memoria.
+- Al pasar el cursor por la bandeja se actualizan los iconos y se muestra su estado.
+- La barra deja de repetir una ocultación completada si Windows deniega el acceso al cursor.
+- Agrupamos Steam y las aplicaciones Squirrel registradas con sus lanzadores y omitimos los procesos de los diálogos de Windows.
+- Los avisos de Claude Code pueden sonar, con un sonido cuando termina y otro
+  cuando te necesita. Desactivado por defecto, y en silencio con No molestar (#404).
+- La campana muestra No molestar si ya estaba activado al iniciar Muelle.
+- **Volumen por aplicación en la barra superior y el Dock**: pulsa la pequeña
+  pestaña junto al deslizador de volumen para ajustar o silenciar cada
+  aplicación sin cambiar el tamaño del deslizador (#367).
 
 ## [0.1.55]
 
