@@ -1694,6 +1694,7 @@ fn changing_ui_language_redraws_unchanged_menu_bar_content() -> Result<()> {
         Language::Pt,
         Language::Ru,
         Language::Tr,
+        Language::It,
         Language::Es,
     ] {
         let previous = bar.surface.Children()?.First()?.Current()?;
@@ -2920,5 +2921,38 @@ fn native_notice_opens_and_closes_on_every_visible_bar() -> Result<()> {
     bar.set_visible(false)?;
     bar.spread_notice(&gfx, Some(&notice))?;
     assert!(!up(&bar) && up(&bar.mirrors[0]));
+    Ok(())
+}
+
+#[test]
+#[ignore = "Requires Windows desktop composition"]
+fn denied_cursor_does_not_leave_the_hide_timer_spinning() -> Result<()> {
+    use windows::Win32::System::WinRT::{
+        CreateDispatcherQueueController, DQTAT_COM_STA, DQTYPE_THREAD_CURRENT,
+        DispatcherQueueOptions,
+    };
+    // SAFETY: The dispatcher and bar belong to this test thread.
+    let _queue = unsafe {
+        CreateDispatcherQueueController(DispatcherQueueOptions {
+            dwSize: size_of::<DispatcherQueueOptions>() as u32,
+            threadType: DQTYPE_THREAD_CURRENT,
+            apartmentType: DQTAT_COM_STA,
+        })?
+    };
+    let gfx = Gfx::new()?;
+    let mut bar = MenuBar::create(&gfx, true, true, MenuBarWidgets::default())?;
+    bar.hide_until = Some(Instant::now());
+    let mut reads = 0;
+    let mut errors = 0;
+    for _ in 0..26 {
+        let result = bar.finish_hide_using(&gfx, None, || {
+            reads += 1;
+            Err(windows::core::Error::from_hresult(
+                windows::Win32::Foundation::E_ACCESSDENIED,
+            ))
+        });
+        errors += usize::from(result.is_err());
+    }
+    assert_eq!((reads, errors, bar.hide_until.is_some()), (1, 0, false));
     Ok(())
 }

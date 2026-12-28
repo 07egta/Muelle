@@ -193,6 +193,7 @@ fn supported_languages_round_trip_without_changing_other_settings() -> Result<()
         ("ko", Language::Ko),
         ("fa", Language::Fa),
         ("tr", Language::Tr),
+        ("it", Language::It),
     ] {
         let value = serde_json::json!({"language": code, "iconSize": 56});
         let config: Config = serde_json::from_value(value)?;
@@ -739,6 +740,15 @@ fn dock_usage_is_opt_in_apart_from_the_bar_and_can_go_anywhere() {
         dragged.dock_widgets_showing(|widget| widget != Usage),
         [Weather]
     );
+}
+
+#[test]
+fn the_notice_sound_is_opt_in_and_needs_the_notices() {
+    let read = |json: &str| serde_json::from_str::<Config>(json).unwrap_or_default();
+    assert!(!read("{}").claude_notice_sound());
+    assert!(read(r#"{"menuBarIslandAiNoticesSound":true}"#).claude_notice_sound());
+    let off = read(r#"{"menuBarIslandAiNoticesSound":true,"menuBarIslandAiNotices":false}"#);
+    assert!(!off.claude_notice_sound() && off.menu_bar_island_ai_notices_sound);
 }
 
 #[test]

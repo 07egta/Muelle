@@ -93,7 +93,7 @@ impl Fixture {
             icons: Visuals::new(visual, ASSETS_READY)?,
             downloads: None,
             bin_full: false,
-            _bin_watch: None,
+            bin_watch: None,
             _saver_watch: power::SaverWatch::new(input.0 as isize),
             pin_watch: None,
             badge_watch: None,
@@ -959,4 +959,23 @@ fn an_app_on_another_display_hides_the_intelligent_dock() {
             was_hidden
         ));
     }
+}
+
+#[test]
+#[ignore = "Hidden test Dock; simulates state changes without emptying the Recycle Bin"]
+fn bin_keeps_scene_when_contents_change() -> Result<()> {
+    let _queue = queue()?;
+    let mut fixture = Fixture::new()?;
+    let app = &mut fixture.app;
+    quiet_dock(app);
+    app.config.show_trash = true;
+    app.refresh()?;
+    let mut replaced = 0;
+    for _ in 0..20 {
+        let root = app.target.Root()?;
+        app.set_bin_full(!app.bin_full)?;
+        replaced += usize::from(root != app.target.Root()?);
+    }
+    assert_eq!(replaced, 0);
+    Ok(())
 }
