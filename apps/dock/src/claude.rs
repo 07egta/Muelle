@@ -27,6 +27,10 @@ use windows::{
     core::{BOOL, PCWSTR},
 };
 
+mod sound;
+
+pub use sound::Chime;
+
 /// Tells the dock that the notices changed.
 pub const CHANGED: u32 = WM_APP + 40;
 /// The command line that makes Muelle act as Claude Code's hook.
@@ -591,7 +595,7 @@ mod tests {
         Ok(dir)
     }
 
-    fn notice(key: &str, kind: Kind, created_ms: u64, expires_ms: u64) -> Notice {
+    pub(super) fn notice(key: &str, kind: Kind, created_ms: u64, expires_ms: u64) -> Notice {
         Notice {
             key: key.into(),
             session: key.into(),
