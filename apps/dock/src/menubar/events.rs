@@ -256,7 +256,20 @@ impl MenuBar {
             return Ok(());
         }
         if let Some(mut look) = self.look.clone() {
-            look.tray = self.tray_snapshot();
+            let snapshot = self.tray_snapshot();
+            if let Some(tip) = &mut self.status_tip
+                && let Some(status_tip::Tip::Tray(id)) = tip.showing()
+            {
+                let previous = look.tray.icons().iter().find(|icon| icon.id == id);
+                if let Some(icon) = snapshot.icons().iter().find(|icon| icon.id == id) {
+                    if previous.is_none_or(|old| old.name != icon.name) {
+                        tip.retell(self.bounds.bottom - self.bounds.top, icon.name.clone());
+                    }
+                } else {
+                    tip.cover_rect(None, String::new);
+                }
+            }
+            look.tray = snapshot;
             self.apply_look(gfx, look)?;
         }
         Ok(())

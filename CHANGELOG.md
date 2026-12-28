@@ -11,10 +11,14 @@ copia la sección de la versión que se publica a la release de GitHub.
 ### English
 
 - Closing a Windows panel now ends its previous menu bar placement request.
+- The Dock keeps its scene when the Recycle Bin fills or empties.
 - If an app stops responding, other jump lists reuse the same replacement worker.
 - Clarify Russian labels for glass themes, Start and the menu bar.
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
+- The Dock keeps jump lists for up to 64 apps to limit memory use over long sessions.
+- Hovering the tray refreshes its icons and shows the status text from Windows.
+- The menu bar stops retrying a completed hide if Windows denies cursor access.
 - Group Steam and registered Squirrel apps with their launchers and skip Windows dialog hosts.
 - Claude Code's notices can play a sound, one when it finishes and another when it
   needs you. Off by default, and silent in Do Not Disturb (#404).
@@ -26,10 +30,14 @@ copia la sección de la versión que se publica a la release de GitHub.
 ### Español
 
 - Al cerrar un panel de Windows se cancela su solicitud de posición anterior.
+- El Dock conserva la escena al llenar o vaciar la Papelera.
 - Si una app deja de responder, las otras listas reutilizan el mismo hilo de trabajo.
 - Aclaramos en ruso los nombres de los temas de cristal, Inicio y la barra de menús.
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
+- El Dock guarda listas de hasta 64 aplicaciones para limitar el uso de memoria.
+- Al pasar el cursor por la bandeja se actualizan los iconos y se muestra su estado.
+- La barra deja de repetir una ocultación completada si Windows deniega el acceso al cursor.
 - Agrupamos Steam y las aplicaciones Squirrel registradas con sus lanzadores y omitimos los procesos de los diálogos de Windows.
 - Los avisos de Claude Code pueden sonar, con un sonido cuando termina y otro
   cuando te necesita. Desactivado por defecto, y en silencio con No molestar (#404).

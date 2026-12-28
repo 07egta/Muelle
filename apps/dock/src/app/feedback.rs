@@ -415,8 +415,10 @@ impl App {
         }
         let emptied = self.bin_full && !full;
         self.bin_full = full;
-        self.assets.remove(recycle_bin::PARSING_NAME);
-        self.refresh()?;
+        if !self.update_bin_icon()? {
+            self.assets.remove(recycle_bin::PARSING_NAME);
+            self.refresh()?;
+        }
         // Emptied: a proud hop on the recycle bin itself.
         if emptied
             && self
