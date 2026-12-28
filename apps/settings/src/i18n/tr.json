@@ -163,6 +163,8 @@
   "menuBarClockDay": "Gün ve saat",
   "menuBarClockTime": "Yalnızca saat",
   "menuBarIslandAiNoticesHint": "Claude Code işini bitirdiğinde veya yanıtınızı beklediğinde, yalnızca başka bir uygulamadayken gösterilir ve açmak için bir düğme sunar. Açıldığında Claude Code ayarlarına Muelle kancalarını ekler (yedeği saklanır); kapatıldığında kaldırır.",
+  "menuBarIslandAiNoticesSound": "Ses çal",
+  "menuBarIslandAiNoticesSoundHint": "Claude bitirdiğinde bir ses, size ihtiyaç duyduğunda başka bir ses. Rahatsız Etmeyin açıkken sessizdir.",
   "menuBarShelf": "Raf",
   "menuBarShelfHint": "Kopyasını saklamak için dosyaları adaya bırakın, ardından istediğiniz uygulamaya sürükleyin. Dosya başına en fazla 512 MB, toplamda 2 GB; Muelle’den çıkınca boşaltılır.",
   "musicVisualizer": "Müzik görselleştirici",

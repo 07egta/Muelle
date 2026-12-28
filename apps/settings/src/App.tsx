@@ -1320,7 +1320,7 @@ export function App() {
                 >
                   <Toggle
                     label={t.holidayTheme}
-                    checked={config.holidayTheme ?? true}
+                    checked={config.holidayTheme ?? false}
                     onChange={(holidayTheme) => update({ holidayTheme })}
                   />
                 </Row>
@@ -1693,11 +1693,14 @@ export function App() {
                     }
                   />
                 </SubRow>
-                <Row
-                  icon={<DockCardIcon widget="monitor" config={config} />}
-                  label={t.dockSystemMonitor}
-                  hint={t.dockSystemMonitorHint}
-                >
+                <SubRow label={t.menuBarIslandAiNoticesSound} hint={t.menuBarIslandAiNoticesSoundHint} open={(config.dockUsage ?? false) && (config.menuBarIslandAiNotices ?? true)}>
+                  <Toggle
+                    label={t.menuBarIslandAiNoticesSound}
+                    checked={config.menuBarIslandAiNoticesSound ?? false}
+                    onChange={(menuBarIslandAiNoticesSound) => update({ menuBarIslandAiNoticesSound })}
+                  />
+                </SubRow>
+                <Row icon={<DockCardIcon widget="monitor" config={config} />} label={t.dockSystemMonitor} hint={t.dockSystemMonitorHint}>
                   <Toggle
                     label={t.dockSystemMonitor}
                     checked={config.dockSystemMonitor ?? false}
@@ -2374,6 +2377,13 @@ export function App() {
                     onChange={(menuBarIslandAiNotices) =>
                       update({ menuBarIslandAiNotices })
                     }
+                  />
+                </SubRow>
+                <SubRow label={t.menuBarIslandAiNoticesSound} hint={t.menuBarIslandAiNoticesSoundHint} open={config.menuBar && (config.menuBarIslandAiNotices ?? true)}>
+                  <Toggle
+                    label={t.menuBarIslandAiNoticesSound}
+                    checked={config.menuBarIslandAiNoticesSound ?? false}
+                    onChange={(menuBarIslandAiNoticesSound) => update({ menuBarIslandAiNoticesSound })}
                   />
                 </SubRow>
                 {/* Files dropped anywhere on the bar land on the shelf, with or without an island. */}

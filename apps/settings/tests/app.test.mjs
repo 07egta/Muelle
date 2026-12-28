@@ -34,29 +34,9 @@ for (const file of readdirSync(source).filter((name) => /\.tsx?$/.test(name))) {
     }),
   );
 }
-const texts = Object.fromEntries(
-  [
-    "en",
-    "es",
-    "fr",
-    "de",
-    "zh",
-    "zh-TW",
-    "hi",
-    "ar",
-    "bn",
-    "pt",
-    "ru",
-    "ko",
-    "fa",
-    "tr",
-  ].map((language) => [
-    language,
-    JSON.parse(
-      readFileSync(path.join(source, "i18n", `${language}.json`), "utf8"),
-    ),
-  ]),
-);
+const texts = Object.fromEntries(["en", "es", "fr", "de", "zh", "zh-TW", "hi", "ar", "bn", "pt", "ru", "ko", "fa", "tr", "it"].map((language) => [
+  language, JSON.parse(readFileSync(path.join(source, "i18n", `${language}.json`), "utf8")),
+]));
 const base = {
   language: "en",
   menuBar: true,
@@ -1089,6 +1069,7 @@ test("retired Windows status-item overrides expose no controls and create no sav
           [
             texts[language].islandShow,
             texts[language].menuBarIslandAiNotices,
+            texts[language].menuBarIslandAiNoticesSound,
             texts[language].menuBarShelf,
             texts[language].menuBarUsageSeparate,
             texts[language].islandHoverExpand,
@@ -3782,6 +3763,26 @@ test("dock usage card is off by default and does not touch the menu bar's own us
     assert.equal(notices.props.open, true);
   } finally {
     cleanup();
+  }
+});
+
+test("the notice sound is off by default and keeps its choice while the notices are off", async () => {
+  const t = texts.en;
+  for (const [section, base] of [["island", { menuBar: true }], ["dock", { menuBar: false, dockUsage: true }]]) {
+    const view = fixture(section, base);
+    const cleanup = await view.mount();
+    const find = (label, key) => [...elements(view.body())].find((node) => node.props.label === label && key in node.props).props[key];
+    try {
+      assert.equal(find(t.menuBarIslandAiNoticesSound, "open"), true, section);
+      assert.equal(find(t.menuBarIslandAiNoticesSound, "checked"), false, section);
+      view.change(t.menuBarIslandAiNoticesSound, true);
+      view.fire(32); await settle();
+      view.change(t.menuBarIslandAiNotices, false);
+      view.fire(32); await settle();
+      assert.equal(find(t.menuBarIslandAiNoticesSound, "open"), false, section);
+      assert.equal(find(t.menuBarIslandAiNoticesSound, "checked"), true, section);
+      assert.deepEqual(view.calls, [{ menuBarIslandAiNoticesSound: true }, { menuBarIslandAiNotices: false }]);
+    } finally { cleanup(); }
   }
 });
 

@@ -263,6 +263,11 @@ const TRIM_TIMER: usize = 4;
 const TRIM_DELAY_MS: u32 = 3000;
 const BIN_TIMER: usize = 5;
 const BIN_DELAY_MS: u32 = 300;
+/// Explorer delivers the recycle bin's changes, and forgets who asked for them
+/// when it restarts. The new one is asked once its desktop had time to start,
+/// and again at this pace until it takes the request.
+const BIN_WATCH_TIMER: usize = 37;
+const BIN_WATCH_DELAY_MS: u32 = 1000;
 const HIDE_TIMER: usize = 6;
 const HIDE_DELAY_MS: u32 = 300;
 /// Looks again at a leave reported while the pointer is over the dock (see
@@ -980,7 +985,7 @@ pub(crate) struct App {
     icons: Visuals,
     downloads: Option<String>,
     bin_full: bool,
-    _bin_watch: Option<BinWatch>,
+    bin_watch: Option<BinWatch>,
     /// Energy saver on or off: glass follows (see `system::transparency_enabled`).
     _saver_watch: power::SaverWatch,
     /// Hears pins and unpins on the Windows taskbar.
@@ -989,7 +994,8 @@ pub(crate) struct App {
     /// Reads the badges apps keep in Windows' notification platform (issue
     /// #74), while Windows shows taskbar badges.
     app_badges: Option<muelle_shell::app_badges::Watch>,
-    /// Whether Windows holds notifications back, while a bell is shown.
+    /// Whether Windows holds notifications back, while a bell is shown or
+    /// Claude Code's notices sound.
     quiet: Option<muelle_shell::quiet::Watch>,
     /// Each app's badge from there, by its AppUserModelID.
     badge_counts: HashMap<String, muelle_shell::app_badges::Badge>,
@@ -1145,7 +1151,7 @@ mod stage_key_tests {
             top_inset: 0,
             scale: 1.0,
             look: crate::appearance::resolve(muelle_config::Appearance::Dark, false, false),
-            holiday_theme: true,
+            holiday_theme: false,
             bin_full: false,
             auto_hide: false,
             smart_hide: false,

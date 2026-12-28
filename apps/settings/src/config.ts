@@ -15,7 +15,8 @@ export type Language =
   | "ru"
   | "ko"
   | "fa"
-  | "tr";
+  | "tr"
+  | "it";
 export type IslandStyle = "notch" | "bubble";
 export type PlayerStyle = "classic" | "card";
 export type IslandPosition = "left" | "center" | "right";
@@ -359,6 +360,8 @@ export interface Config {
   menuBarIslandDarkPopups?: boolean;
   /** Claude Code notices in the bar; off by default, installs its hooks. */
   menuBarIslandAiNotices?: boolean;
+  /** A short sound with each of those notices; off by default. */
+  menuBarIslandAiNoticesSound?: boolean;
   /** Files dropped on the island are kept as copies to drag elsewhere; off by default. */
   menuBarShelf?: boolean;
   showIndicators: boolean;
