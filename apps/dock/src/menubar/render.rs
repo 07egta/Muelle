@@ -683,7 +683,7 @@ impl MenuBar {
                         && prev_panel == look.panel
                         && prev_expanded == Some(false)
                     {
-                        let _ = animate_detached_mixer_expand(
+                        let _ = volume_mixer::animate_detached_mixer_expand(
                             gfx,
                             &mixer_group,
                             layout,
@@ -709,14 +709,14 @@ impl MenuBar {
                     bounding_span.right = bounding_span.right.max(layout.tab.right);
                     if system::animations_enabled() && prev_panel == look.panel {
                         if prev_had_apps == Some(false) {
-                            let _ = animate_detached_tab_appear(
+                            let _ = volume_mixer::animate_detached_tab_appear(
                                 gfx,
                                 &mixer_group,
                                 layout.side,
                                 px(6.0),
                             );
                         } else if prev_expanded == Some(true) {
-                            let _ = animate_detached_tab_settle(gfx, &mixer_group);
+                            let _ = volume_mixer::animate_detached_tab_settle(gfx, &mixer_group);
                         }
                     }
                 }
@@ -1525,108 +1525,6 @@ fn animate_volume_enter(
 
     visual.StartAnimation(h!("Scale"), &scale)?;
     visual.StartAnimation(h!("Offset.Y"), &slide)?;
-    visual.StartAnimation(h!("Opacity"), &fade)?;
-    Ok(())
-}
-
-fn animate_detached_mixer_expand(
-    gfx: &Gfx,
-    visual: &ContainerVisual,
-    layout: volume_mixer::VerticalVolumeLayout,
-    panel_top: f32,
-    panel_h: f32,
-    radius: f32,
-    scale: f32,
-) -> Result<()> {
-    let Some(mixer_span) = layout.mixer else {
-        return Ok(());
-    };
-    let c = &gfx.compositor;
-    let ease =
-        c.CreateCubicBezierEasingFunction(Vector2::new(0.22, 1.0), Vector2::new(0.36, 1.0))?;
-    let shadow_pad = (20.0 * scale).round();
-    let clip_geom = c.CreateRoundedRectangleGeometry()?;
-    let clip_radius = radius + shadow_pad;
-    clip_geom.SetCornerRadius(Vector2::new(clip_radius, clip_radius))?;
-
-    let start_offset = Vector2::new(
-        layout.tab.left.round() - shadow_pad,
-        panel_top + layout.tab_top_offset - shadow_pad,
-    );
-    let end_offset = Vector2::new(mixer_span.left.round() - shadow_pad, panel_top - shadow_pad);
-    let start_size = Vector2::new(
-        layout.tab.width() + 2.0 * shadow_pad,
-        layout.tab_height + 2.0 * shadow_pad,
-    );
-    let end_size = Vector2::new(
-        mixer_span.width() + 2.0 * shadow_pad,
-        panel_h + 2.0 * shadow_pad,
-    );
-    clip_geom.SetOffset(end_offset)?;
-    clip_geom.SetSize(end_size)?;
-    visual.SetClip(&c.CreateGeometricClipWithGeometry(&clip_geom)?)?;
-
-    let motion = TimeSpan {
-        Duration: 220 * 10_000,
-    };
-    let offset_anim = c.CreateVector2KeyFrameAnimation()?;
-    offset_anim.SetDuration(motion)?;
-    offset_anim.InsertKeyFrame(0.0, start_offset)?;
-    offset_anim.InsertKeyFrameWithEasingFunction(1.0, end_offset, &ease)?;
-    clip_geom.StartAnimation(h!("Offset"), &offset_anim)?;
-
-    let size_anim = c.CreateVector2KeyFrameAnimation()?;
-    size_anim.SetDuration(motion)?;
-    size_anim.InsertKeyFrame(0.0, start_size)?;
-    size_anim.InsertKeyFrameWithEasingFunction(1.0, end_size, &ease)?;
-    clip_geom.StartAnimation(h!("Size"), &size_anim)?;
-    Ok(())
-}
-
-fn animate_detached_tab_appear(
-    gfx: &Gfx,
-    visual: &ContainerVisual,
-    side: volume_mixer::MixerSide,
-    slide_px: f32,
-) -> Result<()> {
-    let c = &gfx.compositor;
-    let ease =
-        c.CreateCubicBezierEasingFunction(Vector2::new(0.22, 1.0), Vector2::new(0.36, 1.0))?;
-    let motion = TimeSpan {
-        Duration: 160 * 10_000,
-    };
-    let slide = c.CreateScalarKeyFrameAnimation()?;
-    slide.SetDuration(motion)?;
-    slide.InsertKeyFrame(
-        0.0,
-        if side == volume_mixer::MixerSide::Right {
-            -slide_px
-        } else {
-            slide_px
-        },
-    )?;
-    slide.InsertKeyFrameWithEasingFunction(1.0, 0.0, &ease)?;
-
-    let fade = c.CreateScalarKeyFrameAnimation()?;
-    fade.SetDuration(motion)?;
-    fade.InsertKeyFrame(0.0, 0.0)?;
-    fade.InsertKeyFrameWithEasingFunction(1.0, 1.0, &ease)?;
-
-    visual.StartAnimation(h!("Offset.X"), &slide)?;
-    visual.StartAnimation(h!("Opacity"), &fade)?;
-    Ok(())
-}
-
-fn animate_detached_tab_settle(gfx: &Gfx, visual: &ContainerVisual) -> Result<()> {
-    let c = &gfx.compositor;
-    let ease =
-        c.CreateCubicBezierEasingFunction(Vector2::new(0.22, 1.0), Vector2::new(0.36, 1.0))?;
-    let fade = c.CreateScalarKeyFrameAnimation()?;
-    fade.SetDuration(TimeSpan {
-        Duration: 140 * 10_000,
-    })?;
-    fade.InsertKeyFrame(0.0, 0.45)?;
-    fade.InsertKeyFrameWithEasingFunction(1.0, 1.0, &ease)?;
     visual.StartAnimation(h!("Opacity"), &fade)?;
     Ok(())
 }
