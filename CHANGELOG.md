@@ -13,6 +13,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Clarify Russian labels for glass themes, Start and the menu bar.
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
+- Group Steam and registered Squirrel apps with their launchers and skip Windows dialog hosts.
 - Claude Code's notices can play a sound, one when it finishes and another when it
   needs you. Off by default, and silent in Do Not Disturb (#404).
 - The bell shows Do Not Disturb when it was already on as Muelle started.
@@ -25,6 +26,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Aclaramos en ruso los nombres de los temas de cristal, Inicio y la barra de menús.
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
+- Agrupamos Steam y las aplicaciones Squirrel registradas con sus lanzadores y omitimos los procesos de los diálogos de Windows.
 - Los avisos de Claude Code pueden sonar, con un sonido cuando termina y otro
   cuando te necesita. Desactivado por defecto, y en silencio con No molestar (#404).
 - La campana muestra No molestar si ya estaba activado al iniciar Muelle.
