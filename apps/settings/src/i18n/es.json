@@ -163,6 +163,8 @@
   "menuBarClockDay": "Día y hora",
   "menuBarClockTime": "Solo hora",
   "menuBarIslandAiNoticesHint": "Avisa cuando Claude Code termina o necesita tu respuesta, solo si estás en otra aplicación, con un botón para abrirlo. Al activarlo agrega los avisos de Muelle a la configuración de Claude Code (se guarda una copia); al desactivarlo los quita.",
+  "menuBarIslandAiNoticesSound": "Reproducir un sonido",
+  "menuBarIslandAiNoticesSoundHint": "Uno cuando Claude termina y otro cuando te necesita. En silencio con No molestar.",
   "menuBarShelf": "Estantería",
   "menuBarShelfHint": "Suelta archivos sobre la isla para guardar una copia y arrástralos después a cualquier aplicación. Hasta 512 MB por archivo y 2 GB en total; se vacía al salir de Muelle.",
   "musicVisualizer": "Visualizador de música",
