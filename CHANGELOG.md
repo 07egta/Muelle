@@ -16,6 +16,8 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Clarify Russian labels for glass themes, Start and the menu bar.
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
+- The Recycle Bin in the Dock follows its contents again after Windows Explorer
+  restarts. Until Muelle was reopened, it kept its full icon after being emptied.
 - Settings now queues repeat launches and logs window creation failures.
 - The Dock keeps jump lists for up to 64 apps to limit memory use over long sessions.
 - Hovering the tray refreshes its icons and shows the status text from Windows.
@@ -36,6 +38,8 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Aclaramos en ruso los nombres de los temas de cristal, Inicio y la barra de menús.
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
+- La Papelera del Dock vuelve a seguir su contenido después de que se reinicie el
+  Explorador de Windows. Hasta reabrir Muelle, seguía llena al vaciarla.
 - Ajustes pone en cola las aperturas repetidas y registra los fallos al crear la ventana.
 - El Dock guarda listas de hasta 64 aplicaciones para limitar el uso de memoria.
 - Al pasar el cursor por la bandeja se actualizan los iconos y se muestra su estado.

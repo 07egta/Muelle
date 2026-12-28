@@ -93,7 +93,7 @@ impl Fixture {
             icons: Visuals::new(visual, ASSETS_READY)?,
             downloads: None,
             bin_full: false,
-            _bin_watch: None,
+            bin_watch: None,
             _saver_watch: power::SaverWatch::new(input.0 as isize),
             pin_watch: None,
             badge_watch: None,
