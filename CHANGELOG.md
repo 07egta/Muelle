@@ -10,6 +10,10 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- Desktop icons go back to their own display after an external screen is unplugged,
+  plugged in again or swapped, and after a restart (#292).
+- If the Dock ever stops responding, its log now says what it was doing and what it
+  was waiting for (#387).
 - Muelle is available in Italian: the Dock, the menu bar, Search and Launchpad,
   the weather, the postcards and Settings.
 - Closing a Windows panel now ends its previous menu bar placement request.
@@ -34,6 +38,10 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### Español
 
+- Los iconos del escritorio vuelven a su pantalla al desconectar, reconectar o cambiar
+  un monitor externo, y también después de reiniciar (#292).
+- Si el Dock deja de responder, su registro dice ahora qué estaba haciendo y a qué
+  esperaba (#387).
 - Muelle está disponible en italiano: el Dock, la barra superior, Búsqueda y
   Launchpad, el clima, las postales y Ajustes.
 - Al cerrar un panel de Windows se cancela su solicitud de posición anterior.

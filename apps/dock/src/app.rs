@@ -1223,13 +1223,17 @@ pub(crate) fn app_busy() -> bool {
 
 /// Runs `action` on the app and logs failures; a transient failure must not
 /// terminate the dock.
-pub(crate) fn with_app(what: &str, action: impl FnOnce(&mut App) -> Result<()>) {
+pub(crate) fn with_app(what: &'static str, action: impl FnOnce(&mut App) -> Result<()>) {
     with_app_then(what, |app| action(app).map(|()| None));
 }
 
 /// Like `with_app`, but `action` can request work to perform after releasing
 /// the app state (see [`Outside`]).
-pub(crate) fn with_app_then(what: &str, action: impl FnOnce(&mut App) -> Result<Option<Outside>>) {
+pub(crate) fn with_app_then(
+    what: &'static str,
+    action: impl FnOnce(&mut App) -> Result<Option<Outside>>,
+) {
+    let before = crate::hang::doing(what);
     let outside = APP.with(|cell| {
         // Modal calls run outside the borrow, so this should not happen. If it
         // does, discard the message rather than terminating the dock.
@@ -1255,4 +1259,5 @@ pub(crate) fn with_app_then(what: &str, action: impl FnOnce(&mut App) -> Result<
     if let Some(outside) = outside {
         run_outside(outside);
     }
+    crate::hang::doing(before);
 }

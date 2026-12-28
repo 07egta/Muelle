@@ -217,7 +217,7 @@ pub(super) unsafe extern "system" fn on_win_event(
 
 /// Like `with_app`, for callers that need a value back (OLE callbacks).
 pub(super) fn with_app_value<T: Default>(
-    what: &str,
+    what: &'static str,
     action: impl FnOnce(&mut App) -> Result<T>,
 ) -> T {
     let mut value = T::default();
@@ -1131,6 +1131,10 @@ pub(super) unsafe extern "system" fn wndproc(
         // belonged to the old one. Nothing is dropped (issue #120).
         WM_DPICHANGED if app_busy() => {}
         WM_SETTINGCHANGE | WM_DISPLAYCHANGE | WM_DPICHANGED => {
+            // Before the dock reserves its space on the new displays.
+            if msg == WM_DISPLAYCHANGE && hwnd == main_window() {
+                muelle_shell::desktop_icons::displays_changed();
+            }
             with_app("entorno del popup del clima", |app| {
                 app.weather_environment_changed(matches!(msg, WM_DISPLAYCHANGE | WM_DPICHANGED));
                 Ok(())
