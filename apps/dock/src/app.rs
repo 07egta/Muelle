@@ -994,7 +994,8 @@ pub(crate) struct App {
     /// Reads the badges apps keep in Windows' notification platform (issue
     /// #74), while Windows shows taskbar badges.
     app_badges: Option<muelle_shell::app_badges::Watch>,
-    /// Whether Windows holds notifications back, while a bell is shown.
+    /// Whether Windows holds notifications back, while a bell is shown or
+    /// Claude Code's notices sound.
     quiet: Option<muelle_shell::quiet::Watch>,
     /// Each app's badge from there, by its AppUserModelID.
     badge_counts: HashMap<String, muelle_shell::app_badges::Badge>,

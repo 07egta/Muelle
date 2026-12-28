@@ -432,8 +432,10 @@ impl App {
         }
         let emptied = self.bin_full && !full;
         self.bin_full = full;
-        self.assets.remove(recycle_bin::PARSING_NAME);
-        self.refresh()?;
+        if !self.update_bin_icon()? {
+            self.assets.remove(recycle_bin::PARSING_NAME);
+            self.refresh()?;
+        }
         // Emptied: a proud hop on the recycle bin itself.
         if emptied
             && self
@@ -518,7 +520,7 @@ impl App {
         crate::overlays::start(window);
         let has_bell =
             self.config.menu_bar_notifications && (self.config.menu_bar || self.config.dock_status);
-        if !has_bell {
+        if !has_bell && !self.config.claude_notice_sound() {
             self.quiet = None;
         } else if self.quiet.is_none() {
             self.quiet = Some(muelle_shell::quiet::Watch::start(
