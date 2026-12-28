@@ -53,7 +53,7 @@ jobs:
         working-directory: apps/settings
         run: |
           pnpm install --frozen-lockfile
-          bun test
+          bun run test
           bun run build
 
       - run: cargo fmt --all --check

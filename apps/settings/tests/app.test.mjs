@@ -297,7 +297,11 @@ function fixture(
               art: { src: "data:,", width: 26, height: 19 },
             };
           case "mascot_makers":
-            return [];
+            return galleryNative.makers ?? [];
+          case "create_mascot":
+            return galleryNative.createMascot?.(args);
+          case "cancel_mascot":
+            return;
           case "published_mascot":
             return null;
           case "publish_mascot":
@@ -2292,7 +2296,7 @@ test("dock shimmer can be disabled without changing other dock choices", async (
   }
 });
 
-test("the holiday theme can be turned off without changing other dock choices", async () => {
+test("the holiday theme is off until turned on, without changing other dock choices", async () => {
   const view = fixture("dock");
   const unmount = await view.mount();
   try {
@@ -2300,11 +2304,11 @@ test("the holiday theme can be turned off without changing other dock choices", 
       (node) =>
         node.props.label === texts.en.holidayTheme && "checked" in node.props,
     );
-    assert.equal(theme.props.checked, true);
-    view.change(texts.en.holidayTheme, false);
+    assert.equal(theme.props.checked, false);
+    view.change(texts.en.holidayTheme, true);
     view.fire(32);
     await settle();
-    assert.deepEqual(view.calls, [{ holidayTheme: false }]);
+    assert.deepEqual(view.calls, [{ holidayTheme: true }]);
   } finally {
     unmount();
   }
@@ -4003,4 +4007,55 @@ test("the answer of a publish is only shown for the mascot it was about", async 
       other,
     );
   }
+});
+
+test("mascot maker requires a description to copy the prompt and uses text shimmer while working", async () => {
+  const t = texts.en;
+  let resolveMascot;
+  const view = fixture("mascotMaker", { mascotDesign: null }, undefined, {
+    makers: ["claude"],
+    createMascot: () =>
+      new Promise((resolve) => {
+        resolveMascot = resolve;
+      }),
+  });
+  await view.mount();
+  const findButton = (label) =>
+    [...elements(view.render())].find(
+      (node) =>
+        node.type === "button" && renderToStaticMarkup(node).includes(label),
+    );
+  const findInput = () =>
+    [...elements(view.render())].find((node) => node.type === "input");
+
+  assert.equal(
+    findButton(t.mascotMakeCopy).props.disabled,
+    true,
+    "copy prompt stays disabled while description is empty",
+  );
+  findInput().props.onChange({ target: { value: "   " } });
+  assert.equal(
+    findButton(t.mascotMakeCopy).props.disabled,
+    true,
+    "whitespace-only description still keeps copy prompt disabled",
+  );
+  findInput().props.onChange({ target: { value: "A red panda" } });
+  assert.equal(
+    findButton(t.mascotMakeCopy).props.disabled,
+    false,
+    "copy prompt enables once a real description is entered",
+  );
+
+  const form = [...elements(view.render())].find(
+    (node) => node.type === "form",
+  );
+  form.props.onSubmit({ preventDefault() {} });
+  const status = [...elements(view.render())].find(
+    (node) => node.type === "p" && node.props.role === "status",
+  );
+  assert.equal(status.props["data-busy"], true);
+  assert.equal(status.props.className, "shimmer-text");
+
+  resolveMascot({ design: { name: "Red Panda" }, art: null });
+  await settle();
 });

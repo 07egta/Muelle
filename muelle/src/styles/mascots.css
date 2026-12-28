@@ -63,11 +63,11 @@
     color 140ms,
     transform 100ms;
 }
-.mg-button:hover {
+.mg-button:not(:disabled):hover {
   border-color: var(--color-mute);
   background: rgb(255 255 255 / 0.05);
 }
-.mg-button:active {
+.mg-button:not(:disabled):active {
   transform: scale(0.97);
 }
 .mg :is(button, a) .mg-ok,
@@ -89,36 +89,52 @@
   background: rgb(255 154 143 / 0.1);
   color: var(--bad);
 }
-.mg-button[data-mood="busy"]::before {
-  width: 14px;
-  height: 14px;
-  border: 2px solid currentcolor;
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: mg-spin 700ms linear infinite;
-  content: "";
-}
-@keyframes mg-spin {
-  to {
-    rotate: 1turn;
+@keyframes mg-text-shimmer {
+  0% {
+    background-position: 100% center;
   }
+  100% {
+    background-position: -100% center;
+  }
+}
+.mg-button[data-mood="busy"] [data-label] {
+  display: inline-block;
+  background-image: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.34) 0%,
+    rgb(255 255 255 / 0.96) 50%,
+    rgb(255 255 255 / 0.34) 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: mg-text-shimmer 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.mg-button.is-main[data-mood="busy"] [data-label] {
+  background-image: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.3) 0%,
+    rgb(0 0 0 / 0.88) 50%,
+    rgb(0 0 0 / 0.3) 100%
+  );
 }
 .mg-button.is-main {
   border-color: var(--color-fg);
   background: var(--color-fg);
   color: var(--color-ink);
 }
-.mg-button.is-main:hover {
+.mg-button.is-main:not(:disabled):hover {
   background: #fff;
 }
 .mg-button[aria-pressed="true"] {
   border-color: var(--color-fg);
 }
 .mg-button:disabled {
-  cursor: default;
+  cursor: not-allowed;
 }
 .mg-button:disabled:not([data-mood]) {
-  opacity: 0.45;
+  opacity: 0.4;
 }
 .mg :is(a, button, input, textarea):focus-visible {
   outline: 2px solid var(--color-primary);
@@ -212,8 +228,13 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mg-card.is-ghost {
+  .mg-card.is-ghost,
+  .mg-button[data-mood="busy"] [data-label] {
     animation: none;
+  }
+  .mg-button[data-mood="busy"] [data-label] {
+    background-image: none;
+    color: inherit;
   }
   .mg-button:active {
     transform: none;
@@ -568,6 +589,10 @@ html:has(.mg-dialog[open]) {
   font-size: 13px;
   font-weight: 600;
   place-items: center;
+  transition:
+    background-color 180ms,
+    border-color 180ms,
+    color 180ms;
 }
 .mg-steps > li:not(:last-child)::after {
   position: absolute;
@@ -577,12 +602,44 @@ html:has(.mg-dialog[open]) {
   width: 1px;
   background: var(--color-line);
   content: "";
+  transition: background-color 200ms;
 }
 .mg-steps > li[data-passed]::before {
   border-color: var(--ok);
   background: var(--ok);
   color: var(--color-ink);
   content: "✓" / "Done";
+}
+.mg-steps > li[data-passed]:not(:last-child)::after {
+  background: color-mix(in oklab, var(--ok) 45%, var(--color-line));
+}
+.mg-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.mg-field-head label {
+  margin-bottom: 0;
+}
+.mg-mini-action {
+  padding: 2px 8px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  color: var(--color-mute);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 140ms,
+    color 140ms,
+    background-color 140ms;
+}
+.mg-mini-action:hover {
+  border-color: var(--color-mute);
+  background: rgb(255 255 255 / 0.05);
+  color: var(--color-fg);
 }
 .mg-steps :is(label, h3) {
   display: block;
@@ -612,15 +669,26 @@ html:has(.mg-dialog[open]) {
   background: var(--color-bg);
   color: var(--color-fg);
   font-size: 14px;
+  transition:
+    border-color 140ms,
+    box-shadow 140ms;
+}
+.mg-steps :is(input, textarea):hover {
+  border-color: color-mix(in oklab, var(--color-mute) 55%, var(--color-line));
 }
 .mg-steps input {
   height: 40px;
 }
 .mg-steps :is(input, textarea):focus-visible {
-  outline-offset: -1px;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 22%, transparent);
+  outline: none;
 }
 .mg-steps textarea[aria-invalid="true"] {
   border-color: var(--bad);
+}
+.mg-steps textarea[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--bad) 20%, transparent);
 }
 .mg-next {
   display: grid;
@@ -662,13 +730,29 @@ html:has(.mg-dialog[open]) {
   overflow: hidden;
   aspect-ratio: 40 / 34;
   margin-bottom: 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
   background: var(--color-bg);
   color: var(--color-mute);
   font-size: 14px;
   place-items: center;
+  transition: border-color 180ms;
+}
+.mg-frame[data-ready] {
+  border-color: color-mix(in oklab, var(--ok) 45%, var(--color-line));
+}
+.mg-frame .mg-stage {
+  cursor: pointer;
 }
 .mg-frame p {
   max-width: 170px;
+  text-align: center;
+}
+.mg-frame-meta {
+  margin: -6px 0 12px;
+  color: var(--color-mute);
+  font-family: var(--mono);
+  font-size: 12px;
   text-align: center;
 }
 .mg-preview .mg-button {

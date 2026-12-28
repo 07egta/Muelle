@@ -129,7 +129,7 @@ restored when Muelle exits.
   the system host backdrop blur when Windows Transparency effects are on and
   falls back to solid panels otherwise.
 - Rust with the MSVC toolchain and Visual Studio C++ Build Tools
-- Node.js and pnpm
+- Node.js, pnpm and Bun 1.5
 
 ### Run the dock
 

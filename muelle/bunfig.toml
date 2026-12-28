@@ -1,3 +1,4 @@
 [fmt]
 printWidth = 100
-ignorePatterns = ["**/*.astro"]
+# The mascot prompt is sent to the AI as written: Markdown rules break its layout.
+ignorePatterns = ["**/*.astro", "src/lib/mascot-prompt.md"]

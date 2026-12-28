@@ -259,7 +259,7 @@ const breadcrumbs = [
                   autocomplete="off"
                   data-wanted
                 />
-                <button class="mg-button is-main" type="button" data-copy-prompt>
+                <button class="mg-button is-main" type="button" data-copy-prompt disabled>
                   <Icon name="copy" size={16} class="mg-rest" />
                   <Icon name="check" size={16} class="mg-ok" />
                   <span aria-live="polite" data-label>
@@ -289,7 +289,10 @@ const breadcrumbs = [
               </div>
             </li>
             <li data-step-paste>
-              <label for="submit-answer">Paste its answer</label>
+              <div class="mg-field-head">
+                <label for="submit-answer">Paste its answer</label>
+                <button class="mg-mini-action" type="button" data-paste-answer>Paste</button>
+              </div>
               <textarea
                 id="submit-answer"
                 rows="6"
@@ -338,7 +341,7 @@ const breadcrumbs = [
             </li>
           </ol>
           <div class="mg-preview">
-            <div class="mg-frame">
+            <div class="mg-frame" data-submit-frame>
               <canvas
                 class="mg-stage"
                 width="40"
@@ -349,6 +352,7 @@ const breadcrumbs = [
               ></canvas>
               <p data-submit-empty>Your mascot will come to life here</p>
             </div>
+            <p class="mg-frame-meta" data-submit-meta hidden></p>
             <button class="mg-button is-main" type="submit" data-send disabled>
               <span data-label>Send for review</span>
             </button>

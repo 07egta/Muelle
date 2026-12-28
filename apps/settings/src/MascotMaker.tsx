@@ -168,6 +168,7 @@ export function MascotMaker({
     if (await get("paste", pasted)) setPasted("");
   };
   const copy = async (what: Copied) => {
+    if (what === "instructions" && !wanted) return;
     let done = false;
     try {
       const text =
@@ -175,7 +176,7 @@ export function MascotMaker({
           ? JSON.stringify(saved)
           : what === "correction"
             ? await mascotCorrection(pasted)
-            : await mascotInstructions(wanted || t.mascotMakePlaceholder);
+            : await mascotInstructions(wanted);
       if (text) {
         await navigator.clipboard.writeText(text);
         done = true;
@@ -185,12 +186,13 @@ export function MascotMaker({
     }
     if (mounted.current) setCopied({ what, done });
   };
-  const copyButton = (what: Copied, label: string) => {
+  const copyButton = (what: Copied, label: string, disabled = false) => {
     const said = copied?.what === what ? copied : null;
     return (
       <button
         type="button"
         className="push"
+        disabled={disabled}
         data-answer={said ? (said.done ? "done" : "wrong") : undefined}
         onClick={() => void copy(what)}
       >
@@ -249,6 +251,8 @@ export function MascotMaker({
           onChange={(event) => {
             setDescription(event.target.value);
             setCopied(null);
+            if (problem?.spot === "make") setProblem(null);
+            if (used) setUsed("");
           }}
         />
         {makers?.length ? (
@@ -284,7 +288,11 @@ export function MascotMaker({
           </div>
         ) : null}
       </form>
-      <p role="status" data-busy={working || getting === "link" || undefined}>
+      <p
+        role="status"
+        className={working || getting === "link" ? "shimmer-text" : undefined}
+        data-busy={working || getting === "link" || undefined}
+      >
         {working
           ? t.mascotMakeWorking
           : getting === "link"
@@ -337,9 +345,11 @@ export function MascotMaker({
             data-busy={sending || undefined}
             onClick={() => void send(publishMascot(saved))}
           >
-            {sending
-              ? t.mascotWait
-              : t.mascotPublish.replace("{name}", saved.name)}
+            <span className={sending ? "shimmer-text" : undefined}>
+              {sending
+                ? t.mascotWait
+                : t.mascotPublish.replace("{name}", saved.name)}
+            </span>
           </button>
         ) : null}
         {placed ? (
@@ -368,7 +378,10 @@ export function MascotMaker({
               else setRemoving(true);
             }}
           >
-            <span aria-live="polite">
+            <span
+              aria-live="polite"
+              className={sending ? "shimmer-text" : undefined}
+            >
               {sending
                 ? t.mascotWait
                 : removing
@@ -388,8 +401,8 @@ export function MascotMaker({
         <div>
           <p>{t.mascotMakeOtherHint}</p>
           <div className="mascot-maker-row">
-            {copyButton("instructions", t.mascotMakeCopy)}
-            {saved ? copyButton("mascot", t.mascotMakeShare) : null}
+            {copyButton("instructions", t.mascotMakeCopy, !wanted || working)}
+            {saved ? copyButton("mascot", t.mascotMakeShare, working) : null}
           </div>
           <textarea
             className="text-input"
@@ -413,7 +426,9 @@ export function MascotMaker({
               data-busy={getting === "paste" || undefined}
               onClick={() => void paste()}
             >
-              {getting === "paste" ? t.mascotWait : t.mascotMakeShow}
+              <span className={getting === "paste" ? "shimmer-text" : undefined}>
+                {getting === "paste" ? t.mascotWait : t.mascotMakeShow}
+              </span>
             </button>
             {problem?.spot === "paste" && problem.what === "drawing"
               ? copyButton("correction", t.mascotMakeFix)
