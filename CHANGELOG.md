@@ -10,6 +10,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- The Dock keeps its scene when the Recycle Bin fills or empties.
 - If an app stops responding, other jump lists reuse the same replacement worker.
 - Clarify Russian labels for glass themes, Start and the menu bar.
 - The desktop date takes its new place, color and letters at once when another
@@ -27,6 +28,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### Español
 
+- El Dock conserva la escena al llenar o vaciar la Papelera.
 - Si una app deja de responder, las otras listas reutilizan el mismo hilo de trabajo.
 - Aclaramos en ruso los nombres de los temas de cristal, Inicio y la barra de menús.
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
