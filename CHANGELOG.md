@@ -10,6 +10,8 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- Muelle is available in Italian: the Dock, the menu bar, Search and Launchpad,
+  the weather, the postcards and Settings.
 - Closing a Windows panel now ends its previous menu bar placement request.
 - The Dock keeps its scene when the Recycle Bin fills or empties.
 - If an app stops responding, other jump lists reuse the same replacement worker.
@@ -32,6 +34,8 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### Español
 
+- Muelle está disponible en italiano: el Dock, la barra superior, Búsqueda y
+  Launchpad, el clima, las postales y Ajustes.
 - Al cerrar un panel de Windows se cancela su solicitud de posición anterior.
 - El Dock conserva la escena al llenar o vaciar la Papelera.
 - Si una app deja de responder, las otras listas reutilizan el mismo hilo de trabajo.
