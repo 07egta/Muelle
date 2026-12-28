@@ -527,7 +527,7 @@ test("retired Windows status-item overrides expose no controls and create no sav
         menuBarWidgets: old, menuBarBatteryPercent: old, menuBarIconAnimation: old, menuBarIslandShadow: old
       });
       assert.deepEqual([...elements(island.body())].filter((node) => "checked" in node.props).map((node) => node.props.label),
-        [texts[language].islandShow, texts[language].menuBarIslandAiNotices, texts[language].menuBarShelf, texts[language].menuBarUsageSeparate, texts[language].islandHoverExpand,
+        [texts[language].islandShow, texts[language].menuBarIslandAiNotices, texts[language].menuBarIslandAiNoticesSound, texts[language].menuBarShelf, texts[language].menuBarUsageSeparate, texts[language].islandHoverExpand,
         texts[language].musicVisualizer, texts[language].menuBarIslandMerged, texts[language].menuBarIslandCoverTint, texts[language].menuBarIslandDarkPopups, texts[language].menuBarUsagePercent, texts[language].menuBarUsageWeekly, texts[language].menuBarUsageManualSpacing]);
       view.fire(32);
       await settle();
@@ -2087,6 +2087,26 @@ test("dock usage card is off by default and does not touch the menu bar's own us
     const notices = [...elements(view.body())].find((node) => node.props.label === texts.en.menuBarIslandAiNotices && "open" in node.props);
     assert.equal(notices.props.open, true);
   } finally { cleanup(); }
+});
+
+test("the notice sound is off by default and keeps its choice while the notices are off", async () => {
+  const t = texts.en;
+  for (const [section, base] of [["island", { menuBar: true }], ["dock", { menuBar: false, dockUsage: true }]]) {
+    const view = fixture(section, base);
+    const cleanup = await view.mount();
+    const find = (label, key) => [...elements(view.body())].find((node) => node.props.label === label && key in node.props).props[key];
+    try {
+      assert.equal(find(t.menuBarIslandAiNoticesSound, "open"), true, section);
+      assert.equal(find(t.menuBarIslandAiNoticesSound, "checked"), false, section);
+      view.change(t.menuBarIslandAiNoticesSound, true);
+      view.fire(32); await settle();
+      view.change(t.menuBarIslandAiNotices, false);
+      view.fire(32); await settle();
+      assert.equal(find(t.menuBarIslandAiNoticesSound, "open"), false, section);
+      assert.equal(find(t.menuBarIslandAiNoticesSound, "checked"), true, section);
+      assert.deepEqual(view.calls, [{ menuBarIslandAiNoticesSound: true }, { menuBarIslandAiNotices: false }]);
+    } finally { cleanup(); }
+  }
 });
 
 test("dock media card toggle works independently of the menu bar and exposes player controls", async () => {
