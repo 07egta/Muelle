@@ -12,11 +12,15 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
+- The Recycle Bin in the Dock follows its contents again after Windows Explorer
+  restarts. Until Muelle was reopened, it kept its full icon after being emptied.
 
 ### Español
 
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
+- La Papelera del Dock vuelve a seguir su contenido después de que se reinicie el
+  Explorador de Windows. Hasta reabrir Muelle, seguía llena al vaciarla.
 
 ## [0.1.55]
 
