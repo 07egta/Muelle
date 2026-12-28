@@ -263,10 +263,42 @@ impl MenuBar {
     }
 
     pub fn finish_hide(&mut self, gfx: &Gfx, completed_epoch: Option<usize>) -> Result<()> {
-        let mut point = POINT::default();
-        // SAFETY: Read-only cursor query before completing an exit transition.
-        unsafe { GetCursorPos(&mut point)? };
-        self.finish_hide_at(gfx, Instant::now(), point, completed_epoch)
+        self.finish_hide_using(gfx, completed_epoch, || {
+            let mut point = POINT::default();
+            // SAFETY: Read-only cursor query before completing an exit transition.
+            unsafe { GetCursorPos(&mut point)? };
+            Ok(point)
+        })
+    }
+
+    pub(super) fn finish_hide_using(
+        &mut self,
+        gfx: &Gfx,
+        completed_epoch: Option<usize>,
+        cursor: impl FnOnce() -> windows::core::Result<POINT>,
+    ) -> Result<()> {
+        let Some(deadline) = self.hide_until else {
+            return Ok(());
+        };
+        if completed_epoch.is_some_and(|epoch| epoch != self.animation_epoch) {
+            return Ok(());
+        }
+        let now = Instant::now();
+        match cursor() {
+            Ok(point) => self.finish_hide_at(gfx, now, point, completed_epoch),
+            // Windows can deny access to the pointer while another desktop is active.
+            // Finish the exit without inventing a pointer position or leaving a
+            // repeating WM_TIMER to log the same failure on every tick.
+            Err(error) if error.code() == windows::Win32::Foundation::E_ACCESSDENIED => {
+                if completed_epoch.is_some() || now >= deadline {
+                    self.hide_until = None;
+                    self.exit_animation = None;
+                    self.place()?;
+                }
+                Ok(())
+            }
+            Err(error) => Err(error.into()),
+        }
     }
 
     pub(super) fn finish_hide_at(
