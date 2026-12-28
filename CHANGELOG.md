@@ -10,11 +10,13 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- Closing a Windows panel now ends its previous menu bar placement request.
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
 
 ### Español
 
+- Al cerrar un panel de Windows se cancela su solicitud de posición anterior.
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
 

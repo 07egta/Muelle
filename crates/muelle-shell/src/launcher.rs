@@ -15,7 +15,7 @@ pub use hidden_icons::{
     close_hidden_icons, follow_hidden_icons, hidden_icons_lost_focus, hidden_icons_open,
     note_menu_bar_press, opening_hidden_icons, toggle_hidden_icons,
 };
-pub use panels::{Origin, Side, StartAnchor, follow_panel};
+pub use panels::{Origin, Side, StartAnchor, follow_panel, panel_hidden};
 pub use programs::{
     LaunchError, open, open_as_admin, open_from, open_with, process_is_elevated, reveal,
     start_folder,
