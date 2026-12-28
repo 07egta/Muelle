@@ -319,7 +319,7 @@ pub struct Config {
     /// The soft highlight that sweeps across the Dock's glass. On by default.
     pub dock_shimmer: bool,
     /// The Santa hat and the snow on the Dock. Without them the frost on its
-    /// glass and the cold mist stay. On by default.
+    /// glass and the cold mist stay. Off by default.
     pub holiday_theme: bool,
     /// The day, the date and the time on the desktop.
     pub desktop_date: crate::DesktopDate,
@@ -789,7 +789,7 @@ impl Default for Config {
             separate_pinned: true,
             bounce_on_open: true,
             dock_shimmer: true,
-            holiday_theme: true,
+            holiday_theme: false,
             desktop_date: crate::DesktopDate::default(),
             desktop_date_place: crate::DesktopDatePlace::default(),
             mascot: true,

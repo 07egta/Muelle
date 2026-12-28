@@ -1145,7 +1145,7 @@ mod stage_key_tests {
             top_inset: 0,
             scale: 1.0,
             look: crate::appearance::resolve(muelle_config::Appearance::Dark, false, false),
-            holiday_theme: true,
+            holiday_theme: false,
             bin_full: false,
             auto_hide: false,
             smart_hide: false,

@@ -897,7 +897,7 @@ export function App() {
                 <Row icon={<SettingIcon name="santaHat" />} label={t.holidayTheme} hint={t.holidayThemeHint}>
                   <Toggle
                     label={t.holidayTheme}
-                    checked={config.holidayTheme ?? true}
+                    checked={config.holidayTheme ?? false}
                     onChange={(holidayTheme) => update({ holidayTheme })}
                   />
                 </Row>

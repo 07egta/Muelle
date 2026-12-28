@@ -327,11 +327,11 @@ fn other_displays_bars_dim_only_when_chosen() -> Result<(), serde_json::Error> {
 }
 
 #[test]
-fn the_holiday_theme_is_on_until_turned_off() -> Result<(), serde_json::Error> {
+fn the_holiday_theme_is_off_until_turned_on() -> Result<(), serde_json::Error> {
     let older: Config = serde_json::from_str("{}")?;
-    assert!(older.holiday_theme);
-    let off: Config = serde_json::from_str(r#"{"holidayTheme":false}"#)?;
-    assert!(!off.holiday_theme);
+    assert!(!older.holiday_theme);
+    let on: Config = serde_json::from_str(r#"{"holidayTheme":true}"#)?;
+    assert!(on.holiday_theme);
     Ok(())
 }
 
