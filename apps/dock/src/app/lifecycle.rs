@@ -327,6 +327,7 @@ pub fn run() -> Result<()> {
             bin_full: false,
             bin_watch: BinWatch::register(input, BIN_CHANGED),
             _saver_watch: power::SaverWatch::new(input.0 as isize),
+            app_watches: super::pin_sync::watch_installs(input.0 as isize),
             pin_watch: muelle_shell::pins::watch(input.0 as isize, PINS_CHANGED),
             badge_watch: status::watch_taskbar_settings(input.0 as isize, TASKBAR_PREFS_CHANGED),
             attention: Attention::default(),

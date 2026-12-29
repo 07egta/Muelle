@@ -351,7 +351,7 @@ pub fn app_exists(id: &str) -> bool {
     const DRIVE_FIXED: u32 = 3;
     // SAFETY: Read-only query on a drive root.
     let fixed = unsafe { GetDriveTypeW(&HSTRING::from(root)) } == DRIVE_FIXED;
-    !fixed || path.exists()
+    !fixed || !matches!(path.try_exists(), Ok(false))
 }
 
 /// The package family of a Store app's `shell:AppsFolder\\Family!App`:

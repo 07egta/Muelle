@@ -1205,6 +1205,28 @@ pub(super) unsafe extern "system" fn wndproc(
             }
             Ok(())
         }),
+        super::APPS_CHANGED => {
+            with_app("installed apps", |app| {
+                for watch in &mut app.app_watches {
+                    watch.arm();
+                }
+                Ok(())
+            });
+            // SAFETY: One resettable timer on our own window. Let installers finish.
+            unsafe { SetTimer(Some(hwnd), super::APPS_TIMER, 4000, None) };
+        }
+        WM_TIMER if w.0 == super::APPS_TIMER => {
+            // SAFETY: Cancel our one-shot timer before scheduling the existing worker.
+            unsafe {
+                let _ = KillTimer(Some(hwnd), w.0);
+            }
+            with_app("installed apps", |app| {
+                if super::pin_sync::has_apps_to_check(&app.roster) {
+                    app.read_pins();
+                }
+                Ok(())
+            });
+        }
         PINS_CHANGED => {
             with_app("apps fijadas", |app| {
                 if let Some(watch) = &mut app.pin_watch {

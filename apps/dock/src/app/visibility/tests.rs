@@ -95,6 +95,7 @@ impl Fixture {
             bin_full: false,
             bin_watch: None,
             _saver_watch: power::SaverWatch::new(input.0 as isize),
+            app_watches: Vec::new(),
             pin_watch: None,
             badge_watch: None,
             attention: Attention::default(),
