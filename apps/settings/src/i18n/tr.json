@@ -110,7 +110,7 @@
   "menuBarDimInactive": "Diğer ekranlarda soluklaştır",
   "menuBarDimInactiveHint": "macOS’teki gibi, çalışmadığınız ekranın çubuğu soluklaşır.",
   "menuBarWindowTint": "Pencere rengine uydur",
-  "menuBarWindowTintHint": "Tam ekran pencerede çubuk bulanıklık olmadan pencerenin rengini alır.",
+  "menuBarWindowTintHint": "Ekranı kaplayan pencerede çubuk bulanıklık olmadan pencerenin rengini alır.",
   "menuBarContent": "Çubuktaki öğeler",
   "menuBarMusic": "Medya oynatıcı",
   "menuBarMusicHint": "Medyayı ve denetimlerini adada gösterir.",

@@ -110,7 +110,7 @@
   "menuBarDimInactive": "کم‌نور کردن روی نمایشگرهای دیگر",
   "menuBarDimInactiveHint": "مانند macOS، منوبار نمایشگری که روی آن کار نمی‌کنید کم‌نور می‌شود.",
   "menuBarWindowTint": "تطبیق با رنگ پنجره",
-  "menuBarWindowTintHint": "در پنجره تمام‌صفحه، نوار دقیقاً رنگ پنجره را بدون محوشدگی می‌گیرد.",
+  "menuBarWindowTintHint": "در پنجره بیشینه‌شده، نوار دقیقاً رنگ پنجره را بدون محوشدگی می‌گیرد.",
   "menuBarContent": "در منوبار",
   "menuBarMusic": "پخش‌کنندهٔ رسانه",
   "menuBarMusicHint": "رسانه و کنترل‌های آن را در جزیره نشان می‌دهد.",

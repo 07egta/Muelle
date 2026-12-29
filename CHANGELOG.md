@@ -10,7 +10,13 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- When desktop icons go back to their display, one whose name cannot be read no longer
+  mixes up the places of the others.
+
 ### Español
+
+- Al devolver los iconos del escritorio a su pantalla, uno cuyo nombre no se puede leer
+  ya no mezcla los lugares de los demás.
 
 ## [0.1.56]
 
