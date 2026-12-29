@@ -571,5 +571,11 @@
   "dateAlignHint": "الحافة التي تبقى في مكانها عند تغيّر اليوم.",
   "dateLocked": "تثبيت في مكانه",
   "dateLockedHint": "لا يمكن تحريكه، وتصل النقرات إلى الأيقونات تحته.",
-  "dateReset": "الموضع الأصلي"
+  "dateReset": "الموضع الأصلي",
+  "whatsNewBadge": "جديد",
+  "whatsNewDismiss": "إغلاق",
+  "whatsNewNext": "الميزة التالية",
+  "whatsNewCustomMascotTitle": "اصنع رفيقك",
+  "whatsNewCustomMascotBody": "صمّم رفيق بكسل خاصاً بك بالذكاء الاصطناعي للـ Dock.",
+  "whatsNewCustomMascotCta": "جرّبه الآن"
 }

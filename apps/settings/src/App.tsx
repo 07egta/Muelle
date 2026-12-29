@@ -101,6 +101,7 @@ import {
   TintSwatches,
 } from "./visuals";
 import { DesktopDateSettings } from "./DesktopDateSettings";
+import { FeatureSpotlight } from "./FeatureSpotlight";
 import { type SectionId, SectionIcon } from "./icons";
 import { SearchSection } from "./SearchSection";
 import { UpdateBanner } from "./UpdateBanner";
@@ -108,6 +109,14 @@ import { WallpaperGallery } from "./WallpaperGallery";
 import { MascotMaker } from "./MascotMaker";
 import { DockQuoteRows, QuotesCard } from "./QuotesCard";
 import { WeatherSettings } from "./WeatherSettings";
+import {
+  type FeatureAnnouncement,
+  type SpotlightTarget,
+  SPOTLIGHT_ROTATE_MS,
+  loadDismissedAnnouncements,
+  pendingAnnouncements,
+  saveDismissedAnnouncements,
+} from "./whatsNew";
 import {
   type Texts,
   LANGUAGE_OPTIONS,
@@ -155,6 +164,13 @@ export function App() {
   const [section, setSection] = useState<SectionId>("dock");
   const [weatherTarget, setWeatherTarget] = useState(0);
   const [quotesTarget, setQuotesTarget] = useState(false);
+  const [spotlightTarget, setSpotlightTarget] =
+    useState<SpotlightTarget | null>(null);
+  const [dismissedAnnouncements, setDismissedAnnouncements] = useState<
+    string[]
+  >(() => loadDismissedAnnouncements());
+  const [announcementIndex, setAnnouncementIndex] = useState(0);
+  const [spotlightPaused, setSpotlightPaused] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
   const [version, setVersion] = useState("");
   const [updateState, setUpdateState] = useState<UpdateState>({
@@ -444,6 +460,62 @@ export function App() {
 
   const showMascotMaker =
     makingMascot && (Boolean(config?.mascot) || mascotLink !== null);
+  const activeAnnouncements = config
+    ? pendingAnnouncements(config, dismissedAnnouncements)
+    : [];
+
+  useEffect(() => {
+    if (activeAnnouncements.length <= 1 || spotlightPaused || !animations) {
+      return;
+    }
+    const id = window.setTimeout(() => {
+      setAnnouncementIndex((current) => current + 1);
+    }, SPOTLIGHT_ROTATE_MS);
+    return () => window.clearTimeout(id);
+  }, [
+    activeAnnouncements.length,
+    announcementIndex,
+    spotlightPaused,
+    animations,
+  ]);
+
+  useEffect(() => {
+    if (!spotlightTarget || typeof document === "undefined") return;
+    const el = document.querySelector(
+      `[data-spotlight-target="${spotlightTarget}"]`,
+    );
+    if (!el) return;
+    const anchor = el.closest?.(".subrow") ?? el;
+    anchor.scrollIntoView?.({ behavior: "smooth", block: "center" });
+    const settleTimer = window.setTimeout(() => {
+      anchor.scrollIntoView?.({ behavior: "smooth", block: "center" });
+      setSpotlightTarget(null);
+    }, 260);
+    return () => window.clearTimeout(settleTimer);
+  }, [spotlightTarget, section, showMascotMaker]);
+
+  const dismissAnnouncement = (id: string) => {
+    setDismissedAnnouncements((current) => {
+      if (current.includes(id)) return current;
+      const next = [...current, id];
+      saveDismissedAnnouncements(next);
+      return next;
+    });
+  };
+
+  const openAnnouncement = (item: FeatureAnnouncement) => {
+    dismissAnnouncement(item.id);
+    setSection(item.section);
+    if (item.target === "mascot-maker") {
+      setMakingMascot(true);
+      if (config && !config.mascot) {
+        update({ mascot: true }, true);
+      }
+    }
+    if (item.target) {
+      setSpotlightTarget(item.target);
+    }
+  };
 
   /** The user's own mascot opens where it is made, also before there is one. */
   const chooseMascot = (mascotCharacter: MascotCharacter) => {
@@ -762,6 +834,15 @@ export function App() {
           ))}
         </nav>
         <footer className="sidebar-footer">
+          <FeatureSpotlight
+            t={t}
+            items={activeAnnouncements}
+            index={announcementIndex}
+            onSelect={openAnnouncement}
+            onDismiss={dismissAnnouncement}
+            onJump={setAnnouncementIndex}
+            onPauseChange={setSpotlightPaused}
+          />
           <button type="button" className="project-link" onClick={showProject}>
             <SettingIcon name="star" size={20} />
             <span>
@@ -1457,23 +1538,25 @@ export function App() {
                 </SubRow>
                 <SubRow label={t.mascotMake} stacked open={showMascotMaker}>
                   {showMascotMaker ? (
-                    <MascotMaker
-                      t={t}
-                      saved={mascotDesign}
-                      link={mascotLink}
-                      enabled={animations}
-                      onUse={({ design }) => {
-                        setMascotLink(null);
-                        update(
-                          {
-                            ...(config.mascot ? {} : { mascot: true }),
-                            mascotDesign: design,
-                            mascotCharacter: "custom",
-                          },
-                          true,
-                        );
-                      }}
-                    />
+                    <div data-spotlight-target="mascot-maker">
+                      <MascotMaker
+                        t={t}
+                        saved={mascotDesign}
+                        link={mascotLink}
+                        enabled={animations}
+                        onUse={({ design }) => {
+                          setMascotLink(null);
+                          update(
+                            {
+                              ...(config.mascot ? {} : { mascot: true }),
+                              mascotDesign: design,
+                              mascotCharacter: "custom",
+                            },
+                            true,
+                          );
+                        }}
+                      />
+                    </div>
                   ) : null}
                 </SubRow>
                 <SubRow

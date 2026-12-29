@@ -571,5 +571,11 @@
   "dateAlignHint": "星期變更時保持不動的一側。",
   "dateLocked": "固定位置",
   "dateLockedHint": "無法移動，點按會傳到下方的圖示。",
-  "dateReset": "原始位置"
+  "dateReset": "原始位置",
+  "whatsNewBadge": "新功能",
+  "whatsNewDismiss": "關閉提示",
+  "whatsNewNext": "下一項更新",
+  "whatsNewCustomMascotTitle": "建立你的寵物",
+  "whatsNewCustomMascotBody": "用 AI 為你的 Dock 繪製專屬像素小寵物。",
+  "whatsNewCustomMascotCta": "立即體驗"
 }

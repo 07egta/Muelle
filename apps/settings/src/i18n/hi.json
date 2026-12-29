@@ -571,5 +571,11 @@
   "dateAlignHint": "दिन बदलने पर जो किनारा अपनी जगह रहता है।",
   "dateLocked": "जगह पर स्थिर रखें",
   "dateLockedHint": "इसे हिलाया नहीं जा सकता, और क्लिक नीचे के आइकन तक पहुँचते हैं।",
-  "dateReset": "मूल स्थिति"
+  "dateReset": "मूल स्थिति",
+  "whatsNewBadge": "नया",
+  "whatsNewDismiss": "बंद करें",
+  "whatsNewNext": "अगली सुविधा",
+  "whatsNewCustomMascotTitle": "अपना मैस्कॉट बनाएँ",
+  "whatsNewCustomMascotBody": "Dock के लिए AI से अपना पिक्सेल पेट तैयार करें।",
+  "whatsNewCustomMascotCta": "अभी आज़माएँ"
 }

@@ -571,5 +571,11 @@
   "dateAlignHint": "The edge that stays in place when the day changes.",
   "dateLocked": "Lock in place",
   "dateLockedHint": "It cannot be moved, and clicks reach the icons under it.",
-  "dateReset": "Original position"
+  "dateReset": "Original position",
+  "whatsNewBadge": "New",
+  "whatsNewDismiss": "Dismiss",
+  "whatsNewNext": "Next feature",
+  "whatsNewCustomMascotTitle": "Create your mascot",
+  "whatsNewCustomMascotBody": "Design your own AI pixel pet for your Dock.",
+  "whatsNewCustomMascotCta": "Try it"
 }

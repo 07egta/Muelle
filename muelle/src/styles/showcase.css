@@ -948,21 +948,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 22px;
+  gap: 14px;
   margin-top: 30px;
-}
-
-.get-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-weight: 600;
-  color: var(--color-fg);
-  text-underline-offset: 4px;
-}
-
-.get-link:hover {
-  text-decoration: underline;
 }
 
 .get-steps {

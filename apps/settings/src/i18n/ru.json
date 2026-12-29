@@ -571,5 +571,11 @@
   "dateAlignHint": "Край, который остаётся на месте при смене дня.",
   "dateLocked": "Закрепить на месте",
   "dateLockedHint": "Нельзя переместить, а щелчки проходят к значкам под ней.",
-  "dateReset": "Исходное положение"
+  "dateReset": "Исходное положение",
+  "whatsNewBadge": "Новое",
+  "whatsNewDismiss": "Скрыть",
+  "whatsNewNext": "Следующая новинка",
+  "whatsNewCustomMascotTitle": "Создай маскота",
+  "whatsNewCustomMascotBody": "Нарисуй собственного ИИ пиксель-питомца для Dock.",
+  "whatsNewCustomMascotCta": "Попробовать"
 }

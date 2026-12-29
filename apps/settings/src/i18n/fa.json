@@ -571,5 +571,11 @@
   "dateAlignHint": "لبه‌ای که با تغییر روز ثابت می‌ماند.",
   "dateLocked": "ثابت در جای خود",
   "dateLockedHint": "جابه‌جا نمی‌شود و کلیک‌ها به نمادهای زیر آن می‌رسند.",
-  "dateReset": "جای اولیه"
+  "dateReset": "جای اولیه",
+  "whatsNewBadge": "جدید",
+  "whatsNewDismiss": "بستن",
+  "whatsNewNext": "ویژگی بعدی",
+  "whatsNewCustomMascotTitle": "مسکات خودت را بساز",
+  "whatsNewCustomMascotBody": "با هوش مصنوعی پت پیکسلی اختصاصی خودت را برای داک بساز.",
+  "whatsNewCustomMascotCta": "امتحان کن"
 }

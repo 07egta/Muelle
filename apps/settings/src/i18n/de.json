@@ -571,5 +571,11 @@
   "dateAlignHint": "Die Kante, die beim Tageswechsel stehen bleibt.",
   "dateLocked": "Position sperren",
   "dateLockedHint": "Nicht verschiebbar, und Klicks erreichen die Symbole darunter.",
-  "dateReset": "Ursprüngliche Position"
+  "dateReset": "Ursprüngliche Position",
+  "whatsNewBadge": "Neu",
+  "whatsNewDismiss": "Schließen",
+  "whatsNewNext": "Nächste Neuheit",
+  "whatsNewCustomMascotTitle": "Maskottchen erstellen",
+  "whatsNewCustomMascotBody": "Entwirf dein eigenes KI-Pixel-Pet für dein Dock.",
+  "whatsNewCustomMascotCta": "Ausprobieren"
 }

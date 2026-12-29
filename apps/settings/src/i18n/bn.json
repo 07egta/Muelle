@@ -571,5 +571,11 @@
   "dateAlignHint": "দিন বদলালে যে প্রান্ত নিজের জায়গায় থাকে।",
   "dateLocked": "জায়গায় স্থির রাখুন",
   "dateLockedHint": "এটি সরানো যায় না, আর ক্লিক নিচের আইকনে পৌঁছায়।",
-  "dateReset": "আসল অবস্থান"
+  "dateReset": "আসল অবস্থান",
+  "whatsNewBadge": "নতুন",
+  "whatsNewDismiss": "বন্ধ করুন",
+  "whatsNewNext": "পরবর্তী ফিচার",
+  "whatsNewCustomMascotTitle": "নিজের মাসকট বানান",
+  "whatsNewCustomMascotBody": "Dock-এর জন্য AI দিয়ে নিজের পিক্সেল পেট আঁকুন।",
+  "whatsNewCustomMascotCta": "চেষ্টা করুন"
 }

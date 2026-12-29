@@ -27,13 +27,36 @@
   gap: 12px;
 }
 .mg-title span {
-  margin-top: 0.5em;
-  padding: 3px 9px;
-  border-radius: 8px;
-  background: var(--color-line);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.45em;
+  padding: 5px 12px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 9999px;
+  corner-shape: squircle;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.16) 0%,
+      rgb(255 255 255 / 0.04) 52%,
+      rgb(0 0 0 / 0.22) 100%
+    ),
+    rgb(26 30 36 / 0.88);
   color: var(--color-fg);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.45);
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.34),
+    inset 0 -1.5px 2px rgb(0 0 0 / 0.42),
+    0 3px 0 rgb(8 10 13 / 0.96),
+    0 4px 0 rgb(255 255 255 / 0.08),
+    0 8px 16px -4px rgb(0 0 0 / 0.55);
 }
 .mg-head p {
   max-width: 540px;
@@ -43,51 +66,12 @@
   line-height: 1.55;
 }
 
-.mg-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  padding: 0 16px;
-  border: 1px solid var(--color-line);
-  border-radius: 10px;
-  color: var(--color-fg);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  gap: 8px;
-  cursor: pointer;
-  transition:
-    background-color 140ms,
-    border-color 140ms,
-    color 140ms,
-    transform 100ms;
-}
-.mg-button:not(:disabled):hover {
-  border-color: var(--color-mute);
-  background: rgb(255 255 255 / 0.05);
-}
-.mg-button:not(:disabled):active {
-  transform: scale(0.97);
-}
 .mg :is(button, a) .mg-ok,
 .mg :is(button, a)[data-mood="done"] .mg-rest {
   display: none;
 }
 .mg :is(button, a)[data-mood="done"] .mg-ok {
   display: inline-block;
-}
-.mg-button[data-mood="done"],
-.mg-button.is-main[data-mood="done"] {
-  border-color: var(--ok);
-  background: rgb(127 209 155 / 0.12);
-  color: var(--ok);
-}
-.mg-button:is([data-mood="wrong"], [data-mood="sure"]),
-.mg-button.is-main[data-mood="wrong"] {
-  border-color: var(--bad);
-  background: rgb(255 154 143 / 0.1);
-  color: var(--bad);
 }
 @keyframes mg-text-shimmer {
   0% {
@@ -118,23 +102,6 @@
     rgb(0 0 0 / 0.88) 50%,
     rgb(0 0 0 / 0.3) 100%
   );
-}
-.mg-button.is-main {
-  border-color: var(--color-fg);
-  background: var(--color-fg);
-  color: var(--color-ink);
-}
-.mg-button.is-main:not(:disabled):hover {
-  background: #fff;
-}
-.mg-button[aria-pressed="true"] {
-  border-color: var(--color-fg);
-}
-.mg-button:disabled {
-  cursor: not-allowed;
-}
-.mg-button:disabled:not([data-mood]) {
-  opacity: 0.4;
 }
 .mg :is(a, button, input, textarea):focus-visible {
   outline: 2px solid var(--color-primary);
@@ -236,7 +203,17 @@
     background-image: none;
     color: inherit;
   }
-  .mg-button:active {
+  .mg-close,
+  .mg-faces button,
+  .mg-mini-action {
+    transition: none;
+  }
+  .mg-close:hover,
+  .mg-close:active,
+  .mg-faces button:hover,
+  .mg-faces button:active,
+  .mg-mini-action:hover,
+  .mg-mini-action:active {
     transform: none;
   }
 }
@@ -244,7 +221,7 @@
   border-color: var(--color-mute);
 }
 .mg-body {
-  padding: 14px;
+  padding: 14px 14px 18px;
 }
 .mg-card h3 {
   font-size: 1.0625rem;
@@ -293,6 +270,9 @@
 .mg-card .mg-button {
   position: relative;
   width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 13.5px;
 }
 .mg-palette {
   display: flex;
@@ -423,20 +403,55 @@ html:has(.mg-dialog[open]) {
 }
 .mg-close {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: 16px;
   right: 16px;
   display: grid;
   cursor: pointer;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 9999px;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.14) 0%,
+      rgb(255 255 255 / 0.03) 55%,
+      rgb(0 0 0 / 0.18) 100%
+    ),
+    rgb(26 30 36 / 0.82);
   color: var(--color-mute);
   place-items: center;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 -1.5px 2px rgb(0 0 0 / 0.4),
+    0 2.5px 0 rgb(8 10 13 / 0.94),
+    0 6px 14px -4px rgb(0 0 0 / 0.55);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1.35, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease,
+    color 160ms ease,
+    background-color 160ms ease;
 }
 .mg-close:hover {
-  background: var(--color-line);
+  transform: translate3d(0, -1px, 0);
+  border-color: rgb(255 255 255 / 0.3);
+  background-color: rgb(38 44 52 / 0.9);
   color: var(--color-fg);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    inset 0 -1.5px 2px rgb(0 0 0 / 0.35),
+    0 3.5px 0 rgb(8 10 13 / 0.94),
+    0 10px 18px -4px rgb(0 0 0 / 0.6);
+}
+.mg-close:active {
+  transform: translate3d(0, 1.5px, 0) scale(0.96);
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.55),
+    0 1px 0 rgb(8 10 13 / 0.94);
 }
 .mg-panel h2 {
   padding-right: 44px;
@@ -461,15 +476,63 @@ html:has(.mg-dialog[open]) {
 }
 .mg-faces button {
   padding: 8px 2px;
-  border: 1px solid var(--color-line);
-  border-radius: 10px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 12px;
+  corner-shape: squircle;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.09) 0%,
+      rgb(255 255 255 / 0.02) 55%,
+      rgb(0 0 0 / 0.18) 100%
+    ),
+    rgb(22 26 31 / 0.85);
   color: var(--color-mute);
   font-size: 12px;
+  font-weight: 600;
   text-transform: capitalize;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 -1.5px 2px rgb(0 0 0 / 0.38),
+    0 2.5px 0 rgb(7 9 12 / 0.96),
+    0 6px 12px -4px rgb(0 0 0 / 0.45);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1.35, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease,
+    color 160ms ease;
+}
+.mg-faces button:hover {
+  transform: translate3d(0, -1px, 0);
+  border-color: rgb(255 255 255 / 0.28);
+  color: var(--color-fg);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 -1.5px 2px rgb(0 0 0 / 0.34),
+    0 3.5px 0 rgb(7 9 12 / 0.96),
+    0 9px 16px -4px rgb(0 0 0 / 0.52);
+}
+.mg-faces button:active {
+  transform: translate3d(0, 1.5px, 0) scale(0.98);
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.52),
+    0 1px 0 rgb(7 9 12 / 0.96);
 }
 .mg-faces button[aria-pressed="true"] {
-  border-color: var(--color-fg);
+  border-color: rgb(255 255 255 / 0.5);
+  background:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.18) 0%,
+      rgb(255 255 255 / 0.05) 100%
+    ),
+    rgb(38 44 52 / 0.94);
   color: var(--color-fg);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.44),
+    inset 0 -1.5px 2px rgb(0 0 0 / 0.35),
+    0 2.5px 0 rgb(7 9 12 / 0.96),
+    0 0 16px -4px rgb(255 255 255 / 0.16);
 }
 .mg-faces canvas {
   width: 34px;
@@ -624,22 +687,46 @@ html:has(.mg-dialog[open]) {
   margin-bottom: 0;
 }
 .mg-mini-action {
-  padding: 2px 8px;
-  border: 1px solid var(--color-line);
-  border-radius: 6px;
-  color: var(--color-mute);
+  padding: 4px 11px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 9999px;
+  corner-shape: squircle;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.14) 0%,
+      rgb(255 255 255 / 0.03) 60%,
+      rgb(0 0 0 / 0.16) 100%
+    ),
+    rgb(26 30 36 / 0.85);
+  color: var(--color-fg);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 2px 0 rgb(8 10 13 / 0.96),
+    0 4px 10px -3px rgb(0 0 0 / 0.5);
   transition:
-    border-color 140ms,
-    color 140ms,
-    background-color 140ms;
+    transform 150ms cubic-bezier(0.22, 1.35, 0.36, 1),
+    box-shadow 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
 }
 .mg-mini-action:hover {
-  border-color: var(--color-mute);
-  background: rgb(255 255 255 / 0.05);
-  color: var(--color-fg);
+  transform: translate3d(0, -1px, 0);
+  border-color: rgb(255 255 255 / 0.32);
+  background-color: rgb(36 42 50 / 0.92);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.38),
+    0 3px 0 rgb(8 10 13 / 0.96),
+    0 7px 14px -3px rgb(0 0 0 / 0.55);
+}
+.mg-mini-action:active {
+  transform: translate3d(0, 1.5px, 0) scale(0.98);
+  box-shadow:
+    inset 0 1.5px 3px rgb(0 0 0 / 0.5),
+    0 1px 0 rgb(8 10 13 / 0.96);
 }
 .mg-steps :is(label, h3) {
   display: block;
@@ -823,7 +910,7 @@ html:has(.mg-dialog[open]) {
     gap: 12px;
   }
   .mg-body {
-    padding: 12px 10px 10px;
+    padding: 12px 10px 15px;
   }
   .mg-card h3 {
     font-size: 15px;

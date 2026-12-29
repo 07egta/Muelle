@@ -37,10 +37,10 @@ const hasSeed = (await getBuildDownloadCount()) !== null;
         <DownloadCount />
         <Icon name="arrow-right" size={18} />
       </Button>
-      <a class="get-link" href={site.releases} target="_blank" rel="noopener noreferrer">
+      <Button href={site.releases} variant="secondary" external>
         {download.releases}
-        <Icon name="arrow-up-right" size={14} />
-      </a>
+        <Icon name="arrow-up-right" size={16} />
+      </Button>
     </div>
   </div>
 

@@ -109,7 +109,6 @@ export function initPlayground(
   const name = find("play-name");
   const hint = find("play-hint");
   const box = find<HTMLButtonElement>("mailbox");
-  const shuffleBtn = find<HTMLButtonElement>("play-shuffle");
   const clockEl = find("play-clock");
   const skyEl = find("sky");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -505,14 +504,6 @@ export function initPlayground(
   box.addEventListener("click", () => {
     const one = pets[Math.floor(Math.random() * pets.length)];
     if (one) onPost(one.mascot);
-  });
-
-  shuffleBtn.addEventListener("click", () => {
-    if (!everyone.length) return;
-    everyone = [...everyone].sort(() => Math.random() - 0.5);
-    gather(true);
-    draw(performance.now());
-    wind();
   });
 
   measure();

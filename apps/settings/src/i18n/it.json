@@ -571,5 +571,11 @@
   "dateAlignHint": "Il lato che resta fermo quando cambia il giorno.",
   "dateLocked": "Blocca posizione",
   "dateLockedHint": "Non si può spostare e i clic raggiungono le icone sottostanti.",
-  "dateReset": "Posizione originale"
+  "dateReset": "Posizione originale",
+  "whatsNewBadge": "Novità",
+  "whatsNewDismiss": "Chiudi",
+  "whatsNewNext": "Novità successiva",
+  "whatsNewCustomMascotTitle": "Crea la tua mascotte",
+  "whatsNewCustomMascotBody": "Disegna il tuo pet pixel-art con l'IA per il Dock.",
+  "whatsNewCustomMascotCta": "Prova ora"
 }

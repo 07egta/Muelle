@@ -571,5 +571,11 @@
   "dateAlignHint": "Gün değiştiğinde yerinde kalan kenar.",
   "dateLocked": "Yerinde sabitle",
   "dateLockedHint": "Taşınamaz ve tıklamalar altındaki simgelere ulaşır.",
-  "dateReset": "İlk konum"
+  "dateReset": "İlk konum",
+  "whatsNewBadge": "Yeni",
+  "whatsNewDismiss": "Kapat",
+  "whatsNewNext": "Sonraki yenilik",
+  "whatsNewCustomMascotTitle": "Maskotunu oluştur",
+  "whatsNewCustomMascotBody": "Dock için yapay zekâ ile kendi piksel petini tasarla.",
+  "whatsNewCustomMascotCta": "Şimdi dene"
 }

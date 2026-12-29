@@ -106,8 +106,222 @@ textarea:focus-visible {
 
 .sidebar-footer {
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: 14px;
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Minimalist macOS poster-style "What's New" spotlight card above GitHub. */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  min-height: 108px;
+  border: 0;
+  background: transparent;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  animation: spotlight-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    box-shadow 200ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .spotlight-card {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+  }
+}
+
+.spotlight-card:hover {
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+}
+
+.spotlight-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.9;
+  pointer-events: none;
+  transform: scale(1.01);
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+.spotlight-card:hover .spotlight-bg {
+  transform: scale(1.06);
+}
+
+.spotlight-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0.18) 0%,
+      rgba(0, 0, 0, 0.08) 65%,
+      rgba(0, 0, 0, 0.24) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.08) 0%,
+      rgba(0, 0, 0, 0.18) 55%,
+      rgba(0, 0, 0, 0.32) 100%
+    );
+  pointer-events: none;
+}
+
+.spotlight-dismiss {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.26);
+  color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  opacity: 0.48;
+  place-items: center;
+  transition:
+    opacity 150ms ease,
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.spotlight-card:hover .spotlight-dismiss,
+.spotlight-dismiss:focus-visible {
+  opacity: 1;
+}
+
+.spotlight-dismiss:hover {
+  background: rgba(0, 0, 0, 0.46);
+  transform: scale(1.06);
+}
+
+.spotlight-action {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 108px;
+  padding: 15px 14px 14px;
+  text-align: center;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.spotlight-card[data-multi="true"] .spotlight-action {
+  padding-bottom: 20px;
+}
+
+.spotlight-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  animation: spotlight-copy-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-eyebrow {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+}
+
+.spotlight-title {
+  font-size: 16.5px;
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
+}
+
+.spotlight-sub {
+  margin-top: 2px;
+  max-width: 150px;
+  font-size: 10.5px;
+  font-weight: 450;
+  line-height: 1.28;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.34);
+}
+
+.spotlight-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transform: translateX(-50%);
+}
+
+.spotlight-dot-btn {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition:
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 180ms ease;
+}
+
+.spotlight-dot-btn[data-active="true"] {
+  width: 12px;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.spotlight-dot-btn:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes spotlight-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spotlight-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card,
+  .spotlight-bg,
+  .spotlight-copy,
+  .spotlight-dot-btn {
+    animation: none;
+    transition: none;
+  }
 }
 
 .project-link {

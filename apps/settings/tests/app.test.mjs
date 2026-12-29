@@ -184,7 +184,9 @@ function fixture(
             ? { ...loaded }
             : !gallery && !weather && !making && initial === "dock"
               ? section
-              : initial;
+              : typeof initial === "function"
+                ? initial()
+                : initial;
       return [
         states[index],
         (value) => {
@@ -4058,4 +4060,169 @@ test("mascot maker requires a description to copy the prompt and uses text shimm
 
   resolveMascot({ design: { name: "Red Panda" }, art: null });
   await settle();
+});
+
+test("sidebar feature spotlight guides users to new features, supports minimalist multi-release rotation, and scrolls directly to the target", async () => {
+  const t = texts.en;
+  const { pendingAnnouncements, FEATURE_ANNOUNCEMENTS } = await import(
+    "../src/whatsNew.ts"
+  );
+
+  // Multi-release filtering & ordering.
+  const catalog = [
+    ...FEATURE_ANNOUNCEMENTS,
+    {
+      ...FEATURE_ANNOUNCEMENTS[0],
+      id: "future-feature-0.2.0",
+      since: "0.2.0",
+      alreadyUsed: undefined,
+    },
+  ];
+  assert.deepEqual(
+    pendingAnnouncements({ ...base, mascotDesign: null }, [], catalog).map(
+      (item) => item.id,
+    ),
+    ["custom-mascots-0.1.55", "future-feature-0.2.0"],
+  );
+  // Adopting custom mascots skips its announcement without hiding other releases.
+  assert.deepEqual(
+    pendingAnnouncements(
+      { ...base, mascotDesign: { name: "Buddy" } },
+      [],
+      catalog,
+    ).map((item) => item.id),
+    ["future-feature-0.2.0"],
+  );
+  // Dismissing skips only dismissed entries.
+  assert.deepEqual(
+    pendingAnnouncements(
+      { ...base, mascotDesign: null },
+      ["custom-mascots-0.1.55"],
+      catalog,
+    ).map((item) => item.id),
+    ["future-feature-0.2.0"],
+  );
+
+  // Minimalist multi-announcement dots (no 1/2 counter), hover pause, and dismissal callback.
+  const { FeatureSpotlight } = await import("../src/FeatureSpotlight.tsx");
+  let jumpedTo = null;
+  let dismissedId = null;
+  const pauseStates = [];
+  const multiTree = FeatureSpotlight({
+    t,
+    items: catalog,
+    index: 0,
+    onSelect: () => {},
+    onDismiss: (id) => {
+      dismissedId = id;
+    },
+    onJump: (idx) => {
+      jumpedTo = idx;
+    },
+    onPauseChange: (paused) => {
+      pauseStates.push(paused);
+    },
+  });
+  const multiHtml = renderToStaticMarkup(multiTree);
+  assert.ok(!multiHtml.includes("1/2"), "minimalist card omits numeric 1/2 counter");
+  const dots = [...elements(multiTree)].filter(
+    (node) => node.type === "button" && node.props.className === "spotlight-dot-btn",
+  );
+  assert.equal(dots.length, 2, "multi-release spotlight shows one minimal dot per announcement");
+  dots[1].props.onClick();
+  assert.equal(jumpedTo, 1);
+  multiTree.props.onMouseEnter();
+  multiTree.props.onMouseLeave();
+  assert.deepEqual(pauseStates, [true, false]);
+  const dismissBtn = [...elements(multiTree)].find(
+    (node) =>
+      node.type === "button" && node.props.className === "spotlight-dismiss",
+  );
+  dismissBtn.props.onClick();
+  assert.equal(dismissedId, "custom-mascots-0.1.55");
+
+  // Live App sidebar renders the spotlight above GitHub, opens Dock -> MascotMaker, and scrolls to it.
+  const view = fixture("system", { mascot: false, mascotDesign: null });
+  const prevDocument = globalThis.document;
+  const scrollCalls = [];
+  const fakeAnchor = {
+    scrollIntoView(opts) {
+      scrollCalls.push(opts);
+    },
+  };
+  globalThis.document = {
+    querySelector(selector) {
+      if (selector === '[data-spotlight-target="mascot-maker"]') {
+        return {
+          closest(parentSelector) {
+            return parentSelector === ".subrow" ? fakeAnchor : null;
+          },
+          scrollIntoView(opts) {
+            scrollCalls.push(opts);
+          },
+        };
+      }
+      return null;
+    },
+  };
+  const cleanup = await view.mount();
+  try {
+    const spotlightNode = () => {
+      const comp = [...elements(view.render())].find(
+        (node) =>
+          typeof node.type === "function" &&
+          node.type.name === "FeatureSpotlight",
+      );
+      return comp ? comp.type(comp.props) : null;
+    };
+    const rendered = spotlightNode();
+    assert.ok(rendered, "custom mascot spotlight appears in the sidebar");
+    assert.equal(
+      rendered.props["data-spotlight-id"],
+      "custom-mascots-0.1.55",
+    );
+    const sidebar = [...elements(view.render())].find(
+      (node) => node.type === "aside",
+    );
+    const sidebarHtml = renderToStaticMarkup(sidebar);
+    assert.ok(
+      sidebarHtml.indexOf('data-spotlight-id="custom-mascots-0.1.55"') <
+        sidebarHtml.indexOf(t.githubTitle),
+      "spotlight card sits above the GitHub card",
+    );
+
+    const action = [...elements(rendered)].find(
+      (node) =>
+        node.type === "button" && node.props.className === "spotlight-action",
+    );
+    action.props.onClick();
+    cleanup();
+    const cleanup2 = await view.mount();
+    try {
+      assert.equal(
+        spotlightNode(),
+        null,
+        "selecting marks the spotlight seen",
+      );
+      assert.ok(
+        renderToStaticMarkup(view.body()).includes(t.mascotMake),
+        "clicking the spotlight opens Dock with Create your mascot expanded",
+      );
+      assert.ok(
+        scrollCalls.length >= 1 &&
+          scrollCalls[0].behavior === "smooth" &&
+          scrollCalls[0].block === "center",
+        "clicking the spotlight smoothly scrolls directly to the mascot maker section",
+      );
+      await view.advance(260);
+      assert.ok(
+        scrollCalls.length >= 2,
+        "re-centers once after the collapsible subrow finishes expanding",
+      );
+    } finally {
+      cleanup2();
+    }
+  } finally {
+    globalThis.document = prevDocument;
+  }
 });

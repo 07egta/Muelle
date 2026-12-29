@@ -48,8 +48,8 @@ const breadcrumbs = [
             <span role="img" data-total hidden></span>
           </div>
           <p>
-            Pixel companions for your Dock, designed by the people who use Muelle. They walk, react
-            and rest while you work.
+            Pixel companions for your Dock, designed by the people who use
+            Muelle. They walk, react and rest while you work.
           </p>
         </div>
         <button class="mg-button is-main" type="button" data-open-submit>
@@ -95,7 +95,12 @@ const breadcrumbs = [
             </label>
           ))}
         </fieldset>
-        <button class="mg-button" type="button" aria-pressed="false" data-motion>
+        <button
+          class="mg-button"
+          type="button"
+          aria-pressed="false"
+          data-motion
+        >
           Pause motion
         </button>
       </div>
@@ -108,7 +113,9 @@ const breadcrumbs = [
       </ul>
       <p class="mg-status" role="status" data-status hidden></p>
       <noscript>
-        <p class="mg-status">The gallery needs JavaScript to draw the mascots.</p>
+        <p class="mg-status">
+          The gallery needs JavaScript to draw the mascots.
+        </p>
       </noscript>
       <button class="mg-button mg-more" type="button" data-more hidden>
         Show more
@@ -128,20 +135,27 @@ const breadcrumbs = [
             aria-hidden="true"
             data-detail-stage
           ></canvas>
-          <div class="mg-faces" role="group" aria-label="Expression" data-faces></div>
+          <div
+            class="mg-faces"
+            role="group"
+            aria-label="Expression"
+            data-faces
+          ></div>
         </div>
         <div class="mg-info">
           <h2 id="detail-name" dir="auto" data-detail-name></h2>
           <p class="mg-by" dir="auto" data-detail-author></p>
           <div class="mg-review" data-review hidden>
             <p>
-              <b class="mg-chip" data-review-status></b> <span data-review-reports></span> reports
+              <b class="mg-chip" data-review-status></b>{" "}
+              <span data-review-reports></span> reports
             </p>
             <p>
               <b>Feedback:</b> <span dir="auto" data-review-feedback></span>
             </p>
             <p>
-              To decide, set <code>status</code> and <code>feedback</code> on its row in Neon.
+              To decide, set <code>status</code> and <code>feedback</code> on
+              its row in Neon.
             </p>
           </div>
           <dl class="mg-table">
@@ -199,14 +213,19 @@ const breadcrumbs = [
 
     <PostcardStudio />
 
-    <dialog class="mg-dialog is-small" aria-labelledby="use-title" data-use-help>
+    <dialog
+      class="mg-dialog is-small"
+      aria-labelledby="use-title"
+      data-use-help
+    >
       <div class="mg-panel">
         <button class="mg-close" type="button" aria-label="Close" data-close>
           <Icon name="close" size={18} />
         </button>
         <h2 id="use-title">Muelle did not open</h2>
         <p class="mg-lead">
-          Mascots from the gallery need a version of Muelle for Windows newer than 0.1.53.
+          Mascots from the gallery need a version of Muelle for Windows newer
+          than 0.1.53.
         </p>
         <ol class="mg-steps">
           <li>
@@ -244,7 +263,8 @@ const breadcrumbs = [
       <form class="mg-panel mg-submit" data-submit-form>
         <h2 id="submit-title">Submit a mascot</h2>
         <p class="mg-lead">
-          Any AI chat can draw it. In Muelle, Settings does it for you with Claude Code or Codex.
+          Any AI chat can draw it. In Muelle, Settings does it for you with
+          Claude Code or Codex.
         </p>
         <div class="mg-columns">
           <ol class="mg-steps">
@@ -259,7 +279,12 @@ const breadcrumbs = [
                   autocomplete="off"
                   data-wanted
                 />
-                <button class="mg-button is-main" type="button" data-copy-prompt disabled>
+                <button
+                  class="mg-button is-main"
+                  type="button"
+                  data-copy-prompt
+                  disabled
+                >
                   <Icon name="copy" size={16} class="mg-rest" />
                   <Icon name="check" size={16} class="mg-ok" />
                   <span aria-live="polite" data-label>
@@ -268,19 +293,30 @@ const breadcrumbs = [
                 </button>
               </div>
               <p class="mg-note">
-                A logo, a pet or a character? Attach its picture in the chat too: many chats cannot
-                see the images of a link.
+                A logo, a pet or a character? Attach its picture in the chat
+                too: many chats cannot see the images of a link.
               </p>
               <div class="mg-next" data-next hidden>
                 <p role="status" data-next-text></p>
-                <textarea rows="4" readonly aria-label="Prompt" data-by-hand hidden></textarea>
+                <textarea
+                  rows="4"
+                  readonly
+                  aria-label="Prompt"
+                  data-by-hand
+                  hidden
+                ></textarea>
                 <p class="mg-chats">
                   {[
                     ["ChatGPT", "https://chatgpt.com/"],
                     ["Claude", "https://claude.ai/new"],
                     ["Gemini", "https://gemini.google.com/app"],
                   ].map(([chat, href]) => (
-                    <a class="mg-button" href={href} target="_blank" rel="noopener noreferrer">
+                    <a
+                      class="mg-button"
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {chat}
                       <Icon name="arrow-up-right" size={14} />
                     </a>
@@ -291,7 +327,9 @@ const breadcrumbs = [
             <li data-step-paste>
               <div class="mg-field-head">
                 <label for="submit-answer">Paste its answer</label>
-                <button class="mg-mini-action" type="button" data-paste-answer>Paste</button>
+                <button class="mg-mini-action" type="button" data-paste-answer>
+                  Paste
+                </button>
               </div>
               <textarea
                 id="submit-answer"
@@ -302,7 +340,13 @@ const breadcrumbs = [
                 aria-describedby="submit-wrong submit-right"
                 data-answer
               ></textarea>
-              <div class="mg-wrong" id="submit-wrong" role="alert" data-wrong hidden>
+              <div
+                class="mg-wrong"
+                id="submit-wrong"
+                role="alert"
+                data-wrong
+                hidden
+              >
                 <p data-problem></p>
                 <button class="mg-button" type="button" data-copy-fix>
                   <Icon name="copy" size={16} class="mg-rest" />
@@ -312,7 +356,13 @@ const breadcrumbs = [
                   </span>
                 </button>
               </div>
-              <p class="mg-right" id="submit-right" role="status" data-right hidden></p>
+              <p
+                class="mg-right"
+                id="submit-right"
+                role="status"
+                data-right
+                hidden
+              ></p>
             </li>
             <li data-step-name>
               <div class="mg-pair">
@@ -358,14 +408,21 @@ const breadcrumbs = [
             </button>
             <p class="mg-wrong" role="alert" data-result hidden></p>
             <p class="mg-note">
-              We look at each one before it appears. By sending it you confirm the design is yours
-              and let anyone use it in Muelle. <a href="/privacy">Privacy</a>
+              We look at each one before it appears. By sending it you confirm
+              the design is yours and let anyone use it in Muelle.{" "}
+              <a href="/privacy">Privacy</a>
             </p>
           </div>
         </div>
       </form>
       <div class="mg-panel mg-done" data-done hidden>
-        <canvas class="mg-stage" width="40" height="34" aria-hidden="true" data-done-stage></canvas>
+        <canvas
+          class="mg-stage"
+          width="40"
+          height="34"
+          aria-hidden="true"
+          data-done-stage
+        ></canvas>
         <h2 tabindex="-1" data-done-title></h2>
         <p class="mg-lead" data-done-text></p>
         <div class="mg-actions">
@@ -381,7 +438,13 @@ const breadcrumbs = [
 
     <template data-card>
       <li class="mg-card">
-        <canvas class="mg-stage" width="40" height="34" aria-hidden="true" data-stage></canvas>
+        <canvas
+          class="mg-stage"
+          width="40"
+          height="34"
+          aria-hidden="true"
+          data-stage
+        ></canvas>
         <div class="mg-body">
           <h3>
             <button type="button" dir="auto" data-name></button>
@@ -400,10 +463,16 @@ const breadcrumbs = [
     </template>
     <template data-mine-row>
       <li>
-        <canvas width="26" height="19" aria-hidden="true" data-mine-pose></canvas>
+        <canvas
+          width="26"
+          height="19"
+          aria-hidden="true"
+          data-mine-pose
+        ></canvas>
         <div>
           <p>
-            <b dir="auto" data-mine-name></b> <span class="mg-chip" data-mine-status></span>
+            <b dir="auto" data-mine-name></b>{" "}
+            <span class="mg-chip" data-mine-status></span>
           </p>
           <p class="mg-note" dir="auto" data-mine-text></p>
         </div>

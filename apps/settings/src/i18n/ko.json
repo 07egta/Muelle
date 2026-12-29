@@ -571,5 +571,11 @@
   "dateAlignHint": "요일이 바뀌어도 제자리에 있는 쪽입니다.",
   "dateLocked": "위치 고정",
   "dateLockedHint": "옮길 수 없으며, 클릭이 아래 아이콘에 전달됩니다.",
-  "dateReset": "원래 위치"
+  "dateReset": "원래 위치",
+  "whatsNewBadge": "새 기능",
+  "whatsNewDismiss": "닫기",
+  "whatsNewNext": "다음 새 기능",
+  "whatsNewCustomMascotTitle": "나만의 마스코트 만들기",
+  "whatsNewCustomMascotBody": "AI로 Dock에 띄울 픽셀 펫을 직접 만들어 보세요.",
+  "whatsNewCustomMascotCta": "해 보기"
 }
