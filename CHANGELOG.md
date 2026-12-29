@@ -10,6 +10,12 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+### Español
+
+## [0.1.56]
+
+### English
+
 - The Dock no longer freezes on a right click on an app with no open windows, when one
   of its own threads was asleep.
 - **Live tray icons in the menu bar**: they now change as their apps change them, such
