@@ -22,6 +22,7 @@ const pageSources = {
     "src/components/sections",
     "src/components/showcase",
     "src/data",
+    "../apps/settings/src/whatsNewCatalog.ts",
     "../Cargo.toml",
   ],
   "/download": [

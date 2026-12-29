@@ -7,6 +7,7 @@ import Button from "@/components/ui/Button.astro";
 import DownloadCount from "@/components/ui/DownloadCount.astro";
 import Icon from "@/components/ui/Icon.astro";
 import StatStrip from "@/components/ui/StatStrip.astro";
+import WhatsNewBadge from "@/components/ui/WhatsNewBadge.astro";
 import WildflowerMeadow from "@/components/ui/WildflowerMeadow.astro";
 import { site } from "@/data/site";
 ---
@@ -17,6 +18,7 @@ import { site } from "@/data/site";
   class="relative isolate overflow-hidden pt-20 text-center"
 >
   <WildflowerMeadow class="absolute inset-x-0 top-0 -z-10 h-[calc(100%_-_104px)] w-full mask-b-from-88% mask-b-to-100% sm:h-[calc(100%_-_52px)]" />
+  <WhatsNewBadge />
   <h1 data-h class="mt-[18px] text-[clamp(2.35rem,6.6vw,5.5rem)]">
     <span class="relative inline-block">
       The macOS Dock

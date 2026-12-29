@@ -1,46 +1,39 @@
 import type { Config } from "./config";
-import type { SectionId } from "./icons";
-import type { Texts } from "./i18n";
 import spotlightVentura from "./assets/spotlight-ventura.webp";
+import {
+  FEATURE_CATALOG,
+  type FeatureAnnouncementMeta,
+  SPOTLIGHT_ROTATE_MS,
+  type SpotlightTarget,
+} from "./whatsNewCatalog";
 
-export type SpotlightTarget = "mascot-maker";
+export { FEATURE_CATALOG, SPOTLIGHT_ROTATE_MS, type FeatureAnnouncementMeta, type SpotlightTarget };
 
-export interface FeatureAnnouncement {
-  /** Stable unique identifier stored once the user opens or dismisses it. */
-  id: string;
-  /** Release that introduced this feature (newest entries go first). */
-  since: string;
-  /** Settings section to open when the user clicks the spotlight card. */
-  section: SectionId;
-  /** Optional focused sub-control inside the destination section to scroll to. */
-  target?: SpotlightTarget;
+export interface FeatureAnnouncement extends FeatureAnnouncementMeta {
   /** Optimized artwork background shown behind the minimalist typography. */
   backdrop: string;
-  titleKey: keyof Texts;
-  bodyKey: keyof Texts;
   /** Automatically skip if the user has already adopted the feature. */
   alreadyUsed?: (config: Config) => boolean;
 }
 
-/** Auto-rotation cadence when multiple release announcements are pending. */
-export const SPOTLIGHT_ROTATE_MS = 5500;
+const ADOPTION_CHECKS: Readonly<Record<string, (config: Config) => boolean>> = {
+  "custom-mascots-0.1.55": (config) => Boolean(config.mascotDesign),
+};
+
+const BACKDROPS: Readonly<Record<string, string>> = {
+  "custom-mascots-0.1.55": spotlightVentura,
+};
 
 /**
- * Curated high-impact features shown in the sidebar spotlight card.
- * Keep entries ordered newest-first; future releases only need a new item here.
+ * Desktop announcements built directly from the shared `FEATURE_CATALOG` so
+ * Settings and the landing page never maintain separate feature lists.
  */
-export const FEATURE_ANNOUNCEMENTS: readonly FeatureAnnouncement[] = [
-  {
-    id: "custom-mascots-0.1.55",
-    since: "0.1.55",
-    section: "dock",
-    target: "mascot-maker",
-    backdrop: spotlightVentura,
-    titleKey: "whatsNewCustomMascotTitle",
-    bodyKey: "whatsNewCustomMascotBody",
-    alreadyUsed: (config) => Boolean(config.mascotDesign),
-  },
-];
+export const FEATURE_ANNOUNCEMENTS: readonly FeatureAnnouncement[] =
+  FEATURE_CATALOG.map((item) => ({
+    ...item,
+    backdrop: BACKDROPS[item.id] ?? spotlightVentura,
+    alreadyUsed: ADOPTION_CHECKS[item.id],
+  }));
 
 const STORAGE_KEY = "muelle:whats-new-dismissed:v1";
 
