@@ -27,6 +27,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   setting changes with it, instead of up to a minute later.
 - The Recycle Bin in the Dock follows its contents again after Windows Explorer
   restarts. Until Muelle was reopened, it kept its full icon after being emptied.
+- Quick Settings opens under the menu bar, not at the bottom of the display.
 - Settings now queues repeat launches and logs window creation failures.
 - The Dock keeps jump lists for up to 64 apps to limit memory use over long sessions.
 - Hovering the tray refreshes its icons and shows the status text from Windows.
@@ -50,6 +51,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   esperaba (#387).
 - Muelle está disponible en italiano: el Dock, la barra superior, Búsqueda y
   Launchpad, el clima, las postales y Ajustes.
+- Los ajustes rápidos se abren bajo la barra superior, no abajo en la pantalla.
 - Al cerrar un panel de Windows se cancela su solicitud de posición anterior.
 - El Dock conserva la escena al llenar o vaciar la Papelera.
 - Si una app deja de responder, las otras listas reutilizan el mismo hilo de trabajo.
