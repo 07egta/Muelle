@@ -334,6 +334,7 @@ pub fn run() -> Result<()> {
             attention: Attention::default(),
             attention_enabled: status::taskbar_badges_enabled(),
             app_badges: None,
+            tray_apps: None,
             quiet: None,
             badge_counts: HashMap::new(),
             assets: HashMap::new(),
