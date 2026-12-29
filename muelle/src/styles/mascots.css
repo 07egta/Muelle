@@ -126,13 +126,26 @@
   gap: 10px;
   height: 40px;
   min-width: 0;
-  padding: 0 14px;
-  border: 1px solid var(--color-line);
-  border-radius: 10px;
+  padding: 0 16px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 9999px;
+  corner-shape: squircle;
+  background: rgb(14 16 19 / 0.85);
   color: var(--color-mute);
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.55),
+    0 1px 0 rgb(255 255 255 / 0.06);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
 }
 .mg-bar form:focus-within {
-  border-color: var(--color-primary);
+  border-color: rgb(249 124 3 / 0.65);
+  color: var(--color-fg);
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.45),
+    0 0 0 3px rgb(249 124 3 / 0.18);
 }
 .mg-bar input {
   flex: 1;
@@ -179,10 +192,21 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: 14px;
-  background: var(--color-card);
-  transition: border-color 140ms;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: linear-gradient(
+    180deg,
+    rgb(28 32 38 / 0.86) 0%,
+    rgb(18 21 25 / 0.94) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 14px 32px -14px rgb(0 0 0 / 0.6);
+  transition:
+    border-color 180ms ease,
+    transform 180ms cubic-bezier(0.22, 1.35, 0.36, 1),
+    box-shadow 180ms ease;
 }
 .mg-card.is-ghost {
   aspect-ratio: 0.68;
@@ -205,9 +229,13 @@
   }
   .mg-close,
   .mg-faces button,
-  .mg-mini-action {
+  .mg-mini-action,
+  .mg-card,
+  .mg-dialog,
+  .mg-dialog::backdrop {
     transition: none;
   }
+  .mg-card:hover,
   .mg-close:hover,
   .mg-close:active,
   .mg-faces button:hover,
@@ -218,7 +246,11 @@
   }
 }
 .mg-card:hover {
-  border-color: var(--color-mute);
+  border-color: rgb(255 255 255 / 0.24);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 20px 42px -12px rgb(0 0 0 / 0.72);
 }
 .mg-body {
   padding: 14px 14px 18px;
@@ -383,16 +415,52 @@
   max-width: none;
   max-height: calc(100dvh - 2rem);
   margin: auto;
-  border: 1px solid var(--color-line);
-  border-radius: 18px;
-  background: var(--color-card);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 24px;
+  corner-shape: squircle;
+  background: linear-gradient(
+    180deg,
+    rgb(30 34 40 / 0.94) 0%,
+    rgb(17 20 24 / 0.97) 100%
+  );
   color: var(--color-fg);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 32px 84px rgb(0 0 0 / 0.72),
+    0 10px 28px rgb(0 0 0 / 0.48);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 200ms ease,
+    transform 240ms cubic-bezier(0.22, 1.2, 0.36, 1),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+.mg-dialog[open] {
+  @starting-style {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
 }
 .mg-dialog.is-small {
   width: min(520px, calc(100% - 2rem));
 }
 .mg-dialog::backdrop {
-  background: rgb(5 7 8 / 0.74);
+  background: rgb(5 7 10 / 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    opacity 200ms ease,
+    backdrop-filter 200ms ease,
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+.mg-dialog[open]::backdrop {
+  @starting-style {
+    opacity: 0;
+  }
 }
 html:has(.mg-dialog[open]) {
   overflow: hidden;

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./buttons.css";
+@import "./surfaces.css";
 
 @theme inline {
   --font-sans: var(--font-jakarta), system-ui, sans-serif;

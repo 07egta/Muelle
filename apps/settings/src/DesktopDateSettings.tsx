@@ -437,13 +437,14 @@ function DatePreview({
             left: `${place.x / 100}%`,
             top: `${place.y / 100}%`,
             color: native?.color ?? "#fff",
-            opacity: date.opacity / 100,
+            "--opacity": date.opacity / 100,
             "--size": date.size / 100,
             "--spacing": date.spacing / 100,
           } as CSSProperties
         }
         onKeyDown={key}
         onPointerDown={(event) => {
+          if (!date.enabled) return;
           event.currentTarget.setPointerCapture(event.pointerId);
           grab.current = { x: event.clientX, y: event.clientY, from: place };
         }}

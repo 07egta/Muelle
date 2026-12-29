@@ -968,6 +968,9 @@ pub(crate) struct App {
     /// The menu bar's window was made behind the lock screen, as at sign-in:
     /// its glass stays black until it is made again on the desktop.
     bar_behind_lock_screen: bool,
+    /// On Windows 10, the menu bar has already been recreated once after
+    /// startup so `StartupRecovery` does not churn its AppBar work area.
+    bar_win10_recovered: bool,
     smart_hidden: bool,
     /// Until when a hidden dock stays out to show an app asking for
     /// attention (see `App::peek_for_attention`).

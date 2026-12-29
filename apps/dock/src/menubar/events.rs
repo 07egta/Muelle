@@ -1061,6 +1061,7 @@ impl MenuBar {
     }
 
     pub(super) fn apply_look(&mut self, gfx: &Gfx, mut look: Look) -> Result<()> {
+        look.glass = super::effective_bar_glass(look.material, look.glass, self.backdrop_armed);
         look.active_providers = look.usage.visible_providers(look.active_providers);
         look.usage_enabled &= look.active_providers.any();
         self.panel = available_panel(
