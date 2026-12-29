@@ -27,7 +27,7 @@ use windows::{
             WindowsAndMessaging::{
                 EnumWindows, FindWindowExW, GW_OWNER, GWL_EXSTYLE, GWL_STYLE, GetClassNameW,
                 GetForegroundWindow, GetWindow, GetWindowLongW, GetWindowPlacement, GetWindowRect,
-                GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsIconic, IsWindow,
+                GetWindowThreadProcessId, InternalGetWindowText, IsIconic, IsWindow,
                 IsWindowVisible, IsZoomed, PostMessageW, SC_CLOSE, SM_CXPADDEDBORDER,
                 SM_CXSIZEFRAME, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER,
                 SWP_NOSIZE, SetWindowPos, WINDOWPLACEMENT, WM_SYSCOMMAND, WPF_RESTORETOMAXIMIZED,
@@ -218,8 +218,18 @@ impl WindowTracker {
 pub fn title(hwnd: isize) -> String {
     let mut buffer = [0u16; 256];
     // SAFETY: The buffer remains alive during the call, which returns the number of characters written.
-    let len = unsafe { GetWindowTextW(HWND(hwnd as *mut _), &mut buffer) };
+    let len = unsafe { InternalGetWindowText(HWND(hwnd as *mut _), &mut buffer) };
     String::from_utf16_lossy(&buffer[..len.max(0) as usize])
+}
+
+/// Whether a window has a title, which Windows itself keeps, as for [`title`].
+/// `GetWindowText` would ask a window of our own process with a message, and
+/// wait forever if its thread sleeps: the dock froze on a right click.
+#[must_use]
+pub fn has_title(hwnd: HWND) -> bool {
+    let mut buffer = [0u16; 2];
+    // SAFETY: The buffer remains alive during the call.
+    unsafe { InternalGetWindowText(hwnd, &mut buffer) > 0 }
 }
 
 /// Restored-state rectangle of a window, also valid while it is minimized.
@@ -755,7 +765,7 @@ fn covers(window: RECT, screen: RECT) -> bool {
 fn is_app_window(hwnd: HWND, show_other_workspaces: bool) -> bool {
     // SAFETY: Read-only queries; calls on a destroyed `hwnd` have no effect.
     unsafe {
-        if !IsWindowVisible(hwnd).as_bool() || GetWindowTextLengthW(hwnd) == 0 {
+        if !IsWindowVisible(hwnd).as_bool() || !has_title(hwnd) {
             return false;
         }
         let style = GetWindowLongW(hwnd, GWL_EXSTYLE) as u32;

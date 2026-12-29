@@ -10,6 +10,8 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- The Dock no longer freezes on a right click on an app with no open windows, when one
+  of its own threads was asleep.
 - **Live tray icons in the menu bar**: they now change as their apps change them, such
   as OneDrive while it syncs or a proxy turned on. They kept an old picture until
   Windows saved another (#421).
@@ -42,6 +44,8 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### Español
 
+- El Dock ya no se bloquea al hacer clic derecho en una app sin ventanas abiertas, si
+  uno de sus propios hilos estaba dormido.
 - **Iconos de la bandeja en vivo en la barra superior**: ahora cambian a la vez que sus
   apps, como OneDrive al sincronizar o un proxy al activarse. Seguían con una imagen
   antigua hasta que Windows guardaba otra (#421).

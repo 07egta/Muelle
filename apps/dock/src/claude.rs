@@ -20,8 +20,8 @@ use windows::{
             TH32CS_SNAPPROCESS,
         },
         UI::WindowsAndMessaging::{
-            EnumWindows, FindWindowW, GetForegroundWindow, GetWindowTextLengthW,
-            GetWindowThreadProcessId, IsWindowVisible, PostMessageW, WM_APP,
+            EnumWindows, FindWindowW, GetForegroundWindow, GetWindowThreadProcessId,
+            IsWindowVisible, PostMessageW, WM_APP,
         },
     },
     core::{BOOL, PCWSTR},
@@ -403,7 +403,7 @@ unsafe extern "system" fn titled_windows(window: HWND, found: LPARAM) -> BOOL {
     // SAFETY: `found` is the vector `host_window` passes for this enumeration.
     unsafe {
         let found = &mut *(found.0 as *mut Vec<(u32, isize)>);
-        if IsWindowVisible(window).as_bool() && GetWindowTextLengthW(window) > 0 {
+        if IsWindowVisible(window).as_bool() && muelle_shell::tracker::has_title(window) {
             let mut process = 0;
             GetWindowThreadProcessId(window, Some(&mut process));
             found.push((process, window.0 as isize));
