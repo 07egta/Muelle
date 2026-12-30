@@ -14,6 +14,7 @@ mod fa;
 mod fr;
 mod hi;
 mod it;
+mod ja;
 mod ko;
 mod pt;
 mod ru;
@@ -168,6 +169,7 @@ pub fn for_language(language: Language) -> &'static Strings {
         Language::Fa => UiLanguage::Persian,
         Language::Tr => UiLanguage::Turkish,
         Language::It => UiLanguage::Italian,
+        Language::Ja => UiLanguage::Japanese,
     };
     catalog(chosen)
 }
@@ -189,6 +191,7 @@ fn catalog(language: UiLanguage) -> &'static Strings {
         UiLanguage::Persian => &fa::STRINGS,
         UiLanguage::Turkish => &tr::STRINGS,
         UiLanguage::Italian => &it::STRINGS,
+        UiLanguage::Japanese => &ja::STRINGS,
     }
 }
 
@@ -198,8 +201,10 @@ mod tests {
 
     #[test]
     fn every_language_is_complete_and_keeps_its_placeholders() {
-        use Language::{Ar, Bn, De, En, Es, Fa, Fr, Hi, It, Ko, Pt, Ru, Tr, Zh, ZhTw};
-        for language in [En, Es, Fr, De, Zh, ZhTw, Hi, Ar, Bn, Pt, Ru, Ko, Fa, Tr, It] {
+        use Language::{Ar, Bn, De, En, Es, Fa, Fr, Hi, It, Ja, Ko, Pt, Ru, Tr, Zh, ZhTw};
+        for language in [
+            En, Es, Fr, De, Zh, ZhTw, Hi, Ar, Bn, Pt, Ru, Ko, Fa, Tr, It, Ja,
+        ] {
             let s = for_language(language);
             for (text, placeholders) in [
                 (s.search_for, &["{text}"][..]),

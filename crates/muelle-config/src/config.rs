@@ -33,6 +33,7 @@ pub enum Language {
     Fa,
     Tr,
     It,
+    Ja,
     /// Follow the Windows display language. Also what a language added by a
     /// newer version reads as, so the file stays valid for older versions
     /// (serde requires this fallback to be the last variant).

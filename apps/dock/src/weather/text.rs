@@ -29,6 +29,7 @@ pub fn text(language: Language) -> &'static Text {
         Language::Fa => &FA,
         Language::Tr => &TR,
         Language::It => &IT,
+        Language::Ja => &JA,
         _ => &EN,
     }
 }
@@ -127,6 +128,30 @@ const IT: Text = Text {
     stale: "Dati precedenti",
     settings: "Posizione e meteo…",
     disable: "Disattiva meteo",
+};
+const JA: Text = Text {
+    conditions: [
+        "快晴",
+        "一部曇り",
+        "曇り",
+        "霧",
+        "霧雨",
+        "雨",
+        "着氷性の雨",
+        "雪",
+        "にわか雨",
+        "雷雨",
+        "天気情報なし",
+    ],
+    title: "天気",
+    loading: "天気を取得中…",
+    location_needed: "場所を選択",
+    unavailable: "天気情報なし",
+    current_location: "現在地",
+    saved_location: "保存した場所",
+    stale: "以前のデータ",
+    settings: "場所と天気の設定…",
+    disable: "天気をオフにする",
 };
 const DE: Text = Text {
     conditions: [

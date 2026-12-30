@@ -11,6 +11,7 @@ import ru from "../../../apps/settings/src/i18n/ru.json";
 import ko from "../../../apps/settings/src/i18n/ko.json";
 import tr from "../../../apps/settings/src/i18n/tr.json";
 import it from "../../../apps/settings/src/i18n/it.json";
+import ja from "../../../apps/settings/src/i18n/ja.json";
 import { site } from "./site";
 
 export const settingsLanguages = [
@@ -27,6 +28,7 @@ export const settingsLanguages = [
   { value: "ko", label: "한국어" },
   { value: "tr", label: "Türkçe" },
   { value: "it", label: "Italiano" },
+  { value: "ja", label: "日本語" },
 ] as const;
 
 /** Only demo-specific text lives here; app labels come from the real catalogs. */
@@ -169,6 +171,12 @@ export const settingsText = {
     "Impostazioni di Muelle",
     "Puoi anche fare clic con il pulsante destro su Start, Download o Cestino in Muelle e scegliere Rimuovi dal Dock.",
     "Solo valori di esempio; la compatibilità dipende dal dispositivo.",
+  ),
+  ja: preview(
+    ja,
+    "Muelleの設定",
+    "Muelleでスタート、ダウンロード、ごみ箱を右クリックして、Dockから削除を選ぶこともできます。",
+    "デモ用の値です。対応状況は機器によって異なります。",
   ),
 };
 

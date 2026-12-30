@@ -10,7 +10,15 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- Muelle is available in Japanese (日本語): the Dock, the menu bar, Search and Launchpad,
+  the weather, the postcards and the Settings window. Pick it in Settings → Language, or
+  follow Windows when it is set to Japanese.
+
 ### Español
+
+- Muelle está disponible en japonés (日本語): el Dock, la barra de menús, Buscar y Launchpad,
+  el tiempo, las postales y la ventana de Ajustes. Elígelo en Ajustes → Idioma, o sigue a Windows
+  cuando está en japonés.
 
 ## [0.1.58]
 

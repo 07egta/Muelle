@@ -1695,6 +1695,7 @@ fn changing_ui_language_redraws_unchanged_menu_bar_content() -> Result<()> {
         Language::Ru,
         Language::Tr,
         Language::It,
+        Language::Ja,
         Language::Es,
     ] {
         let previous = bar.surface.Children()?.First()?.Current()?;
