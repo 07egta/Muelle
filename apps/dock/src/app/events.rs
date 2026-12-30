@@ -1555,6 +1555,7 @@ pub(super) unsafe extern "system" fn wndproc(
             });
         }
         WM_DESTROY => {
+            muelle_shell::log::line("cierre: solicitado");
             with_app("cierre del dock", |app| {
                 app.stop_local_music();
                 Ok(())

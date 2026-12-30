@@ -10,7 +10,13 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- An update no longer stops halfway with "Muelle is still running" when the Dock takes
+  a moment to close. If it ever has to stop, it leaves everything as it was.
+
 ### Español
+
+- Una actualización ya no se queda a medias con «Muelle is still running» cuando el Dock
+  tarda un momento en cerrarse. Si alguna vez tiene que parar, deja todo como estaba.
 
 ## [0.1.57]
 
