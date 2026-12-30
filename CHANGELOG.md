@@ -10,11 +10,13 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-- Muelle can be installed with WinGet: `winget install CrafterStation.Muelle`.
+- When desktop icons go back to their display, one whose name cannot be read no longer
+  mixes up the places of the others.
 
 ### Español
 
-- Muelle se puede instalar con WinGet: `winget install CrafterStation.Muelle`.
+- Al devolver los iconos del escritorio a su pantalla, uno cuyo nombre no se puede leer
+  ya no mezcla los lugares de los demás.
 
 ## [0.1.56]
 

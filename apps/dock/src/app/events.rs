@@ -1493,6 +1493,7 @@ pub(super) unsafe extern "system" fn wndproc(
             Ok(())
         }),
         APP_BADGES_CHANGED => with_app("insignias de Windows", |app| app.app_badges_changed()),
+        super::TRAY_APPS_CHANGED => with_app("apps en la bandeja", App::sync),
         QUIET_CHANGED => with_app("no molestar", |app| {
             if let Some(quiet) = &mut app.quiet {
                 quiet.update();
