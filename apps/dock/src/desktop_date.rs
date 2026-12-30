@@ -357,6 +357,7 @@ impl Widget {
         }
     }
 
+    #[cfg(test)]
     fn above_desktop(&self) -> bool {
         let mut below = self.hwnd;
         // SAFETY: Read-only walk; ends at the last window or a stale one.
