@@ -10,7 +10,11 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- Muelle can be installed with WinGet: `winget install CrafterStation.Muelle`.
+
 ### Español
+
+- Muelle se puede instalar con WinGet: `winget install CrafterStation.Muelle`.
 
 ## [0.1.56]
 
