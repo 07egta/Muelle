@@ -209,7 +209,7 @@
   "updatesError": "Denetlenemedi. Bağlantınızı kontrol edin.",
   "updatesCheck": "Denetle",
   "diagnostics": "Tanılama bilgilerini kopyala",
-  "diagnosticsHint": "Hata bildirimi için sürüm, ekran ve ayarları (kişisel veri olmadan) kopyalar.",
+  "diagnosticsHint": "Hata bildirimi için sürüm, ekran, ayarlar ve son donmaları (kişisel veri olmadan) kopyalar.",
   "diagnosticsCopy": "Kopyala",
   "diagnosticsCopied": "Kopyalandı. GitHub’daki hata bildiriminize yapıştırın.",
   "diagnosticsError": "Kopyalanamadı. Yeniden deneyin.",

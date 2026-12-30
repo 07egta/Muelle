@@ -1227,6 +1227,15 @@ fn place(hwnd: HWND, zone: &RECT, visible: bool) -> Result<()> {
     Ok(())
 }
 
+/// Counts the actions run on the app, for [`busy_with`].
+static ACTIONS: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+
+/// The action in progress, as a number that is never 0 and changes with the
+/// next one: the guard tells a dock stuck in one from a dock at work.
+pub(super) fn busy_with() -> u32 {
+    ACTIONS.load(Ordering::Relaxed) | 1 << 31
+}
+
 /// Whether the app is in the middle of handling another message: a message
 /// arriving now was sent by Windows during one of the app's own calls.
 pub(crate) fn app_busy() -> bool {
@@ -1258,6 +1267,7 @@ pub(crate) fn with_app_then(
             ));
             return None;
         };
+        ACTIONS.fetch_add(1, Ordering::Relaxed);
         match app.as_mut().map(action) {
             Some(Ok(outside)) => outside,
             Some(Err(error)) => {

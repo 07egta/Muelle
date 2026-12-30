@@ -12,11 +12,19 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - When desktop icons go back to their display, one whose name cannot be read no longer
   mixes up the places of the others.
+- If the Dock gets stuck in the middle of an action, Muelle now notices and starts it
+  again by itself; before, it had to be ended by hand. The same if its memory grows out
+  of control, and the log says what it was doing (#453).
+- "Copy diagnostics" also brings the last times the Dock froze.
 
 ### Español
 
 - Al devolver los iconos del escritorio a su pantalla, uno cuyo nombre no se puede leer
   ya no mezcla los lugares de los demás.
+- Si el Dock se queda atascado en mitad de una acción, Muelle ahora lo nota y lo vuelve a
+  abrir solo; antes había que cerrarlo a mano. Lo mismo si su memoria crece sin control, y
+  el registro dice qué estaba haciendo (#453).
+- «Copiar diagnóstico» incluye también las últimas veces que el Dock se bloqueó.
 
 ## [0.1.56]
 

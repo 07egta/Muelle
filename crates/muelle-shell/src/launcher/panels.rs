@@ -740,7 +740,11 @@ fn place(window: HWND, origin: Origin) -> windows::core::Result<()> {
         opening.hangs |= empty > 0;
         (wanted, ratio, opening.cut, empty)
     }; // Released before SetWindowPos, which can send window messages.
-    let mut at = hang(area, wanted, empty, (origin.x, origin.y), margin);
+    let mut at = if core_window {
+        core_window_position(monitor.screen, area, wanted, (origin.x, origin.y), margin)
+    } else {
+        hang(area, wanted, empty, (origin.x, origin.y), margin)
+    };
     // With most of the window on a display of another scale, Windows would
     // draw it at that scale: it then stays whole on this one.
     if empty > 0
@@ -862,6 +866,26 @@ fn size_on(size: (i32, i32), from: f32, to: f32) -> (i32, i32) {
         (size.0 as f32 * ratio).round() as i32,
         (size.1 as f32 * ratio).round() as i32,
     )
+}
+
+/// Places a full-height Notification Center `CoreWindow` without pushing its
+/// bottom-anchored Calendar/Focus cards past the bottom edge of the display
+/// (#422). When the panel fits between the menu bar and bottom work area, it
+/// uses normal placement; when taller, it anchors its bottom inside the screen.
+fn core_window_position(
+    screen: RECT,
+    area: RECT,
+    size: (i32, i32),
+    anchor: (i32, i32),
+    margin: i32,
+) -> (i32, i32) {
+    let normal = position(area, size, anchor, margin);
+    if normal.1.saturating_add(size.1) <= area.bottom.saturating_sub(margin) {
+        return normal;
+    }
+    let max_y = screen.bottom.saturating_sub(size.1).max(screen.top);
+    let ideal_y = area.bottom.saturating_sub(margin).saturating_sub(size.1);
+    (normal.0, ideal_y.clamp(screen.top, max_y))
 }
 
 /// Where a panel goes for its content to hang from the anchor, below the
@@ -1429,6 +1453,33 @@ mod tests {
         assert_eq!(content_top(400), 68);
         assert_eq!(content_top(0), 68);
         assert_eq!(hang(area, (768, 1704), 890, (2570, 56), 12).0, 2100);
+    }
+
+    #[test]
+    fn notification_center_does_not_overflow_the_bottom_of_the_display() {
+        let rect = |left, top, right, bottom| RECT {
+            left,
+            top,
+            right,
+            bottom,
+        };
+        let screen = rect(0, 0, 1920, 1080);
+        // Full-height Notification Center (1080 px) with a 30 px menu bar:
+        // pushing top to 36 would clip 36 px of the Focus row off the bottom (#422).
+        let area_bar = rect(0, 30, 1920, 1080);
+        let at = core_window_position(screen, area_bar, (360, 1080), (1880, 30), 6);
+        assert_eq!(at, (1554, 0));
+        assert!(at.1 + 1080 <= screen.bottom);
+
+        // Tall Notification Center (1032 px) with menu bar + always-visible bottom dock.
+        let area_dock = rect(0, 30, 1920, 1008);
+        let at_dock = core_window_position(screen, area_dock, (360, 1032), (1880, 30), 6);
+        assert_eq!(at_dock, (1554, 0));
+        assert!(at_dock.1 >= screen.top && at_dock.1 + 1032 <= screen.bottom);
+
+        // Shorter panel that fits inside the work area keeps normal placement.
+        let at_short = core_window_position(screen, area_bar, (360, 900), (1880, 30), 6);
+        assert_eq!(at_short, (1554, 36));
     }
 
     #[test]

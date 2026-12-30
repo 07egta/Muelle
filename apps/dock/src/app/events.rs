@@ -1041,10 +1041,10 @@ pub(super) unsafe extern "system" fn wndproc(
             BACKDROP_PENDING.store(false, Ordering::Relaxed);
             with_app("cristal del fondo de pantalla", App::refresh_backdrops);
         }
-        // The guard's probe can land while the dock answers another call
-        // (it is sent, not posted): the dock is evidently alive, and the
-        // device is checked at the next probe.
-        HEALTH_CHECK if app_busy() => {}
+        // The guard's probe can land while the dock waits in another call
+        // (it is sent, not posted). Say which one: always the same means the
+        // dock is stuck in it. The device is checked at the next probe.
+        HEALTH_CHECK if app_busy() => return LRESULT(super::busy_with() as isize),
         HEALTH_CHECK => with_app("estado del dispositivo gráfico", |app| {
             app.gfx.check_device()
         }),
