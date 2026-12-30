@@ -10,11 +10,15 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-- Muelle can be installed with WinGet: `winget install CrafterStation.Muelle`.
+- A pinned app that closes its window for good and stays in the notification area, such
+  as Unigram, keeps its dot in the Dock until it quits. Only apps that hid their window
+  did.
 
 ### Español
 
-- Muelle se puede instalar con WinGet: `winget install CrafterStation.Muelle`.
+- Una app fijada que cierra del todo su ventana y sigue en el área de notificación, como
+  Unigram, conserva su punto en el Dock hasta que se cierra. Antes solo lo hacían las que
+  ocultaban su ventana.
 
 ## [0.1.56]
 
