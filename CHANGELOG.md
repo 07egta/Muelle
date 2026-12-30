@@ -10,7 +10,13 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- **Simple status**: the Dock's System status card can now be a single row with only the
+  keyboard language, network, volume and battery.
+
 ### Español
+
+- **Estado simple**: la tarjeta de estado del sistema del Dock puede ser ahora una sola
+  fila con el idioma del teclado, la red, el volumen y la batería.
 
 ## [0.1.58]
 

@@ -172,6 +172,7 @@ impl App {
             volume: self.dock_status.audio.as_mut().and_then(AudioWatch::volume),
             battery: system::battery(),
             battery_percentage: status::battery_percentage_enabled(),
+            simple: self.config.dock_status_simple,
             input: system::input_language(),
             bluetooth_on: self
                 .dock_status

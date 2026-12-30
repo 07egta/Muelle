@@ -258,6 +258,8 @@
   "dockQuoteHint": "以卡片顯示你自己的一則短句。按一下可選擇另一則。",
   "dockStatus": "系統狀態",
   "dockStatusHint": "網路、音量、隱藏圖示、鍵盤語言和電池。每個按鈕都會開啟各自的面板。",
+  "dockStatusSimple": "精簡狀態",
+  "dockStatusSimpleHint": "僅以一列顯示鍵盤語言、網路、音量和電池。僅適用於底部 Dock。",
   "dockSystemMonitor": "系統監視器",
   "dockSystemMonitorHint": "實時顯示處理器、記憶體和網路速度。點選可開啟工作管理員。",
   "dockUsage": "AI 用量",

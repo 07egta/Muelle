@@ -67,6 +67,8 @@ impl StatusAction {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct StatusSnapshot {
     pub edge: DockEdge,
+    /// One row with only `simple_row`'s buttons on a bottom Dock.
+    pub simple: bool,
     pub network: Network,
     pub volume: Option<Volume>,
     pub battery: Option<Battery>,
@@ -89,6 +91,7 @@ impl Default for StatusSnapshot {
     fn default() -> Self {
         Self {
             edge: DockEdge::Bottom,
+            simple: false,
             network: Network::Offline,
             volume: None,
             battery: None,
@@ -186,6 +189,22 @@ pub fn layout_rows(snapshot: &StatusSnapshot) -> (Vec<StatusAction>, Vec<StatusA
     (top, bottom)
 }
 
+/// The simple card's only row: keyboard language, network, volume and
+/// battery. The microphone and camera indicators stay: they are warnings.
+fn simple_row(snapshot: &StatusSnapshot) -> Vec<StatusAction> {
+    [
+        (snapshot.input.is_some(), StatusAction::InputLanguage),
+        (true, StatusAction::Network),
+        (true, StatusAction::Sound),
+        (snapshot.battery.is_some(), StatusAction::Power),
+        (snapshot.privacy.microphone, StatusAction::Microphone),
+        (snapshot.privacy.camera, StatusAction::Camera),
+    ]
+    .into_iter()
+    .filter_map(|(on, action)| on.then_some(action))
+    .collect()
+}
+
 fn row_weight(row: &[StatusAction], snapshot: &StatusSnapshot) -> f32 {
     row.iter().map(|action| action.weight(snapshot)).sum()
 }
@@ -211,6 +230,9 @@ fn side_rows(snapshot: &StatusSnapshot) -> Vec<Vec<StatusAction>> {
 pub fn columns(snapshot: &StatusSnapshot, side: bool) -> u8 {
     if side {
         return side_rows(snapshot).len() as u8;
+    }
+    if snapshot.simple {
+        return row_weight(&simple_row(snapshot), snapshot).ceil() as u8;
     }
     let (top, bottom) = layout_rows(snapshot);
     row_weight(&top, snapshot)
@@ -254,16 +276,22 @@ pub fn compute_cells(
         return cells;
     }
 
-    let (top, bottom) = layout_rows(snapshot);
-    // Horizontal Dock: 2 sleek macOS Control Center rows.
+    // Horizontal Dock: 2 sleek macOS Control Center rows, or the simple one.
+    let rows = if snapshot.simple {
+        vec![simple_row(snapshot)]
+    } else {
+        let (top, bottom) = layout_rows(snapshot);
+        vec![top, bottom]
+    };
     let u = (height / 48.0).max(0.5);
     let pad = (3.5 * u).round();
     let gap_x = (3.0 * u).round().max(2.0);
     let gap_y = (3.0 * u).round().max(2.0);
     let inner_w = (width - pad * 2.0).max(1.0);
-    let row_h = ((height - pad * 2.0 - gap_y) / 2.0).max(1.0);
+    let count_rows = rows.len() as f32;
+    let row_h = ((height - pad * 2.0 - gap_y * (count_rows - 1.0)) / count_rows).max(1.0);
 
-    for (row_idx, row_items) in [top, bottom].into_iter().enumerate() {
+    for (row_idx, row_items) in rows.into_iter().enumerate() {
         let count = row_items.len();
         if count == 0 {
             continue;
@@ -688,6 +716,7 @@ mod tests {
     fn laptop_snapshot() -> StatusSnapshot {
         StatusSnapshot {
             edge: DockEdge::Bottom,
+            simple: false,
             network: Network::Wifi {
                 bars: 3,
                 has_internet: true,
@@ -825,5 +854,26 @@ mod tests {
                 assert_eq!(hit.map(|c| c.action), Some(cell.action));
             }
         }
+    }
+
+    #[test]
+    fn simple_card_is_one_row_on_a_bottom_dock_only() {
+        let mut snap = laptop_snapshot();
+        snap.input = Some("JA".to_owned());
+        let side = compute_cells(&snap, 48.0, 200.0, true);
+        snap.simple = true;
+        let cells = compute_cells(&snap, 200.0, 48.0, false);
+        let actions: Vec<_> = cells.iter().map(|cell| cell.action).collect();
+        assert_eq!(
+            actions,
+            [
+                StatusAction::InputLanguage,
+                StatusAction::Network,
+                StatusAction::Sound,
+                StatusAction::Power,
+            ]
+        );
+        assert!(cells.iter().all(|cell| cell.y == cells[0].y));
+        assert_eq!(compute_cells(&snap, 48.0, 200.0, true), side);
     }
 }

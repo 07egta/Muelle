@@ -258,6 +258,8 @@
   "dockQuoteHint": "Kendi sözlerinizden biri, bir kartta. Başka birini seçmek için tıklayın.",
   "dockStatus": "Sistem durumu",
   "dockStatusHint": "Ağ, ses, gizli simgeler, klavye dili ve pil. Her düğme kendi panelini açar.",
+  "dockStatusSimple": "Sade durum",
+  "dockStatusSimpleHint": "Tek satırda yalnızca klavye dili, ağ, ses ve pil. Yalnızca alttaki Dock için.",
   "dockSystemMonitor": "Sistem monitörü",
   "dockSystemMonitorHint": "İşlemci, bellek ve ağ hızı, canlı. Görev Yöneticisi’ni açmak için tıklayın.",
   "dockUsage": "Yapay zekâ kullanımı",

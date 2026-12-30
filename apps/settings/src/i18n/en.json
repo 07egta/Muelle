@@ -258,6 +258,8 @@
   "dockQuoteHint": "One of your own phrases, as a card. Click it to choose another.",
   "dockStatus": "System status",
   "dockStatusHint": "Network, volume, hidden icons, keyboard language and battery. Each button opens its own panel.",
+  "dockStatusSimple": "Simple status",
+  "dockStatusSimpleHint": "One row with only keyboard language, network, volume and battery. Bottom Dock only.",
   "dockSystemMonitor": "System monitor",
   "dockSystemMonitorHint": "Processor, memory and network speed, live. Click it to open Task Manager.",
   "dockUsage": "AI usage",

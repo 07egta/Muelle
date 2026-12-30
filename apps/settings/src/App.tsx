@@ -1920,6 +1920,17 @@ export function App() {
                   />
                 </Row>
                 <SubRow
+                  label={t.dockStatusSimple}
+                  hint={t.dockStatusSimpleHint}
+                  open={config.dockStatus ?? false}
+                >
+                  <Toggle
+                    label={t.dockStatusSimple}
+                    checked={config.dockStatusSimple ?? false}
+                    onChange={(dockStatusSimple) => update({ dockStatusSimple })}
+                  />
+                </SubRow>
+                <SubRow
                   label={t.accessoryBattery}
                   hint={t.accessoryBatteryHint}
                   open={(config.dockStatus ?? false) && !config.dockAccessories}

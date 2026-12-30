@@ -258,6 +258,8 @@
   "dockQuoteHint": "Una delle tue frasi, in una scheda. Fai clic per sceglierne un'altra.",
   "dockStatus": "Stato del sistema",
   "dockStatusHint": "Rete, volume, icone nascoste, lingua della tastiera e batteria. Ogni pulsante apre il suo pannello.",
+  "dockStatusSimple": "Stato semplice",
+  "dockStatusSimpleHint": "Una sola riga con lingua della tastiera, rete, volume e batteria. Solo con il Dock in basso.",
   "dockSystemMonitor": "Monitor di sistema",
   "dockSystemMonitorHint": "Processore, memoria e velocità di rete in tempo reale. Fai clic per aprire Gestione attività.",
   "dockUsage": "Utilizzo IA",

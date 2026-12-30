@@ -258,6 +258,8 @@
   "dockQuoteHint": "Einer deiner eigenen Sprüche als Karte. Klicke darauf, um einen anderen zu wählen.",
   "dockStatus": "Systemstatus",
   "dockStatusHint": "Netzwerk, Lautstärke, ausgeblendete Symbole, Tastatursprache und Akku. Jede Schaltfläche öffnet ihren eigenen Bereich.",
+  "dockStatusSimple": "Einfacher Status",
+  "dockStatusSimpleHint": "Eine Zeile mit Tastatursprache, Netzwerk, Lautstärke und Akku. Nur beim Dock unten.",
   "dockSystemMonitor": "Systemmonitor",
   "dockSystemMonitorHint": "Prozessor, Arbeitsspeicher und Netzwerktempo in Echtzeit. Klicken öffnet den Task-Manager.",
   "dockUsage": "KI-Nutzung",

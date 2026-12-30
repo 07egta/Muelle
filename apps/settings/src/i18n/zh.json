@@ -258,6 +258,8 @@
   "dockQuoteHint": "以卡片显示你自己的一条短句。点击可选择另一条。",
   "dockStatus": "系统状态",
   "dockStatusHint": "网络、音量、隐藏图标、键盘语言和电池。每个按钮都会打开各自的面板。",
+  "dockStatusSimple": "简洁状态",
+  "dockStatusSimpleHint": "仅一行显示键盘语言、网络、音量和电池。仅适用于底部程序坞。",
   "dockSystemMonitor": "系统监视器",
   "dockSystemMonitorHint": "实时显示处理器、内存和网络速度。点击可打开任务管理器。",
   "dockUsage": "AI 用量",

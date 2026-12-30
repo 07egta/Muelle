@@ -280,6 +280,10 @@ pub struct Config {
     /// keyboard language, battery, privacy) grouped as a compact Control Center
     /// card in the Dock (issue #314). Off by default.
     pub dock_status: bool,
+    /// The System Status card as one row with only the keyboard language,
+    /// network, volume and battery (and the privacy indicators). Bottom Dock
+    /// only. Off by default.
+    pub dock_status_simple: bool,
     /// Live system monitor card (CPU %, RAM %, and network throughput) at the
     /// Dock's end (issue #314). Off by default.
     pub dock_system_monitor: bool,
@@ -792,6 +796,7 @@ impl Default for Config {
             dock_quote: false,
             dock_accessories: false,
             dock_status: false,
+            dock_status_simple: false,
             dock_widget_order: DockWidget::ALL.to_vec(),
             menu_bar_tray_order: Vec::new(),
             weather_temperature_unit: WeatherTemperatureUnit::Celsius,

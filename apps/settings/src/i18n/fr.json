@@ -258,6 +258,8 @@
   "dockQuoteHint": "Une de vos propres phrases, sur une carte. Cliquez dessus pour en choisir une autre.",
   "dockStatus": "État du système",
   "dockStatusHint": "Réseau, volume, icônes masquées, langue du clavier et batterie. Chaque bouton ouvre son propre panneau.",
+  "dockStatusSimple": "État simplifié",
+  "dockStatusSimpleHint": "Une seule ligne : langue du clavier, réseau, volume et batterie. Dock en bas uniquement.",
   "dockSystemMonitor": "Moniteur système",
   "dockSystemMonitorHint": "Processeur, mémoire et débit réseau en direct. Cliquez pour ouvrir le Gestionnaire des tâches.",
   "dockUsage": "Utilisation de l’IA",

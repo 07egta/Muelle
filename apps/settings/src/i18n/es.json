@@ -258,6 +258,8 @@
   "dockQuoteHint": "Una de tus propias frases, en una tarjeta. Haz clic en ella para elegir otra.",
   "dockStatus": "Estado del sistema",
   "dockStatusHint": "Red, volumen, iconos ocultos, idioma del teclado y batería. Cada botón abre su propio panel.",
+  "dockStatusSimple": "Estado simple",
+  "dockStatusSimpleHint": "Una sola fila con el idioma del teclado, la red, el volumen y la batería. Solo con el Dock abajo.",
   "dockSystemMonitor": "Monitor del sistema",
   "dockSystemMonitorHint": "Procesador, memoria y velocidad de red en vivo. Haz clic para abrir el Administrador de tareas.",
   "dockUsage": "Uso de IA",
