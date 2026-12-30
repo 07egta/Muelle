@@ -180,6 +180,9 @@ const DROP_RUN: u32 = WM_APP + 6;
 /// Posted when apps are pinned to or unpinned from the Windows taskbar.
 const APPS_CHANGED: u32 = WM_APP + 71;
 const APPS_TIMER: usize = 73;
+/// A pinned app with no window turned out to be open in the notification area,
+/// or no longer is (see `tray::open_apps`).
+const TRAY_APPS_CHANGED: u32 = WM_APP + 72;
 const PINS_CHANGED: u32 = WM_APP + 7;
 /// They were read, in the background (see `pin_sync`).
 const PINS_READ: u32 = WM_APP + 18;
@@ -1000,6 +1003,9 @@ pub(crate) struct App {
     /// Reads the badges apps keep in Windows' notification platform (issue
     /// #74), while Windows shows taskbar badges.
     app_badges: Option<muelle_shell::app_badges::Watch>,
+    /// Pinned apps open with only their notification icon, while the dock
+    /// shows which apps are open.
+    tray_apps: Option<crate::tray::open_apps::Watch>,
     /// Whether Windows holds notifications back, while a bell is shown or
     /// Claude Code's notices sound.
     quiet: Option<muelle_shell::quiet::Watch>,
