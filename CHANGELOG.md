@@ -16,6 +16,13 @@ copia la sección de la versión que se publica a la release de GitHub.
   again by itself; before, it had to be ended by hand. The same if its memory grows out
   of control, and the log says what it was doing (#453).
 - "Copy diagnostics" also brings the last times the Dock froze.
+- Apps such as Muse and Glassify open again while Muelle runs: with 0.1.56 they could
+  crash as they started. Badges and progress of apps opened after Muelle reach the Dock
+  again, too (#442, #458).
+- The live icons of the menu bar no longer stop when Windows brings its own taskbar
+  forward.
+- If the hidden Windows taskbar takes back its strip of the screen, as after waking with
+  two displays, Muelle notices and frees it (#462).
 
 ### Español
 
@@ -25,6 +32,13 @@ copia la sección de la versión que se publica a la release de GitHub.
   abrir solo; antes había que cerrarlo a mano. Lo mismo si su memoria crece sin control, y
   el registro dice qué estaba haciendo (#453).
 - «Copiar diagnóstico» incluye también las últimas veces que el Dock se bloqueó.
+- Apps como Muse y Glassify vuelven a abrirse con Muelle en marcha: con la 0.1.56 podían
+  cerrarse al arrancar. También vuelven a llegar al Dock las insignias y el progreso de
+  las apps abiertas después de Muelle (#442, #458).
+- Los iconos en vivo de la barra superior ya no se paran cuando Windows pone delante su
+  propia barra de tareas.
+- Si la barra de Windows oculta vuelve a ocupar su franja de la pantalla, como al despertar
+  el PC con dos pantallas, Muelle lo nota y la libera (#462).
 
 ## [0.1.56]
 

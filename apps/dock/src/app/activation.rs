@@ -436,6 +436,7 @@ impl App {
         // live thumbnails to match.
         self.refresh_dock()?;
         self.aim_flights();
+        self.settle_desktop_date();
         self.peek_for_minimize(hwnd)
     }
 
@@ -1152,6 +1153,9 @@ impl App {
 
         if changed || displays_changed || self.minimized != minimized_before {
             self.refresh()?;
+        }
+        if self.minimized != minimized_before {
+            self.settle_desktop_date();
         }
         // Always revalidate shown thumbnail source sizes (and handle the case
         // where `refresh` hit its unchanged-stage early return).

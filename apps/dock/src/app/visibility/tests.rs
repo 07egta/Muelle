@@ -75,6 +75,7 @@ impl Fixture {
             taskbar_retry: false,
             taskbar_attempts: 0,
             taskbar_repaired: None,
+            strip_repairs: 0,
             edge_free: false,
             fullscreen: false,
             behind_lock_screen: false,
@@ -588,6 +589,12 @@ fn native_a_taskbar_showing_again_is_hidden_once_per_retry_delay() -> Result<()>
         "after the retry delay it asks again"
     );
     join(app);
+    // A strip Explorer keeps taking is not fought over without end (#462).
+    for expected in [true, true, true, false] {
+        app.repair_strip()?;
+        assert_eq!(app.taskbar_worker.is_some(), expected);
+        join(app);
+    }
     Ok(())
 }
 
