@@ -10,15 +10,13 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-- A pinned app that closes its window for good and stays in the notification area, such
-  as Unigram, keeps its dot in the Dock until it quits. Only apps that hid their window
-  did.
+- When desktop icons go back to their display, one whose name cannot be read no longer
+  mixes up the places of the others.
 
 ### Español
 
-- Una app fijada que cierra del todo su ventana y sigue en el área de notificación, como
-  Unigram, conserva su punto en el Dock hasta que se cierra. Antes solo lo hacían las que
-  ocultaban su ventana.
+- Al devolver los iconos del escritorio a su pantalla, uno cuyo nombre no se puede leer
+  ya no mezcla los lugares de los demás.
 
 ## [0.1.56]
 
