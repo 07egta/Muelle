@@ -1191,24 +1191,30 @@ impl App {
     /// Start's window was shown or hidden. An auto-hiding dock comes out with
     /// Start, on Start's display, as the Windows taskbar does; it stays out
     /// while Start is open and goes once Start closes, after the usual delay
-    /// unless the pointer is on it.
-    pub(super) fn start_shown(&mut self, open: bool) -> Result<()> {
-        if open == self.start_open {
-            return Ok(());
+    /// unless the pointer is on it. Returns the bottom-dock anchor on Start's
+    /// display when opening so a Start menu opened via the Windows key clears
+    /// the dock instead of overlapping it (issue #293).
+    pub(super) fn start_shown(&mut self, open: bool) -> Result<Option<launcher::StartAnchor>> {
+        let was_open = self.start_open;
+        if !open && !was_open {
+            return Ok(None);
         }
         self.start_open = open;
+        let mut clear_anchor = None;
         if open
-            && self.config.hides_automatically()
             && let Some(point) = launcher::start_point()
             && let Some(monitor) = monitor_at(point)
         {
-            self.reveal_dock(point, monitor.screen)?;
+            if !was_open && self.config.hides_automatically() {
+                self.reveal_dock(point, monitor.screen)?;
+            }
+            clear_anchor = self.start_clear_anchor(monitor.screen);
         }
         if !open && !self.hovering && self.config.hides_automatically() {
             // SAFETY: Timer on our own window.
             unsafe { SetTimer(Some(self.input), HIDE_TIMER, HIDE_DELAY_MS, None) };
         }
-        Ok(())
+        Ok(clear_anchor)
     }
 
     /// Start's hide event can be missed: dropped while the dock was busy, or

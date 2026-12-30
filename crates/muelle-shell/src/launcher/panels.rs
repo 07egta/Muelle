@@ -172,6 +172,54 @@ pub(super) fn arm_start(anchor: StartAnchor) {
     arm_request(Request::Start(anchor));
 }
 
+/// Whether a Start placement request is still active.
+fn has_pending_start() -> bool {
+    ACTIVE.load(Ordering::Acquire)
+        && OPENING.try_lock().is_ok_and(|opening| {
+            opening.as_ref().is_some_and(|opening| {
+                matches!(opening.request, Request::Start(_)) && Instant::now() < opening.until
+            })
+        })
+}
+
+/// Arms follow-up placement for an already-uncloaked Start window so Windows
+/// cannot snap it back over the bottom dock during its opening sequence.
+fn arm_open_start(window: HWND, anchor: StartAnchor) {
+    if let Ok(mut opening) = OPENING.lock() {
+        *opening = Some(Opening {
+            request: Request::Start(anchor),
+            until: Instant::now() + Duration::from_millis(1200),
+            existing: Vec::new(),
+            target: Some(window.0 as isize),
+            fit: None,
+            cut: None,
+            hangs: false,
+        });
+        ACTIVE.store(true, Ordering::Release);
+    }
+}
+
+/// Places an already-shown Start window so it clears a bottom dock on its
+/// display (for example, when opened with the Windows key while Muelle leaves
+/// that key to Windows, issue #293). Skips when a click or Windows key request
+/// is already positioning Start.
+pub(super) fn position_open_start(window: HWND, anchor: StartAnchor) {
+    if anchor.side != Side::Above || has_pending_start() {
+        return;
+    }
+    if let Err(error) = move_host(&START, window, anchor) {
+        crate::log::line(&format!("inicio: no se pudo mover: {error}"));
+        return;
+    }
+    if let Some(search) = find(&SEARCH)
+        && crate::tracker::is_cloaked(search)
+        && let Err(error) = move_host(&SEARCH, search, anchor)
+    {
+        crate::log::line(&format!("inicio: no se pudo mover búsqueda: {error}"));
+    }
+    arm_open_start(window, anchor);
+}
+
 /// A shell window Muelle moves to another display and puts back.
 struct Host {
     /// Once found: checked again with `IsWindow` before use, since a restart
@@ -1334,6 +1382,36 @@ mod tests {
         // And one too tall for a smaller display is kept inside it.
         let small = fit(None, (720, 1530), (1.5, 1.0), (1908, 900));
         assert_eq!(small.map(|fit| fit.asked), Some((480, 900)));
+    }
+
+    #[test]
+    fn open_start_clearing_bottom_dock_lifts_only_above_dock_on_primary() {
+        let primary = RECT {
+            left: 0,
+            top: 0,
+            right: 1920,
+            bottom: 1080,
+        };
+        // Start host at Windows' default position above a 48 px taskbar.
+        let size = (640, 720);
+        let home = (640, 312); // foot = 1032
+        let bottom_dock = StartAnchor {
+            x: 960,
+            y: 996,
+            side: Side::Above,
+        };
+        let lifted = start_position(size, home, primary, primary, bottom_dock, None);
+        assert_eq!(lifted, (640, 996 - 720));
+        // Side docks leave Start at its natural primary position.
+        let left_dock = StartAnchor {
+            x: 84,
+            y: 540,
+            side: Side::Right,
+        };
+        assert_eq!(
+            start_position(size, home, primary, primary, left_dock, None),
+            home
+        );
     }
 
     #[test]

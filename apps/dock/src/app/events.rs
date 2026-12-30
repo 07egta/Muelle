@@ -200,7 +200,10 @@ pub(super) unsafe extern "system" fn on_win_event(
             if !shown {
                 launcher::start_hidden(hwnd);
             }
-            with_app("Inicio", |app| app.start_shown(shown));
+            let clear_anchor = with_app_value("Inicio", |app| app.start_shown(shown));
+            if let Some(anchor) = clear_anchor {
+                launcher::position_open_start(hwnd, anchor);
+            }
         }
         if child == 0 && event == EVENT_OBJECT_CLOAKED {
             launcher::search_hidden(hwnd);
